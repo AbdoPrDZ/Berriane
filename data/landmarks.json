@@ -1,0 +1,3526 @@
+{
+  "about": "Landmark database of Berriane, Ghardaïa Province, Algeria. Researched 2026-12-24. Rules and words: .agents/blueprints/BERRIANE.md, section Evidence.",
+  "confidence": {
+    "position": {
+      "sure": "A map or plan names it there",
+      "probable": "Matched by clues, listed in basis",
+      "unknown": "Not located, or only roughly. Never placed at a guess"
+    },
+    "appearance": {
+      "photographed": "The outside is seen in photographs of this very building",
+      "partly": "Only a part or one side is seen",
+      "unknown": "No outside photograph"
+    }
+  },
+  "model": {
+    "dedicated": "Own model from the photographs",
+    "dedicated-plain": "Own model from the real outline, the aerial view and the texts. Parts without a source stay plain and are marked. Never a generic building",
+    "marker": "A sign and a text at the place, no building",
+    "waits for its place": "Listed in the search as not yet located. Built when the place is confirmed",
+    "from the height model": "Part of the ground",
+    "none of its own": "Follows from the streets and outlines",
+    "not shown": "Not proven to be in Berriane"
+  },
+  "sources": {
+    "laasaker": "Ismaïl Laasaker, 'Berriane, histoire et civilisation' (in Arabic), quoted by atmzab.net: documents/atmzab/",
+    "maarouf": "Belhadj Maarouf, mosques of the M'zab (in Arabic, 2007), pp. 142-233, quoted by Laasaker",
+    "atmzab": "atmzab.net pages: documents/atmzab/",
+    "opvm": "OPVM guide to the monuments, 2012: images/opvm/brochures/117_guide_monuments/",
+    "osm": "OpenStreetMap, 2026-12-23, ODbL",
+    "esri": "Esri aerial view, looked at only",
+    "dem": "Copernicus DEM GLO-30: terrain/",
+    "sentinel": "Sentinel-2 cloudless 2016 by EOX, 10 m: satellite/sentinel2_cloudless_2016.jpg",
+    "abbassa": "abbassa.wordpress.com: postcards and class photographs",
+    "opvm-web": "OPVM web page on the ksar, 2013: documents/wb_fr2013.html",
+    "meige": "Roland Meige, Oasis algériennes, 2023, p. 24: documents/meige_2023_oasis_algeriennes.pdf",
+    "press": "Echorouk and local video channels",
+    "photos": "Measured in photographs: data/photos.json, npm run photos"
+  },
+  "links": {
+    "laasaker": "https://atmzab.net/2-about-mzab/qosor-mzab-7/2017-03-03-09-37-01/architecture-berriane/",
+    "atmzab": "https://atmzab.net/2-about-mzab/qosor-mzab-7/2017-03-03-09-37-01/culture-berriane-2/",
+    "opvm": "https://mail.opvm.dz/public/files/20131210145349.pdf",
+    "osm": "https://www.openstreetmap.org/copyright",
+    "dem": "https://registry.opendata.aws/copernicus-dem/",
+    "sentinel": "https://s2maps.eu",
+    "abbassa": "https://abbassa.wordpress.com/photos-anciennes-ghardaia/",
+    "meige": "https://sgeo-ge.ch/wp-content/uploads/2023/05/Meige.Oasis-algeriennes.sgeo_.web_.28.05.23.pdf"
+  },
+  "footprints": "osm way/N: OpenStreetMap. ms N: entry N, counted from 0, of maps/ms_building_footprints_berriane.json, before the shift that corrects those outlines",
+  "licence": "Positions partly from OpenStreetMap contributors, ODbL 1.0. Photographs: see assets/download/INDEX.md; most are reference only.",
+  "photoRoot": "assets/download/",
+  "landmarks": [
+    {
+      "id": "ksar",
+      "name": {
+        "ar": "قصر بريان",
+        "fr": "Ksar de Berriane",
+        "en": "Ksar of Berriane",
+        "other": [
+          "آت برڨان",
+          "At Bergan"
+        ]
+      },
+      "category": "old town",
+      "position": {
+        "lat": 32.83,
+        "lon": 3.765,
+        "footprint": "The ring road, see data/corrections.json",
+        "confidence": "sure",
+        "basis": "Official plan and the streets of OSM. The outline is the middle of the ring road"
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Pear-shaped town on a rocky hill, narrow end to the north, one tall minaret near the top. Dense houses of two or three levels in ochre, pink-brown and bare stone, stepping down the slope to the palm grove. Many are rebuilt.",
+        "past": "In 1885 and 1934 only the ksar stood there, with the grove and open desert around it."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": 1567,
+          "text": "Named in an agreement of the councils.",
+          "source": "laasaker"
+        },
+        {
+          "year": 1596,
+          "text": "Founding year after Laasaker.",
+          "source": "laasaker"
+        },
+        {
+          "year": 1640,
+          "text": "Founding year on an older OPVM web page.",
+          "source": "opvm-web"
+        },
+        {
+          "year": 1690,
+          "text": "Founding year in the OPVM guide. The same year is carved in the Barbora mosque.",
+          "source": "opvm"
+        },
+        {
+          "year": 1998,
+          "text": "National heritage, together with the oasis around it.",
+          "source": "opvm-web"
+        }
+      ],
+      "photos": [
+        "images/modern/2018_panorama_ksar_minaret_palms.jpg",
+        "images/historic/1934_panorama_ORIGINAL.jpg",
+        "images/historic/1885_berrian_vue_du_sud.jpg",
+        "images/opvm/brochures/117_guide_monuments/70.jpg",
+        "images/opvm/brochures/117_guide_monuments/71.jpg",
+        "images/atmzab/portre/بريان_42.webp",
+        "images/atmzab/top_kasr/berriane.webp",
+        "images/research/official_plan_fitted_to_osm_streets.png"
+      ],
+      "uncertain": [
+        "Founding year: the sources differ",
+        "Outlines of single houses: the outline data covers about 55 % of the ground between the streets",
+        "Heights and slopes of the alleys"
+      ],
+      "size": "26.5 ha inside the ring road, \"près de 27 hectares\" after OPVM",
+      "sources": [
+        "opvm",
+        "osm"
+      ],
+      "view": {
+        "from": [
+          -262,
+          -92
+        ],
+        "to": [
+          40,
+          -130
+        ],
+        "far": 640
+      }
+    },
+    {
+      "id": "old-minaret",
+      "name": {
+        "ar": "المئذنة العتيقة",
+        "fr": "Vieux minaret",
+        "en": "Old minaret",
+        "other": [
+          "الصومعة",
+          "أعساس"
+        ]
+      },
+      "category": "minaret",
+      "position": {
+        "lat": 32.83122,
+        "lon": 3.76574,
+        "footprint": null,
+        "confidence": "sure",
+        "basis": "West edge of the Barbora mosque. Its foot lies 12 to 14 m north of the south-west corner, measured in a photograph of the street. The photograph from the roof and the aerial view fit this. OSM's point 'Tamejjida n Waman' (node 4323120490) lies 9 m further north, where the leaning view from the air shows its top",
+        "site": {
+          "note": "The aerial view was taken at an angle: roofs lie about 4 m too far north and 1 m too far west on it, the tips of this tower about 11 m. This is put right here. The place may be 1.5 m off. The size comes from the photographs",
+          "parts": [
+            {
+              "what": "Foot of the tower",
+              "at": [
+                69,
+                -135.5
+              ],
+              "size": [
+                4.4,
+                4.4
+              ],
+              "turn": -8,
+              "source": "photos"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Square tower, tapering strongly and evenly, edges soft. Four tapering horns at the corners, edge dipping between them. One roundish opening near the top of each face, with a loudspeaker. Small upright slits, not in one line. Smooth yellow-ochre render, browner on the shaded faces. Rises straight from the street wall and from the roof terrace.",
+        "past": "Same shape in the engraving by Perret, and in 1885, 1934, 1956. Rougher render, stone showing through. It stood beside an open court then."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "above": { "turn": 135, "tilt": 13, "far": 60 },
+      "history": [
+        {
+          "year": 1689,
+          "text": "Built with the mosque. The year 1101 of the Hijra (1689/90) is carved on it.",
+          "source": "laasaker"
+        },
+        {
+          "year": 1941,
+          "text": "Restored; the year is carved on it.",
+          "source": "laasaker"
+        },
+        {
+          "year": 1958,
+          "text": "The mosque around it was taken down. The tower was kept.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__30.webp",
+        "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_12.webp",
+        "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_02.webp",
+        "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_03.webp",
+        "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان_أعساس_55.webp",
+        "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان_20.jpg",
+        "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__28.webp",
+        "images/opvm/brochures/117_guide_monuments/75.jpg",
+        "images/historic/1934_panorama_ORIGINAL.jpg",
+        "images/historic/1885_berrian_vue_du_sud.jpg"
+      ],
+      "uncertain": [
+        "The height above the terrace wall may be 11 to 13.5 m, and all widths change with it",
+        "What the published base of 2.70 x 2.47 m measures: it is smaller than the outside at the terrace, so it is most likely the inside",
+        "Whether 19.50 m includes the horns",
+        "Number and place of the slits on the two faces that no photograph shows well"
+      ],
+      "dimensions": {
+        "published": {
+          "height_m": 19.5,
+          "steps": 86,
+          "levels": 7,
+          "base_m": [
+            2.7,
+            2.47
+          ],
+          "core_m": [
+            1.12,
+            0.66
+          ],
+          "source": "maarouf"
+        },
+        "derived": {
+          "note": "Worked out by npm run photos. Heights from a photograph of the roof terrace whose camera was found (data/photos.json, barbora-roof), widths from it and from two photographs taken far away. The three agree within 8 %. The height of 12.0 m may be 11 to 13.5.",
+          "source": "photos",
+          "terraceWallToTips_m": 12,
+          "tipsAboveTerrace_m": 14.9,
+          "outsideFaceAtTerraceWall_m": 3.3,
+          "outsideFaceAtOpenings_m": 1.35,
+          "outsideFaceAtStreet_m": 4.4,
+          "openingsBelowTips_m": 1.9,
+          "horns_m": 1.05,
+          "profile": [
+            [
+              0.16,
+              0.113
+            ],
+            [
+              0.4,
+              0.176
+            ],
+            [
+              0.63,
+              0.225
+            ],
+            [
+              0.86,
+              0.262
+            ],
+            [
+              1,
+              0.275
+            ]
+          ],
+          "profileNote": "Part of the 12.0 m from the tips down, and width of a face as a share of the 12.0 m. The faces are not quite straight: they lean less towards the foot."
+        }
+      },
+      "sources": [
+        "photos",
+        "esri",
+        "osm"
+      ]
+    },
+    {
+      "id": "barbora-mosque",
+      "name": {
+        "ar": "المسجد العتيق بربورة",
+        "fr": "Mosquée ancienne Barbora",
+        "en": "Old Mosque of Barbora",
+        "other": [
+          "تامجيدا ن وامان",
+          "Tamejjida n Waman",
+          "Berboura"
+        ]
+      },
+      "category": "mosque",
+      "position": {
+        "lat": 32.83128,
+        "lon": 3.76582,
+        "footprint": "osm way/571014986",
+        "confidence": "sure",
+        "basis": "Official plan (M1), fitted to the streets, with an error of about 1 m there",
+        "site": {
+          "note": "The mosque fills its block: streets on all four sides, on the official plan and on the aerial view",
+          "parts": [
+            {
+              "what": "Whole block between four streets",
+              "block": [
+                77,
+                -142
+              ]
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Streets on all four sides. High plain walls in ochre with a brown-red foot. Tall green shutters in pairs, small green ones below, green doors, a scalloped green canopy over a side door. Roof terrace with turquoise walls, low rooms beside the minaret with rows of small windows, and an eight-sided skylight under a low pale-blue dome.",
+        "past": "Until 1958: low rooms on thick pillars with round and pointed arches, a court with arcades, an outside stair, date stores, white wash."
+      },
+      "stateShown": "The building of 1960, as it is today. The older one is a text and pictures in the panel, not a model.",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": 1689,
+          "text": "Moved here from an older mosque nearby. The year was carved above the main door.",
+          "source": "laasaker"
+        },
+        {
+          "year": 1958,
+          "text": "Taken down because it was too small, except the minaret.",
+          "source": "laasaker"
+        },
+        {
+          "year": 1960,
+          "text": "Opened again, larger by three houses.",
+          "source": "laasaker"
+        },
+        {
+          "year": null,
+          "text": "A well of about 46 m, half for the mosque and half for the people.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان.webp",
+        "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان_أعساس_55.webp",
+        "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__30.webp",
+        "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__40.webp",
+        "images/atmzab/tamejjida_n_wamane/مسجد_بريان_الأول_03.webp",
+        "images/atmzab/tamejjida_n_wamane/نوامان_1954.webp",
+        "images/historic/postcards/06_mosque_courtyard_card16.jpg"
+      ],
+      "uncertain": [
+        "Main entrance and the façades on the north and east",
+        "Postcard 16 \"La Mosquée des Mozabites\" does not name the mosque; the arches fit the old building",
+        "The file name says 1954 for a picture whose own caption says 1958",
+        "Rooms and sizes on the roof terrace: read off a single photograph, taken from a roof south of the mosque"
+      ],
+      "sources": [
+        "opvm",
+        "osm",
+        "photos"
+      ]
+    },
+    {
+      "id": "sidi-smahi-mosque",
+      "name": {
+        "ar": "مسجد سيدي اسماحي العتيق",
+        "fr": "Mosquée Sidi-Smahi",
+        "en": "Sidi Smahi Mosque"
+      },
+      "category": "mosque",
+      "position": {
+        "lat": 32.83191,
+        "lon": 3.76477,
+        "footprint": "osm way/287789972",
+        "confidence": "sure",
+        "basis": "Official plan (M2). OSM wrongly calls this one Barbora",
+        "site": {
+          "note": "White roof on the aerial view, put right by its lean. It fits exactly between the streets. The outline of OpenStreetMap has the same shape, but it is about 1.5 times too large and lies across them",
+          "parts": [
+            {
+              "what": "The mosque",
+              "ring": [
+                [
+                  -25.6,
+                  -216
+                ],
+                [
+                  -20.4,
+                  -218.5
+                ],
+                [
+                  -17.4,
+                  -217.6
+                ],
+                [
+                  -15.2,
+                  -211.6
+                ],
+                [
+                  -19.3,
+                  -203
+                ],
+                [
+                  -30.2,
+                  -209.6
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "unknown",
+        "today": "White roof beside the street and the old cemetery, from above only."
+      },
+      "stateShown": "today",
+      "model": "dedicated-plain",
+      "history": [
+        {
+          "year": 1882,
+          "text": "Built beside the old cemetery and the great north gate. The minaret came later, and a Quran room is joined to it.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "satellite/REFERENCE_ONLY_esri_crops_mosques.png"
+      ],
+      "uncertain": [
+        "Front and entrance. The plain door stands for an entrance that no picture shows",
+        "A text names a minaret. Shape, height and place are unknown, so none is modelled",
+        "That the mosque of 1882 is the one the plan calls Sidi-Smahi: place, press and a video title agree, no text says it in one sentence"
+      ],
+      "sources": [
+        "opvm",
+        "osm",
+        "esri"
+      ]
+    },
+    {
+      "id": "taqeblit-mosque",
+      "name": {
+        "ar": "المسجد القبلي",
+        "fr": "Tamedjida Taqeblit",
+        "en": "Taqeblit Mosque (southern mosque)",
+        "other": [
+          "تامجيدا تاقبليت"
+        ]
+      },
+      "category": "mosque",
+      "position": {
+        "lat": 32.82862,
+        "lon": 3.76714,
+        "footprint": "ms 3878 (joined with neighbours)",
+        "confidence": "sure",
+        "basis": "OSM node 4191957916, on the large white roof beside the new El Feth school. The roof measures about 28 x 70 m on the aerial view",
+        "site": {
+          "note": "Traced on the aerial view. The offset of that picture was worked out for this place from the streets and the houses around it. The walls may stand up to 2 m from here. The mosque lies between two streets",
+          "parts": [
+            {
+              "what": "Hall under one white roof",
+              "ring": [
+                [
+                  185.6,
+                  129.1
+                ],
+                [
+                  215.6,
+                  115.1
+                ],
+                [
+                  203.1,
+                  186.1
+                ],
+                [
+                  175.1,
+                  183.1
+                ],
+                [
+                  183.1,
+                  139.6
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Lower part in the south that runs to a point, under a roof of the same colour",
+              "ring": [
+                [
+                  175.7,
+                  184.6
+                ],
+                [
+                  204.4,
+                  187.8
+                ],
+                [
+                  196.3,
+                  221.1
+                ],
+                [
+                  192.6,
+                  220.1
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "partly",
+        "today": "Long ochre building on a sloping street, about 9.5 m high on that side. Entrance porch with two wide white arches on columns, green tiles, wooden door, steps and railings. Small square green windows, lamps on the edge of the roof. No minaret is seen.",
+        "dimensions": {
+          "derived": {
+            "roof": 555,
+            "roofSouth": 555.8,
+            "source": "photos",
+            "note": "Metres above the sea, measured in the panorama of 2018 and checked with a car and the door in the photograph of the street. The pavement lies at 545.5 m"
+          }
+        }
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": 1976,
+          "text": "Opened.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "images/atmzab/Tamejjida_taqeblit/تاقبليت.webp",
+        "satellite/REFERENCE_ONLY_esri_crops_schools_landmarks.png"
+      ],
+      "uncertain": [
+        "Only one small photograph, of the eastern side. The other sides are plain",
+        "Whether it has a minaret. None is seen in the photograph or from above"
+      ],
+      "sources": [
+        "osm",
+        "esri",
+        "photos"
+      ]
+    },
+    {
+      "id": "kaf-hamouda-mosque",
+      "name": {
+        "ar": "مسجد كاف حمودة",
+        "fr": "Mosquée Kaf Hamouda",
+        "en": "Kaf Hamouda Mosque"
+      },
+      "category": "mosque",
+      "position": {
+        "lat": 32.82785,
+        "lon": 3.7583,
+        "footprint": "osm way/287789970",
+        "confidence": "probable",
+        "basis": "Matched by six clues: the tapering tower at the south-west corner of the hall on the aerial view; the direction in the photographs with both minarets; the long street side with a school wing; the post office Kef Hammouda 220 m south; the cemetery that a text puts between Kaf Hamouda and Baba Saad; the panorama of 2018, whose camera was found (data/photos.json), where the tower stands in this direction...... The panorama alone leaves its place open by some 70 m, so the place is that of the aerial view",
+        "site": {
+          "note": "Traced on the aerial view. The offset of that picture was worked out for this place from the streets and the houses around it. The walls may stand up to 2 m from here. Three parts belong to the school next to the mosque, across an alley",
+          "parts": [
+            {
+              "what": "Tall block at the northern corner",
+              "ring": [
+                [
+                  -671.4,
+                  203.8
+                ],
+                [
+                  -642.1,
+                  201.6
+                ],
+                [
+                  -644.2,
+                  208.8
+                ],
+                [
+                  -668.6,
+                  211.4
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Gallery along the road",
+              "ring": [
+                [
+                  -668.6,
+                  211.4
+                ],
+                [
+                  -664.6,
+                  211
+                ],
+                [
+                  -656.2,
+                  239.3
+                ],
+                [
+                  -655,
+                  245.2
+                ],
+                [
+                  -649,
+                  249.5
+                ],
+                [
+                  -643.6,
+                  263.1
+                ],
+                [
+                  -653.6,
+                  263.1
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "White court",
+              "ring": [
+                [
+                  -664.6,
+                  211
+                ],
+                [
+                  -644.2,
+                  208.8
+                ],
+                [
+                  -655,
+                  245.2
+                ],
+                [
+                  -656.2,
+                  239.3
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Western part of the hall, over the court",
+              "ring": [
+                [
+                  -642.1,
+                  201.6
+                ],
+                [
+                  -635.3,
+                  202.4
+                ],
+                [
+                  -647.3,
+                  247.1
+                ],
+                [
+                  -655,
+                  245.2
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Hall under one white roof",
+              "ring": [
+                [
+                  -635.3,
+                  202.4
+                ],
+                [
+                  -598.6,
+                  213.4
+                ],
+                [
+                  -610.7,
+                  263.1
+                ],
+                [
+                  -636.9,
+                  255.6
+                ],
+                [
+                  -637.6,
+                  251.9
+                ],
+                [
+                  -647.3,
+                  247.1
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Garden court south of the hall",
+              "ring": [
+                [
+                  -655,
+                  245.2
+                ],
+                [
+                  -647.3,
+                  247.1
+                ],
+                [
+                  -637.6,
+                  251.9
+                ],
+                [
+                  -636.9,
+                  255.6
+                ],
+                [
+                  -610.7,
+                  263.1
+                ],
+                [
+                  -643.6,
+                  263.1
+                ],
+                [
+                  -649,
+                  249.5
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Block in the north-east",
+              "ring": [
+                [
+                  -616.4,
+                  198.5
+                ],
+                [
+                  -595.7,
+                  197.6
+                ],
+                [
+                  -595.7,
+                  214.2
+                ],
+                [
+                  -598.6,
+                  213.4
+                ],
+                [
+                  -615.9,
+                  208.2
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Terrace in the east",
+              "ring": [
+                [
+                  -598.6,
+                  213.4
+                ],
+                [
+                  -595.7,
+                  214.2
+                ],
+                [
+                  -590.7,
+                  240.9
+                ],
+                [
+                  -605.3,
+                  240.9
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Block in the east",
+              "ring": [
+                [
+                  -605.3,
+                  240.9
+                ],
+                [
+                  -590.7,
+                  240.9
+                ],
+                [
+                  -588.3,
+                  263.1
+                ],
+                [
+                  -610.7,
+                  263.1
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Southern block",
+              "ring": [
+                [
+                  -653.6,
+                  263.1
+                ],
+                [
+                  -588.3,
+                  263.1
+                ],
+                [
+                  -587.4,
+                  270.9
+                ],
+                [
+                  -646.4,
+                  284.5
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Minaret, turned like the hall",
+              "at": [
+                -640.6,
+                254.4
+              ],
+              "size": [
+                5.8,
+                5.8
+              ],
+              "turn": 16.5,
+              "source": "esri"
+            },
+            {
+              "what": "Porch on the road",
+              "at": [
+                -667.6,
+                220.7
+              ],
+              "size": [
+                4.6,
+                3.2
+              ],
+              "turn": 73.8,
+              "source": "photos"
+            },
+            {
+              "what": "School wing on the road, north of the alley",
+              "ring": [
+                [
+                  -683,
+                  172
+                ],
+                [
+                  -669.5,
+                  171
+                ],
+                [
+                  -665.2,
+                  188.5
+                ],
+                [
+                  -663.5,
+                  198
+                ],
+                [
+                  -673.5,
+                  200.5
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "School wing along the alley",
+              "ring": [
+                [
+                  -665.2,
+                  188.5
+                ],
+                [
+                  -596.5,
+                  186
+                ],
+                [
+                  -595.7,
+                  194.5
+                ],
+                [
+                  -663.5,
+                  198
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Court of the school",
+              "ring": [
+                [
+                  -669.5,
+                  171
+                ],
+                [
+                  -609.5,
+                  167.5
+                ],
+                [
+                  -608.5,
+                  186.4
+                ],
+                [
+                  -665.2,
+                  188.5
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Eastern part of the school",
+              "ring": [
+                [
+                  -609.5,
+                  167.5
+                ],
+                [
+                  -597.5,
+                  166.7
+                ],
+                [
+                  -596.5,
+                  186
+                ],
+                [
+                  -608.5,
+                  186.4
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Long ochre street front with a school wing (two rows of windows). Porch with a balustrade, white twisted columns and arches, patterned metal doors, steps in red tile. Court with arcades, white and green. Minaret: slimmer than the old one, sharp edges, four horns, many small square openings, ochre."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": 1981,
+          "text": "Built.",
+          "source": "laasaker"
+        },
+        {
+          "year": 2014,
+          "text": "Work on the minaret began on 16 May.",
+          "source": "laasaker"
+        },
+        {
+          "year": 2017,
+          "text": "Film of the building work published; the minaret is finished at its end.",
+          "source": "press"
+        }
+      ],
+      "photos": [
+        "images/modern/2018_panorama_ksar_minaret_palms.jpg",
+        "images/modern/kaf_hamouda_porch_and_minaret_night.jpg",
+        "images/research/frames_IjBv22_bl5g.jpg",
+        "images/atmzab/tamejjida_Kaf_hammouda/مسجد_كاف_حموده_3.webp",
+        "images/atmzab/tamejjida_Kaf_hammouda/كاف_حموده_برڤان.webp",
+        "images/atmzab/portre/بمئذنتين.webp"
+      ],
+      "uncertain": [
+        "Height of the minaret: about 34 m, worked out from the panorama of 2018 and from a film taken in the street. It may be 30 to 37",
+        "The eastern and northern sides, and the windows there",
+        "How the arches run around the courts: the photographs show only parts of them",
+        "The school next to the mosque: only its front on the road is seen"
+      ],
+      "dimensions": {
+        "derived": {
+          "note": "Height from the panorama of 2018 (35 m) and from a film in the street (34 m), about 12 % uncertain. Widths are those of a face, by metres above the ground; the panorama sees the tower nearly on a corner.",
+          "source": "photos",
+          "height_m": 34,
+          "profile": [
+            [
+              32,
+              1.85
+            ],
+            [
+              22.6,
+              3.15
+            ],
+            [
+              13.6,
+              4.2
+            ],
+            [
+              9.7,
+              4.65
+            ],
+            [
+              0,
+              5.8
+            ]
+          ]
+        }
+      },
+      "sources": [
+        "esri",
+        "photos",
+        "osm"
+      ]
+    },
+    {
+      "id": "sheikh-amer-central-mosque",
+      "name": {
+        "ar": "مسجد الشيخ عامر المركزي",
+        "fr": "Mosquée Cheikh Amer (centrale)",
+        "en": "Sheikh Amer Central Mosque",
+        "other": [
+          "مسجد الشيخ عامر"
+        ]
+      },
+      "category": "mosque",
+      "position": {
+        "lat": 32.83116,
+        "lon": 3.77799,
+        "footprint": "ms 5454 (whole compound, about 84 x 80 m)",
+        "confidence": "probable",
+        "basis": "Large hall turned to the direction of prayer, in one compound with the El Feth branch school (OSM node 4322936690). The text says mosque and school opened together. The other two mosques of this name are younger, so the one of 1998 is taken as the Central one",
+        "site": {
+          "note": "Traced on the aerial view. The offset of that picture was worked out for this place from the streets and the houses around it. The walls may stand up to 2 m from here. The mosque lies between two streets",
+          "parts": [
+            {
+              "what": "Hall under one white roof, turned to the direction of prayer",
+              "ring": [
+                [
+                  1227.6,
+                  -150.3
+                ],
+                [
+                  1244,
+                  -137.9
+                ],
+                [
+                  1227.6,
+                  -98.9
+                ],
+                [
+                  1219.6,
+                  -94.8
+                ],
+                [
+                  1203.1,
+                  -110.6
+                ],
+                [
+                  1211.6,
+                  -121.8
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Long school wing along the northern side",
+              "ring": [
+                [
+                  1186.1,
+                  -130.9
+                ],
+                [
+                  1225,
+                  -162.2
+                ],
+                [
+                  1231.9,
+                  -153.8
+                ],
+                [
+                  1192.9,
+                  -122.4
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Short wing on the western street",
+              "ring": [
+                [
+                  1192.9,
+                  -122.4
+                ],
+                [
+                  1204.3,
+                  -131.6
+                ],
+                [
+                  1211.6,
+                  -121.8
+                ],
+                [
+                  1203.1,
+                  -110.6
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Court between the wings and the hall",
+              "ring": [
+                [
+                  1204.3,
+                  -131.6
+                ],
+                [
+                  1227.6,
+                  -150.3
+                ],
+                [
+                  1211.6,
+                  -121.8
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "unknown",
+        "today": "Large white flat roof with a long school wing along the northern side, from above only."
+      },
+      "stateShown": "today",
+      "model": "dedicated-plain",
+      "history": [
+        {
+          "year": 1998,
+          "text": "Mosque and school opened on 10 October.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "satellite/REFERENCE_ONLY_esri_crops_mosque_candidates.png"
+      ],
+      "uncertain": [
+        "That the mosque of 1998 is the one called Central today",
+        "Outside view, entrance, and whether it has a minaret",
+        "Windows and doors stand in plain rows. No source shows them, nor the colour of the walls"
+      ],
+      "sources": [
+        "esri",
+        "osm",
+        "laasaker"
+      ]
+    },
+    {
+      "id": "sheikh-amer-east-mosque",
+      "name": {
+        "ar": "مسجد الشيخ عامر الشرقي",
+        "fr": "Mosquée Cheikh Amer (est)",
+        "en": "Sheikh Amer East Mosque"
+      },
+      "category": "mosque",
+      "position": {
+        "lat": null,
+        "lon": null,
+        "footprint": null,
+        "confidence": "unknown",
+        "basis": "Named by local video channels. No map has the name"
+      },
+      "appearance": {
+        "confidence": "unknown"
+      },
+      "stateShown": "today",
+      "model": "waits for its place",
+      "history": [
+        {
+          "year": null,
+          "text": "A text lists a mosque at the 60 dwellings of the Sheikh Amer quarter, perhaps this one. Under construction when the source was written.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "satellite/REFERENCE_ONLY_esri_crops_mosque_candidates.png"
+      ],
+      "uncertain": [
+        "Position",
+        "Outside view",
+        "Year",
+        "That the mosque at the 60 dwellings is the East one"
+      ],
+      "candidates": [
+        {
+          "footprint": "osm node/5488932561",
+          "lat": 32.83474,
+          "lon": 3.78607,
+          "why": "Large white hall, 850 m east of the Central mosque, turned the same way. The only mosque the map has on that side. Against it: a detail of the map entry does not fit the text"
+        }
+      ],
+      "sources": [
+        "press"
+      ]
+    },
+    {
+      "id": "sheikh-amer-west-mosque",
+      "name": {
+        "ar": "مسجد الشيخ عامر الغربي",
+        "fr": "Mosquée Cheikh Amer (ouest)",
+        "en": "Sheikh Amer West Mosque"
+      },
+      "category": "mosque",
+      "position": {
+        "lat": null,
+        "lon": null,
+        "footprint": null,
+        "confidence": "unknown",
+        "basis": "Named by local video channels. No map has the name"
+      },
+      "appearance": {
+        "confidence": "unknown"
+      },
+      "stateShown": "today",
+      "model": "waits for its place",
+      "history": [
+        {
+          "year": null,
+          "text": "A text lists a mosque in the quarter Sheikh Amer 2, perhaps this one. Under construction when the source was written.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [],
+      "uncertain": [
+        "Position. The street Cheikh Amer 2 (osm way/385547076, about 32.8335 N, 3.7734 E) lies about 500 m west of the Central mosque. The aerial view shows its quarter half built, without a mosque",
+        "Outside view",
+        "Year",
+        "That the mosque of Sheikh Amer 2 is the West one"
+      ],
+      "sources": [
+        "press",
+        "osm"
+      ]
+    },
+    {
+      "id": "boukhari-mosque",
+      "name": {
+        "ar": "مسجد الإمام البخاري",
+        "fr": "Mosquée El Imam El Boukhari",
+        "en": "Imam Al-Bukhari Mosque"
+      },
+      "category": "mosque",
+      "position": {
+        "lat": 32.82667,
+        "lon": 3.76562,
+        "footprint": "osm way/359633160",
+        "confidence": "sure",
+        "basis": "Named in OSM",
+        "site": {
+          "note": "Traced on the aerial view. The offset of that picture was worked out for this place from the streets and the houses around it. The walls may stand up to 2 m from here. The entrance court, the corner and the block north of it were matched with a film of the street",
+          "parts": [
+            {
+              "what": "Hall under one white roof",
+              "ring": [
+                [
+                  54.3,
+                  344.2
+                ],
+                [
+                  66.6,
+                  339.7
+                ],
+                [
+                  84.9,
+                  379.4
+                ],
+                [
+                  82.3,
+                  382.5
+                ],
+                [
+                  55.8,
+                  391.7
+                ],
+                [
+                  50.6,
+                  387.2
+                ],
+                [
+                  51.3,
+                  380.2
+                ],
+                [
+                  55,
+                  357.2
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Block on the avenue, in the north",
+              "ring": [
+                [
+                  27.3,
+                  349.9
+                ],
+                [
+                  52.3,
+                  343.9
+                ],
+                [
+                  55,
+                  357.2
+                ],
+                [
+                  34.8,
+                  363.7
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Block on the avenue, in the middle",
+              "ring": [
+                [
+                  34.8,
+                  363.7
+                ],
+                [
+                  55,
+                  357.2
+                ],
+                [
+                  51.3,
+                  380.2
+                ],
+                [
+                  41.6,
+                  380.2
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Entrance court",
+              "ring": [
+                [
+                  41.6,
+                  380.2
+                ],
+                [
+                  51.3,
+                  380.2
+                ],
+                [
+                  50.6,
+                  387.2
+                ],
+                [
+                  45,
+                  388.4
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Corner building with the name",
+              "ring": [
+                [
+                  45,
+                  388.4
+                ],
+                [
+                  50.6,
+                  387.2
+                ],
+                [
+                  55.8,
+                  391.7
+                ],
+                [
+                  53.3,
+                  396.5
+                ],
+                [
+                  48.9,
+                  398
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "partly",
+        "today": "On the avenue. A corner building with the name on a board and a long window of glass blocks, a wall under climbing plants with purple flowers, a white gate with a round arch, a lattice and a red sign, and beside it an ochre house with twin round-arched windows. The hall behind has a large flat roof."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": 1973,
+          "text": "Opened.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "images/research/frames_TlUvQIt-Twk.jpg",
+        "satellite/REFERENCE_ONLY_esri_crops_mosques.png"
+      ],
+      "uncertain": [
+        "The southern, northern and eastern sides, and what stands behind the gate",
+        "A wide arch over the pavement that a film shows close to the mosque: its place is not known, so it is not built",
+        "Whether it has a minaret",
+        "Windows and doors of the sides that no picture shows stand in plain rows"
+      ],
+      "sources": [
+        "osm",
+        "esri",
+        "photos"
+      ]
+    },
+    {
+      "id": "el-feth-old",
+      "name": {
+        "ar": "مدرسة الفتح القرآنية القديمة",
+        "fr": "Ancienne école coranique El Feth",
+        "en": "Old El Feth Quranic School"
+      },
+      "category": "school",
+      "position": {
+        "lat": 32.83195,
+        "lon": 3.76592,
+        "footprint": null,
+        "confidence": "probable",
+        "basis": "Long narrow roof, about 8 m wide and at least 40 m long, above the road at the north-east edge of the ksar, on the aerial view. Bare slope in front, as in the photographs. The OSM node 4323049689 lies 50 m further south, among dense houses without a slope",
+        "site": {
+          "note": "Measured on the aerial view, put right by the lean of the roofs. The roof runs on over the alley of the official plan: the deep, tall entrance of the photographs lies there, near the southern end",
+          "parts": [
+            {
+              "what": "Long building",
+              "at": [
+                86.3,
+                -216.2
+              ],
+              "size": [
+                41.5,
+                8.4
+              ],
+              "turn": 77,
+              "source": "esri"
+            },
+            {
+              "what": "Court behind it",
+              "at": [
+                77.4,
+                -220.8
+              ],
+              "size": [
+                26,
+                6.8
+              ],
+              "turn": 77,
+              "source": "esri"
+            },
+            {
+              "what": "Slope down to the road, with its retaining wall",
+              "ring": [
+                [
+                  85.7,
+                  -237.4
+                ],
+                [
+                  95.2,
+                  -236.4
+                ],
+                [
+                  97.4,
+                  -222.6
+                ],
+                [
+                  100.5,
+                  -208.4
+                ],
+                [
+                  104.2,
+                  -200.2
+                ],
+                [
+                  95.1,
+                  -196.9
+                ]
+              ],
+              "source": "rule"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Long building of bare stone on a steep slope above the road. Deep, tall, dark entrance with steps. Two larger windows with white frames beside it, then a row of small white-framed windows. Heavy sloping buttresses, a stone retaining wall, water spouts.",
+        "past": "Court with plastered walls, white-framed barred windows, and an outside stair over a flat arch."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": 1927,
+          "text": "The school takes over Quran teaching in the town.",
+          "source": "laasaker"
+        },
+        {
+          "year": 1945,
+          "text": "The El Feth association is founded and runs it.",
+          "source": "laasaker"
+        },
+        {
+          "year": 1960,
+          "text": "468 pupils on 1 January.",
+          "source": "atmzab"
+        }
+      ],
+      "photos": [
+        "images/atmzab/El_fath/الفتح_القديمة_2.webp",
+        "images/atmzab/El_fath/الفتح_القديمة_35.webp",
+        "images/atmzab/El_fath/01_بربورة.webp",
+        "images/atmzab/archive/تعليم_الصلاة_المدرسة_القديمة.webp",
+        "images/historic/schools/1969_el_feth_class.jpg"
+      ],
+      "uncertain": [
+        "Whether the deep entrance leads only into the school or also on to the alley behind it, as the official plan suggests",
+        "The court: its place is seen from above, its windows are known from pictures of about 1950 to 1970 only",
+        "The map point is 50 m away. One picture of its court is named after the Barbora quarter, which fits both places",
+        "The association was founded in 1945 or 1946: the texts differ",
+        "State after about 2000, the likely age of the colour photographs"
+      ],
+      "sources": [
+        "esri",
+        "photos",
+        "osm"
+      ]
+    },
+    {
+      "id": "el-feth-new",
+      "name": {
+        "ar": "مدرسة الفتح الجديدة",
+        "fr": "Nouvelle école El Feth",
+        "en": "New El Feth School"
+      },
+      "category": "school",
+      "position": {
+        "lat": 32.8286,
+        "lon": 3.7674,
+        "footprint": "ms 7533 (only a part)",
+        "confidence": "sure",
+        "basis": "Building with a long wing of about 95 x 11 m on the street and a northern wing, across the street from the Taqeblit mosque. The OSM node 4322924696 lies about 10 m from the end of the long wing, and the long arcade of the photographs fits it",
+        "site": {
+          "note": "Traced on the aerial view. The offset of that picture was worked out for this place from the streets and the houses around it. The walls may stand up to 2 m from here. The panorama of 2018 shows the same parts",
+          "parts": [
+            {
+              "what": "Long wing with the arcade",
+              "ring": [
+                [
+                  230.2,
+                  108.2
+                ],
+                [
+                  241.3,
+                  110.2
+                ],
+                [
+                  224.6,
+                  202.2
+                ],
+                [
+                  213.5,
+                  200.2
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "North wing beside the street",
+              "ring": [
+                [
+                  230.3,
+                  107.2
+                ],
+                [
+                  280.8,
+                  92.1
+                ],
+                [
+                  278.2,
+                  117.4
+                ],
+                [
+                  240.2,
+                  114.8
+                ],
+                [
+                  240.9,
+                  111.5
+                ],
+                [
+                  229.8,
+                  109.5
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Four floors, pink-brown",
+              "ring": [
+                [
+                  250.2,
+                  125.1
+                ],
+                [
+                  275.7,
+                  128.1
+                ],
+                [
+                  270.7,
+                  150.6
+                ],
+                [
+                  247.2,
+                  146.1
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Low southern wing",
+              "ring": [
+                [
+                  231.2,
+                  196.1
+                ],
+                [
+                  266.2,
+                  201.1
+                ],
+                [
+                  265.2,
+                  207.6
+                ],
+                [
+                  230,
+                  202.6
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Two floors in pale yellow. Ground floor: a long arcade of round arches on thin round columns with orange capitals. Upper floor: open gallery with square pillars and a railing.",
+        "past": "One floor only: stone edge, dark arches, thin columns, sign \"مدرسة الفتح 1927-1945\".",
+        "dimensions": {
+          "derived": {
+            "yard": 543,
+            "longWing": 551.3,
+            "northWing": 552.3,
+            "southWing": 544.4,
+            "block": 550.9,
+            "source": "photos",
+            "note": "Metres above the sea, measured in the panorama of 2018. The arcade has ten fields of 9 m with four arches each"
+          }
+        }
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [],
+      "photos": [
+        "images/atmzab/El_fath/الفتح_الجديدة.webp",
+        "images/atmzab/El_fath/01__الفتح_الجديده.webp",
+        "images/atmzab/El_fath/الفتح.webp",
+        "images/modern/2018_panorama_ksar_minaret_palms.jpg"
+      ],
+      "uncertain": [
+        "Year of building, and year of the upper floor",
+        "The street side",
+        "The buildings beside the long wing are known only from above and from the panorama of 2018"
+      ],
+      "sources": [
+        "esri",
+        "osm",
+        "photos"
+      ]
+    },
+    {
+      "id": "mouloud-kacem-school",
+      "name": {
+        "ar": "متوسطة مولود قاسم نايت بلقاسم",
+        "fr": "CEM Mouloud Kacem Naït Belkacem",
+        "en": "Mouloud Kacem Nait Belkacem Middle School"
+      },
+      "category": "school",
+      "position": {
+        "lat": 32.8295,
+        "lon": 3.7745,
+        "footprint": "ms 1961, 775, 1019, 7445",
+        "confidence": "probable",
+        "basis": "Four wings around a paved court with trees. The OSM node 4322904692 lies on the road about 45 m away, so the link is by nearness and by the court in the photograph",
+        "site": {
+          "note": "Traced on the aerial view. The offset of that picture was worked out for this place from the streets and the houses around it. The walls may stand up to 2 m from here. Wings around a court with trees",
+          "parts": [
+            {
+              "what": "Western wing",
+              "ring": [
+                [
+                  849.3,
+                  54.5
+                ],
+                [
+                  858.3,
+                  50
+                ],
+                [
+                  870.1,
+                  71
+                ],
+                [
+                  861.3,
+                  77.8
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Corner in the south-west",
+              "ring": [
+                [
+                  861.3,
+                  77.8
+                ],
+                [
+                  870.1,
+                  71
+                ],
+                [
+                  880.2,
+                  69
+                ],
+                [
+                  884.3,
+                  75.5
+                ],
+                [
+                  890.4,
+                  85.3
+                ],
+                [
+                  872.1,
+                  94.3
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Southern wing",
+              "ring": [
+                [
+                  884.3,
+                  75.5
+                ],
+                [
+                  903.4,
+                  65.4
+                ],
+                [
+                  905.9,
+                  71
+                ],
+                [
+                  889.5,
+                  83.9
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Eastern wing",
+              "ring": [
+                [
+                  887.7,
+                  31.1
+                ],
+                [
+                  895.3,
+                  28.2
+                ],
+                [
+                  913.3,
+                  63.6
+                ],
+                [
+                  904.6,
+                  68.3
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Block in the north",
+              "ring": [
+                [
+                  869.4,
+                  43.7
+                ],
+                [
+                  882.9,
+                  35.8
+                ],
+                [
+                  887,
+                  43.3
+                ],
+                [
+                  873.4,
+                  52.1
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Paved court with trees",
+              "ring": [
+                [
+                  858.3,
+                  50
+                ],
+                [
+                  869.4,
+                  43.7
+                ],
+                [
+                  873.4,
+                  52.1
+                ],
+                [
+                  887,
+                  43.3
+                ],
+                [
+                  882.9,
+                  35.8
+                ],
+                [
+                  887.7,
+                  31.1
+                ],
+                [
+                  903.4,
+                  65.4
+                ],
+                [
+                  884.3,
+                  75.5
+                ],
+                [
+                  880.2,
+                  69
+                ],
+                [
+                  870.1,
+                  71
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "partly",
+        "today": "Broken outline round a paved court. Ochre and pale walls with arched niches, tiled foot, trees."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [],
+      "photos": [
+        "images/modern/mouloud_kacem_courtyard.jpg",
+        "satellite/REFERENCE_ONLY_esri_crops_schools_landmarks.png"
+      ],
+      "uncertain": [
+        "Street front and gate",
+        "Which side of the court the photograph shows",
+        "Year of building",
+        "Windows on the outer sides stand in plain rows. No source shows them"
+      ],
+      "sources": [
+        "esri",
+        "osm",
+        "photos"
+      ]
+    },
+    {
+      "id": "emir-abdelkader-school",
+      "name": {
+        "ar": "مدرسة الأمير عبد القادر",
+        "fr": "École Emir Abdelkader",
+        "en": "Emir Abdelkader School"
+      },
+      "category": "school",
+      "position": {
+        "lat": 32.82849,
+        "lon": 3.76262,
+        "footprint": "osm way/309980222",
+        "confidence": "sure",
+        "basis": "Named \"El Amir\" in OSM; the text puts it in the Boudouaya quarter beside the post office",
+        "site": {
+          "note": "Traced on the aerial view. The offset of that picture was worked out for this place from the streets and the houses around it. The walls may stand up to 2 m from here. The outline of the map gives the size of the compound",
+          "parts": [
+            {
+              "what": "Northern part",
+              "ring": [
+                [
+                  -242.3,
+                  139.9
+                ],
+                [
+                  -219.3,
+                  136.9
+                ],
+                [
+                  -217.8,
+                  148.4
+                ],
+                [
+                  -239.3,
+                  152.4
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Wing on the street",
+              "ring": [
+                [
+                  -220.1,
+                  148.8
+                ],
+                [
+                  -214.6,
+                  148
+                ],
+                [
+                  -209.1,
+                  187.4
+                ],
+                [
+                  -216,
+                  188.9
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Large roof in the south",
+              "ring": [
+                [
+                  -242.8,
+                  177.4
+                ],
+                [
+                  -221.1,
+                  173.4
+                ],
+                [
+                  -220.6,
+                  192.9
+                ],
+                [
+                  -239.6,
+                  195.4
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Small white roof in the court",
+              "ring": [
+                [
+                  -248.8,
+                  149.9
+                ],
+                [
+                  -241.8,
+                  148.4
+                ],
+                [
+                  -240.8,
+                  153.9
+                ],
+                [
+                  -246.8,
+                  155.4
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "The whole compound, with its court and trees",
+              "ring": [
+                [
+                  -253.3,
+                  138.9
+                ],
+                [
+                  -219.3,
+                  135.9
+                ],
+                [
+                  -214.6,
+                  148
+                ],
+                [
+                  -207.3,
+                  192.4
+                ],
+                [
+                  -237.8,
+                  202.4
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "unknown",
+        "today": "Long wings round a court with a large tree, from above only."
+      },
+      "stateShown": "today",
+      "model": "dedicated-plain",
+      "history": [
+        {
+          "year": null,
+          "text": "Stands where the lime kilns of the Bettoula family were.",
+          "source": "laasaker"
+        },
+        {
+          "year": 1975,
+          "text": "Class photograph 1975-1976.",
+          "source": "abbassa"
+        }
+      ],
+      "photos": [
+        "images/historic/schools/1975_emir_abdelkader_class.jpg",
+        "satellite/REFERENCE_ONLY_esri_crops_schools_landmarks.png"
+      ],
+      "uncertain": [
+        "No picture of the building. The class photograph shows only a blank wall",
+        "Windows and doors stand in plain rows. No source shows them, nor the colour of the walls"
+      ],
+      "sources": [
+        "osm",
+        "laasaker",
+        "esri"
+      ]
+    },
+    {
+      "id": "lalla-sahla",
+      "name": {
+        "ar": "مقام لالة ساهلة",
+        "fr": "Lalla Sahla",
+        "en": "Lalla Sahla shrine",
+        "other": [
+          "لالة سهلة",
+          "لالا ساهلا بودوايا"
+        ]
+      },
+      "category": "shrine",
+      "position": {
+        "lat": 32.82752,
+        "lon": 3.76498,
+        "footprint": null,
+        "confidence": "sure",
+        "basis": "OSM node 4322932691 lies on the crossing of the Boudouaya quarter; the text agrees. On the aerial view a pale green spot of about 2.5 m lies beside a palm at its south-western corner. A photograph shows the shrine beside a palm",
+        "site": {
+          "note": "Measured on the aerial view. The size of the wall is an estimate from the photographs",
+          "parts": [
+            {
+              "what": "Mausoleum and its low wall",
+              "at": [
+                -2.8,
+                275.6
+              ],
+              "size": [
+                6.4,
+                7.4
+              ],
+              "turn": -8,
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Small open cube on four corner pillars with pointed arches, painted turquoise. Cream dome with a red star and crescent, turned finials at the corners. Low stone wall with a red, white and green edge, shops around.",
+        "past": "White, with four plain horns and a small pointed cone, alone on a bare plain at the road south of the town, on a low platform."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "above": { "turn": -42, "tilt": 22, "far": 34 },
+      "history": [
+        {
+          "year": 1910,
+          "text": "Built about 1910 as a prayer place for travellers. People said goodbye here with \"may God make it easy\" (يسهل).",
+          "source": "atmzab"
+        },
+        {
+          "year": 1990,
+          "text": "Repaired after 1990.",
+          "source": "atmzab"
+        }
+      ],
+      "photos": [
+        "images/atmzab/lalla_sahla/لالا_ساهلا_بودوايا.jpg",
+        "images/atmzab/lalla_sahla/لالا_ساهلا_10.webp",
+        "images/atmzab/Divers/Bergan_lala_sahla.jpg",
+        "images/historic/postcards/01_mausoleum_lalla_sahla.jpg"
+      ],
+      "uncertain": [
+        "Whether the wall or the iron fence is the present state",
+        "Postcard 512 says only \"Mausolée\". Same pillars, horns, platform, road and grove as the old photograph of Lalla Sahla"
+      ],
+      "sources": [
+        "osm",
+        "esri",
+        "photos"
+      ]
+    },
+    {
+      "id": "old-souk",
+      "name": {
+        "ar": "السوق القديم",
+        "fr": "Le vieux marché",
+        "en": "Old souk"
+      },
+      "category": "market square",
+      "position": {
+        "lat": 32.8307,
+        "lon": 3.7643,
+        "footprint": null,
+        "confidence": "sure",
+        "basis": "Open rectangle on the aerial view and S on the official plan. The OSM node 4323052698 lies at its eastern end",
+        "site": {
+          "note": "Measured on the aerial view, put right by the lean of the roofs. The sizes of the arcades come from postcards 32 and 41 and the photographs of 2011",
+          "parts": [
+            {
+              "what": "Paved ground of the square",
+              "at": [
+                -58.7,
+                -75.2
+              ],
+              "size": [
+                44,
+                12.4
+              ],
+              "turn": 7,
+              "source": "esri"
+            },
+            {
+              "what": "Arcade on the north side",
+              "at": [
+                -57.75,
+                -83
+              ],
+              "size": [
+                44,
+                3.4
+              ],
+              "turn": 7,
+              "source": "esri"
+            },
+            {
+              "what": "Arcade on the south side",
+              "at": [
+                -59.7,
+                -67.3
+              ],
+              "size": [
+                44,
+                3.4
+              ],
+              "turn": 7,
+              "source": "esri"
+            },
+            {
+              "what": "Former town hall at the west end",
+              "at": [
+                -86.7,
+                -78.8
+              ],
+              "size": [
+                12.5,
+                14
+              ],
+              "turn": 7,
+              "source": "esri"
+            },
+            {
+              "what": "House over the passage at the east end",
+              "at": [
+                -32.6,
+                -72.8
+              ],
+              "size": [
+                8.5,
+                12
+              ],
+              "turn": 7,
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Long paved square, about 40 m from west to east. Arcades of round arches on both long sides, pink-ochre and cream render, few windows above, wooden shutters, lanterns. West end: a wall over four arches, with four windows, a sign board over the door and a flagpole on the roof; beside it a projecting corner with one wide arch.",
+        "past": "East end: a house over one very wide low arch, with a balcony on corbels and three tall windows. The building at the west end was the town hall. Two pointed roof turrets on the north side."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "above": { "turn": 88, "tilt": 36, "far": 72 },
+      "history": [
+        {
+          "year": null,
+          "text": "The market moved twice, from the upper to the middle and then to the lower street, as the town grew.",
+          "source": "laasaker"
+        },
+        {
+          "year": 1956,
+          "text": "On 3 November a passage was opened to it from the motor road.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "images/modern/2011_market_square.jpg",
+        "images/modern/2011_old_souk_arcades.jpg",
+        "images/historic/postcards/03_market_minaret_card32.jpg",
+        "images/historic/postcards/05_market_town_hall_side_card41.jpg",
+        "images/historic/postcards/04_town_hall_on_market.jpg",
+        "images/atmzab/SSouq/بريان_السوق_3.webp",
+        "images/atmzab/SSouq/بريان_السوق_2.webp",
+        "images/opvm/brochures/117_guide_monuments/75.jpg"
+      ],
+      "uncertain": [
+        "Exact width, and the number of arches in the eastern half. The western half was measured in postcard 41",
+        "The east end today. The aerial view shows that a roof still spans the street there. The wide arch below it is known from old pictures only, and its balcony and windows are left out"
+      ],
+      "sources": [
+        "esri",
+        "opvm",
+        "osm",
+        "photos"
+      ]
+    },
+    {
+      "id": "market-street",
+      "name": {
+        "ar": "شارع السوق",
+        "fr": "Rue du marché",
+        "en": "Market street"
+      },
+      "category": "street",
+      "position": {
+        "lat": 32.83,
+        "lon": 3.7648,
+        "footprint": null,
+        "confidence": "probable",
+        "basis": "Runs south from the eastern end of the souk; course on the official plan (OSM way 383965879). The aerial view shows a roof over it about 85 m south of the souk",
+        "site": {
+          "note": "The street itself. The shops stand on the walls of the houses beside it",
+          "parts": [
+            {
+              "what": "The street",
+              "street": "osm/383965879"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Narrow, paved with squared stone and a middle gutter. Shops with metal shutters in blue, green and turquoise. Yellow and pink render with a darker foot, a covered passage with an arch, a reed shade, cables."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "above": { "turn": 178, "tilt": 28, "far": 120 },
+      "history": [],
+      "photos": [
+        "images/atmzab/Rue/السوق_02.jpg",
+        "images/atmzab/Rue/السوق_03.webp",
+        "images/atmzab/Rue/السوق.webp",
+        "images/atmzab/Rue/شارع_السوق_65.webp",
+        "images/atmzab/SSouq/سوق_برڤان.webp"
+      ],
+      "uncertain": [
+        "Which section each photograph shows. The arched passage stands where the aerial view shows a roof over the street",
+        "Order and colours of the shops"
+      ],
+      "sources": [
+        "opvm",
+        "osm",
+        "esri",
+        "photos"
+      ]
+    },
+    {
+      "id": "old-cemetery",
+      "name": {
+        "ar": "المقبرة القديمة",
+        "fr": "Ancien cimetière",
+        "en": "Old cemetery with shrines",
+        "other": [
+          "الثنية",
+          "مقبرة حمو ن سالم"
+        ]
+      },
+      "category": "cemetery",
+      "position": {
+        "lat": 32.8323,
+        "lon": 3.7646,
+        "footprint": null,
+        "confidence": "probable",
+        "basis": "Open ground north-west of the ksar beside the Sidi Smahi mosque; OSM point Hachoud (node 4323022795) at its edge",
+        "site": {
+          "note": "The block between the streets. The shrines were placed with the newest photograph: its direction follows from the old minaret in it, and the largest shrine is a white spot at the eastern edge on the aerial view",
+          "parts": [
+            {
+              "what": "Whole block between the streets",
+              "block": [
+                -42,
+                -258
+              ]
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Stony ground with plain upright stones. White shrines at the edge towards the ksar: one made of an open arch and a closed room, each with a pointed cone and corner horns, and one open on four pillars. Garden wall and palms on one side, stone houses of the ksar on the other. In 2008 the shrines were painted pale turquoise, in the newest photograph they are white again."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": null,
+          "text": "First cemetery of the town, shared by all its people. Shrines of Ammi Hachoud and Sidi Smahi.",
+          "source": "atmzab"
+        },
+        {
+          "year": 2008,
+          "text": "Flooded.",
+          "source": "atmzab"
+        }
+      ],
+      "photos": [
+        "images/atmzab/hemmou_n_salem/مقام_سيدي_حشود__برڤان_3.webp",
+        "images/atmzab/hemmou_n_salem/مقام_سيدي_حشود__برڤان.jpg",
+        "images/atmzab/hemmou_n_salem/مقبرة_حمو_ن_سالم_برڤان_3.webp",
+        "images/atmzab/hemmou_n_salem/ن_سالم_مساح_2008.webp"
+      ],
+      "uncertain": [
+        "Whether Thniya (الثنية) and Hammou n Salem are two names of one cemetery",
+        "The exact places of the smaller shrines and tombs, and which of them still stand",
+        "The course of the garden wall in the west and south. In the east it is seen in photographs and from above"
+      ],
+      "sources": [
+        "osm",
+        "esri",
+        "photos"
+      ]
+    },
+    {
+      "id": "ben-zeaker-cemetery",
+      "name": {
+        "ar": "مقبرة بن زعكر",
+        "fr": "Cimetière Ben Zeaker",
+        "en": "Ben Zeaker cemetery",
+        "other": [
+          "بن عسكر",
+          "Ben Asker"
+        ]
+      },
+      "category": "cemetery",
+      "position": {
+        "lat": 32.83097,
+        "lon": 3.76227,
+        "footprint": "osm way/287894595",
+        "confidence": "probable",
+        "basis": "OSM cemetery west of the ksar; the photographs show the ksar behind it",
+        "site": {
+          "note": "Outline of the map. The prayer terrace is measured on the aerial view",
+          "parts": [
+            {
+              "what": "Ground of the cemetery",
+              "osm": 287894595
+            },
+            {
+              "what": "Prayer terrace",
+              "at": [
+                -244.5,
+                -169.5
+              ],
+              "size": [
+                38,
+                13
+              ],
+              "turn": -37,
+              "source": "esri"
+            },
+            {
+              "what": "Basin with blue water",
+              "ring": [
+                [
+                  -306,
+                  -189
+                ],
+                [
+                  -300,
+                  -194.5
+                ],
+                [
+                  -291,
+                  -196.5
+                ],
+                [
+                  -278,
+                  -192
+                ],
+                [
+                  -264.5,
+                  -184.5
+                ],
+                [
+                  -267,
+                  -171
+                ],
+                [
+                  -268.5,
+                  -160.5
+                ],
+                [
+                  -278,
+                  -154
+                ],
+                [
+                  -285,
+                  -149.5
+                ],
+                [
+                  -289.5,
+                  -150.5
+                ],
+                [
+                  -293,
+                  -161
+                ],
+                [
+                  -297.5,
+                  -173
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Reddish stony slope with small upright stones, white-topped walls, a prayer terrace, a winding path. The classic view of the town with the old minaret on the left."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": 1953,
+          "text": "Old prayer place rebuilt in 1953 and 1954.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "images/atmzab/ben_ze3ker/تمنضلت_ن_بن_زعكر_03.webp",
+        "images/atmzab/portre/بريان_42.webp",
+        "images/atmzab/portre/بريان_49.webp"
+      ],
+      "uncertain": [
+        "Name of the cemetery on this ground",
+        "The curved walls beside the terrace: known from one photograph, their exact course is not",
+        "The basin with blue water above it: its outline comes from the aerial view. What it serves, and its rim, are not known"
+      ],
+      "sources": [
+        "osm",
+        "esri",
+        "photos"
+      ]
+    },
+    {
+      "id": "great-north-gate",
+      "name": {
+        "ar": "الباب الكبير الظهراوي",
+        "fr": "Grande porte nord",
+        "en": "Great north gate"
+      },
+      "category": "gate, lost",
+      "position": {
+        "lat": 32.8321,
+        "lon": 3.7647,
+        "footprint": null,
+        "confidence": "probable",
+        "basis": "The text puts it beside the old cemetery; the mosque of 1882 was built at it"
+      },
+      "appearance": {
+        "confidence": "unknown",
+        "past": "Large gate of two leaves. Above it a guard room of two chambers with two pillars and openings for rifles."
+      },
+      "stateShown": "Gone. Known from a text",
+      "model": "marker",
+      "above": { "turn": -60, "tilt": 30, "far": 14 },
+      "history": [
+        {
+          "year": null,
+          "text": "As old as the town. Closed at night, with a guard. Travellers fired powder here when they came home.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [],
+      "uncertain": [
+        "Exact place, and every detail that the text does not give"
+      ],
+      "sources": [
+        "laasaker"
+      ],
+      "view": {
+        "from": [-14.6, -221.6],
+        "to": [-18.2, -225.2]
+      },
+      "sign": {
+        "at": [-18.2, -225.2],
+        "turn": 135,
+        "says": {
+          "ar": "كان قرب هذا الموضع، ولم يعد قائما اليوم",
+          "fr": "Elle se trouvait près d’ici. Elle n’existe plus.",
+          "en": "It stood near here. It is gone today."
+        }
+      }
+    },
+    {
+      "id": "other-gates",
+      "name": {
+        "ar": "أبواب البلدة",
+        "fr": "Autres portes",
+        "en": "Other town gates"
+      },
+      "category": "gate, lost",
+      "position": {
+        "lat": null,
+        "lon": null,
+        "footprint": null,
+        "confidence": "unknown",
+        "basis": "Not found on any map or in any text"
+      },
+      "appearance": {
+        "confidence": "unknown"
+      },
+      "stateShown": "Gone. Known from a text",
+      "model": "marker, waits for its place",
+      "history": [
+        {
+          "year": null,
+          "text": "Listed: Ben Asker street; two at the old cemetery; Khalef street; one at the house of the Nechachba and Ouled Younes; one in the main shop street north of Lalla Sahla; the middle street; the upper street at the Taqeblit mosque; three at Boutara; two at Kharradja; one at the old El Feth school.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "images/atmzab/archive/أرشيف__بريان_تحمالت_ن_بنزعكر.webp"
+      ],
+      "uncertain": [
+        "All positions",
+        "Whether the covered passage in the photograph was one of them"
+      ],
+      "sources": [
+        "laasaker"
+      ]
+    },
+    {
+      "id": "watch-towers",
+      "name": {
+        "ar": "الأبراج",
+        "fr": "Tours de guet",
+        "en": "Watch towers"
+      },
+      "category": "defence, lost",
+      "position": {
+        "lat": null,
+        "lon": null,
+        "footprint": null,
+        "confidence": "unknown",
+        "basis": "Not found on any map or in any text"
+      },
+      "appearance": {
+        "confidence": "partly",
+        "past": "Square towers on the crest, left of the minaret, on an engraving."
+      },
+      "stateShown": "Gone. Known from a text and an engraving",
+      "model": "marker, waits for its place",
+      "history": [
+        {
+          "year": null,
+          "text": "Three: opposite the Ben Asker cemetery; beside the house of the Nechachba and Ouled Younes; on the southern side. All taken down.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "images/atmzab/archive/bergane_22.jpg"
+      ],
+      "uncertain": [
+        "Positions. The engraving shows square towers on the crest, left of the minaret"
+      ],
+      "sources": [
+        "laasaker"
+      ]
+    },
+    {
+      "id": "rampart-houses",
+      "name": {
+        "ar": "المساكن المحصنة",
+        "fr": "Maisons-remparts",
+        "en": "Rampart houses"
+      },
+      "category": "defence",
+      "position": {
+        "lat": 32.83267,
+        "lon": 3.76534,
+        "footprint": null,
+        "confidence": "probable",
+        "basis": "Northern tip of the ksar, official plan",
+        "site": {
+          "note": "On the aerial view a block with three outer sides stands above the bend of the road, beside a narrow alley. Its shape was measured there and fitted to the road of the map",
+          "parts": [
+            {
+              "what": "Houses on the boulders",
+              "ring": [
+                [
+                  24.6,
+                  -299
+                ],
+                [
+                  28.6,
+                  -302.5
+                ],
+                [
+                  34.6,
+                  -304
+                ],
+                [
+                  39,
+                  -299.6
+                ],
+                [
+                  38.5,
+                  -297.2
+                ],
+                [
+                  41,
+                  -291.2
+                ],
+                [
+                  24.9,
+                  -289.6
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Boulders before it",
+              "ring": [
+                [
+                  24.6,
+                  -299
+                ],
+                [
+                  22.9,
+                  -303.5
+                ],
+                [
+                  27.2,
+                  -308.2
+                ],
+                [
+                  36.5,
+                  -307.2
+                ],
+                [
+                  41.6,
+                  -304.4
+                ],
+                [
+                  41.4,
+                  -300.6
+                ],
+                [
+                  39,
+                  -299.6
+                ],
+                [
+                  34.6,
+                  -304
+                ],
+                [
+                  28.6,
+                  -302.5
+                ]
+              ],
+              "source": "rule"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Tall, nearly blind walls in red-brown render over stone, few small square openings, standing on boulders."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": null,
+          "text": "The town had a wall, and it fell. A later attempt to build one was not finished.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "images/opvm/brochures/117_guide_monuments/74.jpg",
+        "images/atmzab/Divers/السور.webp"
+      ],
+      "uncertain": [
+        "Which houses exactly the photograph shows. Shape and openings follow it, the place is the bend of the road above the rocks"
+      ],
+      "sources": [
+        "opvm",
+        "esri",
+        "photos"
+      ]
+    },
+    {
+      "id": "sheikh-amer-shrine",
+      "name": {
+        "ar": "مصلى الشيخ أمي عامر",
+        "fr": "Mausolée et mosalla Cheikh Ammi Amer",
+        "en": "Sheikh Ammi Amer shrine and prayer terrace"
+      },
+      "category": "shrine",
+      "position": {
+        "lat": null,
+        "lon": null,
+        "footprint": null,
+        "confidence": "unknown",
+        "basis": "On the hill Garet n Talkht, across the palm grove east of the ksar. The exact point is not on any map used"
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "White prayer terrace with a low thick wall and green lines. Beside it an open shrine on four pillars, turquoise inside, with a tall pointed dome, on a round platform. Wide view of the town with both minarets."
+      },
+      "stateShown": "today",
+      "model": "dedicated, waits for its place",
+      "history": [
+        {
+          "year": null,
+          "text": "Laid out by Sheikh Atfiyach to show the right direction of prayer, because that of the old mosque was off.",
+          "source": "atmzab"
+        }
+      ],
+      "photos": [
+        "images/research/frames_mSvqdFBIHoQ.jpg",
+        "images/atmzab/chikh_ammi_3amer/مقام_أمي_عامر_بريان_4.webp",
+        "images/atmzab/chikh_ammi_3amer/مقام_أمي_عامر_بريان_3.webp",
+        "images/atmzab/chikh_ammi_3amer/مقام_أمي_عامر_بريان_6.webp"
+      ],
+      "uncertain": [
+        "Position: to be found from the view, which shows both minarets"
+      ],
+      "sources": [
+        "atmzab",
+        "photos"
+      ]
+    },
+    {
+      "id": "palm-grove",
+      "name": {
+        "ar": "واحة نخيل بريان",
+        "fr": "Palmeraie de Berriane",
+        "en": "Palm grove"
+      },
+      "category": "palm grove",
+      "position": {
+        "lat": 32.833,
+        "lon": 3.767,
+        "footprint": null,
+        "confidence": "sure",
+        "basis": "Band along the wadis, from the satellite picture and the aerial view. The point is only for the label"
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Dense date palms of different heights over small plots with grain, vegetables and citrus. Walls of earth and stone, basins, channels that divide the water, wells with two pillars, dry-stone weirs."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": null,
+          "text": "About 25,000 palms.",
+          "source": "meige"
+        }
+      ],
+      "photos": [
+        "images/opvm/brochures/117_guide_monuments/73.jpg",
+        "images/atmzab/top_kasr/berriane.webp",
+        "images/atmzab/Divers/س_تيرست_02.jpg",
+        "images/atmzab/netham-saqy/taqsim-myah-bergan.webp",
+        "images/atmzab/Ballouh/بالوح.webp"
+      ],
+      "uncertain": [
+        "Position of single works"
+      ],
+      "sources": [
+        "sentinel", "esri",
+        "photos"
+      ],
+      "view": {
+        "from": [
+          267,
+          -290
+        ],
+        "to": [
+          271,
+          -245
+        ],
+        "far": 330
+      }
+    },
+    {
+      "id": "plateau",
+      "name": {
+        "ar": "الهضبة الصخرية",
+        "fr": "Plateau rocheux",
+        "en": "Rocky plateau and hills"
+      },
+      "category": "landscape",
+      "position": {
+        "lat": null,
+        "lon": null,
+        "footprint": null,
+        "confidence": "sure",
+        "basis": "Everywhere around the town. Shape from the height model"
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Low stony hills with flat tops, reddish soil with pale gravel, hardly any plants."
+      },
+      "stateShown": "today",
+      "model": "from the height model",
+      "history": [],
+      "photos": [
+        "images/modern/2016_plateau_north_35km.jpg",
+        "images/modern/2016_road_entry_trees.jpg",
+        "images/modern/2016_town_sign_rn1.jpg",
+        "images/research/frames_mSvqdFBIHoQ.jpg"
+      ],
+      "uncertain": [
+        "Details smaller than the 30 m cells of the height model",
+        "One photograph was taken 35 km north of the town"
+      ],
+      "sources": [
+        "dem",
+        "photos"
+      ],
+      "view": {
+        "from": [
+          890,
+          -55
+        ],
+        "to": [
+          200,
+          60
+        ],
+        "far": 900
+      }
+    },
+    {
+      "id": "wadis",
+      "name": {
+        "ar": "الأودية: بالوح، السودان، الزرقي، المداغ",
+        "fr": "Oueds Ballouh, Soudane, Zergui et Medagh",
+        "en": "Wadis Ballouh, Soudane, Zergui and Medagh"
+      },
+      "category": "wadi",
+      "position": {
+        "lat": 32.833,
+        "lon": 3.762,
+        "footprint": null,
+        "confidence": "probable",
+        "basis": "Beds on the satellite picture. The point is only for the label"
+      },
+      "appearance": {
+        "confidence": "photographed",
+        "today": "Dry sandy and stony beds between low walls, weirs and dams. Brown floods on a few days."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": 1901,
+          "text": "Flood of 30 September, eight dead.",
+          "source": "laasaker"
+        },
+        {
+          "year": 1947,
+          "text": "Ballouh dam.",
+          "source": "opvm"
+        },
+        {
+          "year": 1956,
+          "text": "Soudane dam, January.",
+          "source": "laasaker"
+        }
+      ],
+      "photos": [
+        "images/atmzab/Ballouh/بالوح_بريان_4.webp",
+        "images/atmzab/SSoudane/سودان_2011.webp",
+        "images/atmzab/SSed_n_lemlaga/اسد_ن_لملاڤا__2_برڤان.jpg"
+      ],
+      "uncertain": [
+        "Which bed has which name on the map"
+      ],
+      "sources": [
+        "sentinel",
+        "osm",
+        "photos"
+      ],
+      "view": {
+        "from": [
+          345,
+          -250
+        ],
+        "to": [
+          305,
+          -320
+        ],
+        "far": 220
+      }
+    },
+    {
+      "id": "neighbourhood-squares",
+      "name": {
+        "ar": "ساحات الأحياء",
+        "fr": "Places de quartier",
+        "en": "Neighbourhood squares"
+      },
+      "category": "square",
+      "position": {
+        "lat": null,
+        "lon": null,
+        "footprint": null,
+        "confidence": "unknown",
+        "basis": "Not found on any map or in any text"
+      },
+      "appearance": {
+        "confidence": "partly"
+      },
+      "stateShown": "today",
+      "model": "none of its own",
+      "history": [],
+      "photos": [
+        "images/atmzab/archive/أرشيف_أغرم_ن_بريان__1950.jpg"
+      ],
+      "uncertain": [
+        "Only the souk is documented by name. Other widenings come from the plan and carry no name"
+      ],
+      "sources": [
+        "opvm",
+        "osm"
+      ]
+    },
+    {
+      "id": "dar-al-hajar",
+      "name": {
+        "ar": "دار الحجر",
+        "fr": "Dar al Hajar",
+        "en": "Dar al-Hajar (house of stone)"
+      },
+      "category": "historic house",
+      "position": {
+        "lat": 32.83152,
+        "lon": 3.76564,
+        "footprint": null,
+        "confidence": "sure",
+        "basis": "OSM node 4323031691, at the north-west corner of the Barbora mosque"
+      },
+      "appearance": {
+        "confidence": "unknown"
+      },
+      "stateShown": "today",
+      "model": "marker",
+      "above": { "turn": -20, "tilt": 48, "far": 17 },
+      "history": [],
+      "photos": [],
+      "uncertain": [
+        "Which of the houses around the point it is",
+        "Look and history: no source found"
+      ],
+      "sources": [
+        "osm"
+      ],
+      "view": {
+        "from": [
+          61.5,
+          -164.8
+        ],
+        "to": [
+          58.6,
+          -169.1
+        ]
+      },
+      "sign": {
+        "at": [
+          58.6,
+          -169.1
+        ],
+        "turn": 180,
+        "says": {
+          "ar": "تقع قرب هذا الموضع. أي منزل هي؟ لم يُعرف بعد",
+          "fr": "Elle est près d’ici. On ne sait pas encore quelle maison c’est.",
+          "en": "It is near here. Which house it is, is not yet known."
+        }
+      }
+    },
+    {
+      "id": "wedding-hall",
+      "name": {
+        "ar": "دار الأعراس الجماعية",
+        "fr": "Salle des fêtes",
+        "en": "House of collective weddings"
+      },
+      "category": "community house",
+      "position": {
+        "lat": 32.83092,
+        "lon": 3.76676,
+        "footprint": null,
+        "confidence": "probable",
+        "basis": "OSM node 4323018490 (32.8309 N, 3.76647 E) lies at the western edge of a large house with a flat roof at the inner road. That this house is meant follows from its size and from the point. The place given here is the middle of the house",
+        "site": {
+          "note": "Measured on the aerial view. The slope falls to the east, so the roof lies about level with the road on its western side",
+          "parts": [
+            {
+              "what": "Main house under one flat roof",
+              "ring": [
+                [
+                  144,
+                  -125
+                ],
+                [
+                  172.5,
+                  -134.5
+                ],
+                [
+                  182.5,
+                  -104.5
+                ],
+                [
+                  146,
+                  -94
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Second flat roof south of it, narrowing towards the road",
+              "ring": [
+                [
+                  148,
+                  -92.5
+                ],
+                [
+                  181.5,
+                  -102
+                ],
+                [
+                  180.5,
+                  -64
+                ],
+                [
+                  177,
+                  -64
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "partly",
+        "today": "Large ochre house on the slope. Towards the main road two rows of tall narrow windows in groups, a flat earth-coloured roof, and a lower side to the north. About eight metres high on that side.",
+        "dimensions": {
+          "derived": {
+            "roof": 542.5,
+            "source": "photos",
+            "note": "Metres above the sea, measured in the picture from the grove, about 1.5 m sure. The road in front lies at 535 m"
+          }
+        }
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [
+        {
+          "year": 1962,
+          "text": "First collective wedding on 19 July.",
+          "source": "atmzab"
+        }
+      ],
+      "photos": [
+        "images/atmzab/top_kasr/berriane.webp"
+      ],
+      "uncertain": [
+        "That this house is the house of weddings follows only from the point in OpenStreetMap",
+        "Western side and entrance",
+        "Use of the second roof",
+        "Height of the second roof: an estimate"
+      ],
+      "sources": [
+        "osm",
+        "esri",
+        "photos"
+      ]
+    },
+    {
+      "id": "town-hall",
+      "name": {
+        "ar": "مقر البلدية",
+        "fr": "Mairie de Berriane",
+        "en": "Town hall"
+      },
+      "category": "public building",
+      "position": {
+        "lat": 32.82702,
+        "lon": 3.76404,
+        "footprint": "osm way/287789982",
+        "confidence": "sure",
+        "basis": "Named in OSM",
+        "site": {
+          "note": "Traced on the aerial view. The offset of that picture was worked out for this place from the streets and the houses around it. The walls may stand up to 2 m from here. The outline of the map gives the size of the ground",
+          "parts": [
+            {
+              "what": "Main building",
+              "ring": [
+                [
+                  -126.2,
+                  329.9
+                ],
+                [
+                  -100.2,
+                  316.4
+                ],
+                [
+                  -97.7,
+                  329.4
+                ],
+                [
+                  -90.7,
+                  344.4
+                ],
+                [
+                  -110.2,
+                  356.4
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Part around a small court, with a tree in it",
+              "ring": [
+                [
+                  -97.7,
+                  329.4
+                ],
+                [
+                  -83.2,
+                  322.4
+                ],
+                [
+                  -77.2,
+                  337.4
+                ],
+                [
+                  -90.7,
+                  344.4
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Eastern building",
+              "ring": [
+                [
+                  -83.2,
+                  307.9
+                ],
+                [
+                  -72.5,
+                  302.4
+                ],
+                [
+                  -62.5,
+                  324.4
+                ],
+                [
+                  -73.2,
+                  329.4
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Small building in the south-east",
+              "ring": [
+                [
+                  -65.7,
+                  342.4
+                ],
+                [
+                  -53.7,
+                  335.4
+                ],
+                [
+                  -50.2,
+                  341.4
+                ],
+                [
+                  -62.2,
+                  348.9
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Row of low rooms along the south",
+              "ring": [
+                [
+                  -106.7,
+                  361.9
+                ],
+                [
+                  -67.7,
+                  342.9
+                ],
+                [
+                  -64.7,
+                  348.9
+                ],
+                [
+                  -102.7,
+                  368.9
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "The whole ground, with its trees",
+              "ring": [
+                [
+                  -126.2,
+                  329.9
+                ],
+                [
+                  -100.2,
+                  316.4
+                ],
+                [
+                  -72.5,
+                  302.4
+                ],
+                [
+                  -50.2,
+                  341.4
+                ],
+                [
+                  -102.7,
+                  368.9
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "unknown",
+        "today": "Main building with a flat roof, a part around a small court, and trees along its southern side, from above only. About 7.7 m high."
+      },
+      "stateShown": "today",
+      "model": "dedicated-plain",
+      "history": [],
+      "photos": [],
+      "uncertain": [
+        "No photograph found. Only its outline from above and its height are known",
+        "Windows and doors stand in plain rows. No source shows them, nor the colour of the walls"
+      ],
+      "sources": [
+        "osm",
+        "esri"
+      ]
+    },
+    {
+      "id": "daira",
+      "name": {
+        "ar": "مقر الدائرة",
+        "fr": "Siège de la daïra",
+        "en": "Seat of the daïra"
+      },
+      "category": "public building",
+      "position": {
+        "lat": 32.82526,
+        "lon": 3.76456,
+        "footprint": "osm way/300131309",
+        "confidence": "sure",
+        "basis": "Named on the map. The photograph of 2016 shows it from the junction before it, with the flag over its entrance",
+        "site": {
+          "note": "Measured on the aerial view, moved like the outlines of the houses beside it",
+          "parts": [
+            {
+              "what": "Building",
+              "ring": [
+                [
+                  -59.2,
+                  510.8
+                ],
+                [
+                  -40.9,
+                  502.3
+                ],
+                [
+                  -18.3,
+                  546.8
+                ],
+                [
+                  -22.8,
+                  551.3
+                ]
+              ],
+              "source": "esri"
+            },
+            {
+              "what": "Garden with palms and a wall towards the junction",
+              "ring": [
+                [
+                  -68,
+                  471.3
+                ],
+                [
+                  -63,
+                  471.3
+                ],
+                [
+                  -59.3,
+                  477.3
+                ],
+                [
+                  -54.3,
+                  488.3
+                ],
+                [
+                  -46.5,
+                  504.9
+                ],
+                [
+                  -59.2,
+                  510.8
+                ],
+                [
+                  -68,
+                  505
+                ],
+                [
+                  -74.3,
+                  498.3
+                ],
+                [
+                  -77.3,
+                  488.3
+                ],
+                [
+                  -76,
+                  478.3
+                ]
+              ],
+              "source": "esri"
+            }
+          ]
+        }
+      },
+      "appearance": {
+        "confidence": "partly",
+        "today": "Long ochre building of two high floors along the main road. The northern part is higher, with tall arched windows between slim ribs. In the middle a tower-like porch with a deep arched entrance, an arched balcony over it and a flag. The southern part has two bay windows in darker ochre. In front of the northern end a garden with palms behind a wall of ochre panels with white arched niches and iron fences between them."
+      },
+      "stateShown": "today",
+      "model": "dedicated",
+      "history": [],
+      "photos": [
+        "images/modern/2016_main_street_rn1.jpg"
+      ],
+      "uncertain": [
+        "Everything the photograph does not show: the back, the southern end, and the ground floor behind the signs",
+        "Heights and places along the front were worked out from one photograph, to about half a metre",
+        "How far the wall of the garden runs on behind the trees"
+      ],
+      "sources": [
+        "osm",
+        "esri",
+        "photos"
+      ]
+    },
+    {
+      "id": "old-church",
+      "name": {
+        "ar": "الكنيسة القديمة",
+        "fr": "Ancienne église",
+        "en": "Old church"
+      },
+      "category": "church",
+      "position": {
+        "lat": null,
+        "lon": null,
+        "footprint": null,
+        "confidence": "unknown",
+        "basis": "Not found on any map or in any text"
+      },
+      "appearance": {
+        "confidence": "partly"
+      },
+      "stateShown": "Not shown",
+      "model": "not shown",
+      "history": [],
+      "photos": [
+        "images/historic/postcards/02_church_caption_unproven.jpg"
+      ],
+      "uncertain": [
+        "The card prints no place name. Only the caption of one website says Berriane, and the building is large for the few European families the history names. Not used until a second source confirms it"
+      ],
+      "sources": [
+        "abbassa"
+      ]
+    }
+  ],
+  "mosquesWithoutAName": [
+    {
+      "footprint": "osm way/287789973",
+      "lat": 32.82476,
+      "lon": 3.75332,
+      "seen": "Star-shaped pale roof beside a round water tower"
+    },
+    {
+      "footprint": "osm way/287928991",
+      "lat": 32.82198,
+      "lon": 3.75638,
+      "seen": "Plain hall in a walled plot"
+    },
+    {
+      "footprint": "osm way/359633814",
+      "lat": 32.82401,
+      "lon": 3.76051,
+      "seen": "Large hall on the avenue with the shadow of a tower"
+    },
+    {
+      "footprint": "osm way/385245168",
+      "lat": 32.81958,
+      "lon": 3.7589,
+      "seen": "Hall beside a school, at a junction"
+    },
+    {
+      "footprint": "osm node/5488932561",
+      "lat": 32.83474,
+      "lon": 3.78607,
+      "seen": "Large white hall at the eastern edge. Candidate for Sheikh Amer East"
+    },
+    {
+      "footprint": "osm node/5488932569",
+      "lat": 32.8341,
+      "lon": 3.76025,
+      "seen": "Hall on the northern road"
+    }
+  ],
+  "mosquesWithoutAPosition": [
+    {
+      "ar": "مسجد حي المداغ",
+      "opened": "1998-08-21"
+    },
+    {
+      "ar": "مسجد صرعاف",
+      "opened": "1994-08-17"
+    },
+    {
+      "ar": "مسجد حمزة بالمداغ",
+      "opened": null
+    },
+    {
+      "ar": "مسجد بابا السعد",
+      "opened": "2007-09-07"
+    },
+    {
+      "ar": "مسجد حي المنظر الجميل",
+      "opened": null
+    },
+    {
+      "ar": "مسجد حي ابتدائية النخيل",
+      "opened": null
+    },
+    {
+      "ar": "مسجد حي الكاكة",
+      "opened": null
+    },
+    {
+      "ar": "مسجد حي عين قرارة",
+      "opened": null
+    }
+  ]
+}

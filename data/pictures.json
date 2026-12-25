@@ -1,0 +1,59 @@
+{
+  "about": "Photographs that are shown beside a landmark. Only pictures whose licence allows it, without faces and number plates. `file` lies in assets/download/, `crop` is the part that is shown: left, top, width and height in points of the picture.",
+  "pictures": [
+    {
+      "id": "1885-south",
+      "file": "images/historic/1885_berrian_vue_du_sud.jpg",
+      "crop": [160, 215, 880, 285],
+      "landmarks": ["ksar", "old-minaret"],
+      "author": "Frédéric-Charles-Émile Bernard",
+      "source": "https://commons.wikimedia.org/?curid=196242559",
+      "licence": "Public domain"
+    },
+    {
+      "id": "1934-grove",
+      "file": "images/historic/1934_panorama_ORIGINAL.jpg",
+      "crop": [60, 350, 3380, 1500],
+      "landmarks": ["old-minaret", "ksar", "palm-grove"],
+      "author": "Arnold Heim",
+      "source": "https://commons.wikimedia.org/?curid=185790127",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "2011-souk",
+      "file": "images/modern/2011_market_square.jpg",
+      "crop": [0, 70, 480, 300],
+      "landmarks": ["old-souk"],
+      "author": "Mustadab",
+      "source": "https://commons.wikimedia.org/wiki/File:March%C3%A9_berriane.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "2016-daira",
+      "file": "images/modern/2016_main_street_rn1.jpg",
+      "crop": [420, 230, 600, 330],
+      "landmarks": ["daira"],
+      "author": "Habib Kaki",
+      "source": "https://commons.wikimedia.org/?curid=60973721",
+      "licence": "CC BY 3.0"
+    },
+    {
+      "id": "2016-town-sign",
+      "file": "images/modern/2016_town_sign_rn1.jpg",
+      "crop": [0, 40, 1280, 490],
+      "landmarks": ["plateau"],
+      "author": "Habib kaki",
+      "source": "https://commons.wikimedia.org/?curid=49846348",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "2018-panorama",
+      "file": "images/modern/2018_panorama_ksar_minaret_palms.jpg",
+      "crop": [0, 310, 1280, 530],
+      "landmarks": ["kaf-hamouda-mosque", "el-feth-new", "palm-grove"],
+      "author": "Yelles",
+      "source": "https://commons.wikimedia.org/?curid=68808437",
+      "licence": "CC BY-SA 4.0"
+    }
+  ]
+}

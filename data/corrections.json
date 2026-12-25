@@ -1,0 +1,1344 @@
+{
+  "about": "Corrections of the collected data, each with its reason. Lengths in metres: x east, z south of 32.8300 N, 3.7650 E. Made by hand.",
+  "plan": {
+    "file": "images/opvm/guide2012_p19_berriane_plan_and_panorama.png",
+    "coefficients": [
+      [26.9207, -243.0918],
+      [245.7327, 30.8683],
+      [492.682, 1059.1147],
+      [-0.7998, -3.8529],
+      [0.4061, -1.7672],
+      [-1.3646, -0.6301]
+    ],
+    "note": "Place on the plan in pixels: [x/300, z/300, 1, x*x, x*z, z*z] (with x and z in 300 m) times these numbers. Found by laying 2,437 points of the streets of OpenStreetMap on the drawn streets, from eleven junctions that both show. Middle distance 0.5 m, nine of ten within 0.8 m, up to about 7 m in the south."
+  },
+  "ring": {
+    "note": "The ring road around the ksar, clockwise from the north. It replaces the outline traced on the aerial view.",
+    "pieces": [
+      {
+        "way": 300131299,
+        "from": [-31, -294],
+        "to": [326, 119]
+      },
+      {
+        "way": 1096912904,
+        "from": [326, 119],
+        "to": [-37, 436]
+      },
+      {
+        "way": 385559433,
+        "from": [-81, 457],
+        "to": [-186, 247]
+      },
+      {
+        "way": 266775437,
+        "from": [-186, 247],
+        "to": [-209, 93]
+      },
+      {
+        "way": 309972028,
+        "from": [-209, 93],
+        "to": [-60, -246]
+      },
+      {
+        "way": 339784113,
+        "from": [-71, -256],
+        "to": [-31, -294]
+      }
+    ]
+  },
+  "streets": {
+    "add": [
+      {
+        "line": [
+          [-27, -273],
+          [-8, -275],
+          [4, -282],
+          [8, -290],
+          [16, -296]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [30, -281],
+          [47, -283]
+        ],
+        "kind": "alley",
+        "reason": "Link drawn on the official plan. OpenStreetMap stops short of it",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [55, -246],
+          [75, -248],
+          [97, -253]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [80, -272],
+          [86, -249],
+          [90, -232],
+          [96, -206]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [57, -197],
+          [80, -203],
+          [104, -209]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [38, -163],
+          [40, -178]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-15, -172],
+          [2, -178]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-28, -167],
+          [-15, -164]
+        ],
+        "kind": "alley",
+        "reason": "Link drawn on the official plan. OpenStreetMap stops short of it",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-20, -141],
+          [-25, -128],
+          [-31, -111],
+          [-32, -97]
+        ],
+        "kind": "alley",
+        "reason": "Link drawn on the official plan. OpenStreetMap stops short of it",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-115, -131],
+          [-98, -120],
+          [-82, -109],
+          [-76, -116],
+          [-62, -114],
+          [-48, -110],
+          [-31, -111]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-98, -120],
+          [-82, -142],
+          [-66, -162]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-66, -162],
+          [-55, -160],
+          [-43, -157]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-60, -161],
+          [-52, -172],
+          [-50, -181]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-26, -130],
+          [-44, -136]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-98, -120],
+          [-104, -100]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [24, -150],
+          [25, -133],
+          [24, -120],
+          [23, -106]
+        ],
+        "kind": "alley",
+        "reason": "Link drawn on the official plan. OpenStreetMap stops short of it",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [24, -120],
+          [35, -121]
+        ],
+        "kind": "alley",
+        "reason": "Link drawn on the official plan. OpenStreetMap stops short of it",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-15, -60],
+          [-17, -76]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [12, -63],
+          [11, -77]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [8, -103],
+          [12, -84]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [45, -109],
+          [46, -89]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-32, -85],
+          [-32, -71]
+        ],
+        "kind": "alley",
+        "reason": "Gap in OpenStreetMap at the eastern end of the souk. The official plan draws the street through",
+        "source": "opvm",
+        "confidence": "probable",
+        "paved": true
+      },
+      {
+        "line": [
+          [-43, -77],
+          [-41, -73],
+          [-31.8, -72]
+        ],
+        "kind": "alley",
+        "reason": "Link between the square and the street, drawn on the official plan. It goes through the wide arch. OpenStreetMap stops short of it",
+        "source": "opvm",
+        "confidence": "probable",
+        "width": 4.2,
+        "paved": true
+      },
+      {
+        "line": [
+          [-98, -97],
+          [-98, -57]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [82, -173],
+          [89, -153],
+          [98, -148],
+          [100, -127]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [93, -150],
+          [120, -156],
+          [141, -161]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [100, -127],
+          [105, -103],
+          [113, -76]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [106, -99],
+          [130, -101]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [122, -128],
+          [126, -101]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [92, -50],
+          [115, -51],
+          [136, -53]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [150, -62],
+          [154, -45],
+          [157, -29],
+          [162, 12]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [172, -31],
+          [178, 9]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [111, 27],
+          [135, 20],
+          [162, 12],
+          [194, 6]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [103, 4],
+          [128, -3]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [160, -13],
+          [138, -12]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [199, 28],
+          [222, 22],
+          [246, 15]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [255, 3],
+          [263, 22],
+          [268, 45],
+          [279, 79]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [207, 55],
+          [240, 46],
+          [268, 41]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [216, 80],
+          [245, 72],
+          [276, 66]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [140, 108],
+          [175, 97],
+          [218, 87]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [173.6, 183.65],
+          [175.4, 183.87],
+          [203.8, 186.97],
+          [205.5, 187.15]
+        ],
+        "kind": "alley",
+        "reason": "Link drawn on the official plan, which is up to 7 m off in the south. On the aerial view it is the gap between both roofs of the Taqeblit mosque",
+        "source": "opvm",
+        "confidence": "probable",
+        "width": 1.5
+      },
+      {
+        "line": [
+          [6, 291],
+          [45, 283],
+          [90, 274],
+          [129, 267],
+          [152, 266],
+          [175, 261],
+          [206, 255]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [9, 321],
+          [50, 312],
+          [100, 303],
+          [139, 299],
+          [158, 291],
+          [186, 282]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [18, 346],
+          [45, 340],
+          [100, 330],
+          [147, 326],
+          [166, 322]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [66, 332],
+          [70, 341],
+          [77, 356.5],
+          [85.5, 375],
+          [90, 385.5]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap. On the aerial view it runs directly along the eastern wall of the El Boukhari mosque",
+        "source": "opvm",
+        "confidence": "sure",
+        "width": 4
+      },
+      {
+        "line": [
+          [84, 368],
+          [120, 359],
+          [154, 349]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [153, 266],
+          [160, 293],
+          [168, 322],
+          [175, 346]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [196, 228],
+          [204, 257],
+          [214, 300],
+          [221, 320]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [222, 222],
+          [232, 262],
+          [241, 297]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [243, 219],
+          [250, 240],
+          [259, 270]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-88, 83],
+          [-80, 130],
+          [-70, 180],
+          [-65, 205],
+          [-40, 200]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-138, 88],
+          [-138, 106],
+          [-110, 101],
+          [-86, 98]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-211, 129],
+          [-190, 126],
+          [-172, 122],
+          [-168, 145],
+          [-162, 186]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-203, 193],
+          [-162, 186],
+          [-110, 178],
+          [-72, 171]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-169, 137],
+          [-125, 127]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-167, 153],
+          [-140, 150]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-164, 171],
+          [-133, 166]
+        ],
+        "kind": "alley",
+        "reason": "Dead end drawn on the official plan",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-104, 62],
+          [-103, 84]
+        ],
+        "kind": "alley",
+        "reason": "Drawn on the official plan, missing in OpenStreetMap",
+        "source": "opvm",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-43, 340],
+          [-20, 332],
+          [8, 321]
+        ],
+        "width": 4,
+        "source": "esri",
+        "confidence": "probable",
+        "reason": "Not in the map. Seen on the aerial view, and faintly on the plan",
+        "kind": "street"
+      },
+      {
+        "line": [
+          [-43, 340],
+          [-55, 347.5],
+          [-69, 354.6],
+          [-109, 376]
+        ],
+        "width": 4,
+        "source": "esri",
+        "confidence": "probable",
+        "reason": "Not in the map. Seen on the aerial view, and faintly on the plan",
+        "kind": "street"
+      },
+      {
+        "line": [
+          [-47, 342],
+          [-36, 366],
+          [-24, 388],
+          [-12, 411],
+          [-9, 420]
+        ],
+        "width": 2.5,
+        "source": "esri",
+        "confidence": "probable",
+        "reason": "Not in the map. Seen on the aerial view, and faintly on the plan",
+        "kind": "alley"
+      },
+      {
+        "line": [
+          [-32, 281],
+          [-22, 304],
+          [-13, 329]
+        ],
+        "width": 2.5,
+        "source": "esri",
+        "confidence": "probable",
+        "reason": "Not in the map. Seen on the aerial view, and faintly on the plan",
+        "kind": "alley"
+      },
+      {
+        "line": [
+          [-65, 204],
+          [-66, 220],
+          [-65, 236]
+        ],
+        "width": 3,
+        "source": "esri",
+        "confidence": "probable",
+        "reason": "Not in the map. Seen on the aerial view, and faintly on the plan",
+        "kind": "alley"
+      },
+      {
+        "line": [
+          [-61, 176],
+          [-54, 195],
+          [-51, 201]
+        ],
+        "width": 2,
+        "source": "esri",
+        "confidence": "probable",
+        "reason": "Not in the map. Seen on the aerial view, and faintly on the plan",
+        "kind": "alley"
+      },
+      {
+        "line": [
+          [-40, 199],
+          [-28, 197],
+          [-25, 212],
+          [-22, 228]
+        ],
+        "kind": "alley",
+        "width": 2,
+        "source": "esri",
+        "confidence": "probable",
+        "reason": "Not in the map. Seen as a narrow dark gap between the rows of houses on the aerial view"
+      },
+      {
+        "line": [
+          [-114, 254],
+          [-117, 238],
+          [-120, 223],
+          [-123, 209]
+        ],
+        "kind": "alley",
+        "width": 2.5,
+        "source": "esri",
+        "confidence": "probable",
+        "reason": "Not in the map. Seen as a dark gap between the houses on the aerial view"
+      },
+      {
+        "line": [
+          [125.5, -181],
+          [135, -175],
+          [146, -166],
+          [153, -154],
+          [156, -142],
+          [152, -134],
+          [142, -129],
+          [131, -125],
+          [127.5, -115],
+          [131, -102],
+          [141, -91],
+          [160, -75],
+          [177.5, -60],
+          [186, -47],
+          [190, -30],
+          [194, -10],
+          [197.5, 5]
+        ],
+        "kind": "road",
+        "width": 10,
+        "reason": "The inner road on the eastern edge is twice as wide as on the map, and lies about four metres further east",
+        "source": "esri",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [197.5, 5],
+          [203, 26],
+          [212, 58],
+          [221.4, 79],
+          [228, 98]
+        ],
+        "kind": "road",
+        "width": 6.5,
+        "reason": "The same road further south, where it is narrower",
+        "source": "esri",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [182, -109],
+          [184, -85],
+          [187, -64],
+          [186, -48]
+        ],
+        "kind": "alley",
+        "width": 5,
+        "reason": "Lane between the bare terrace and the houses at the ring road, seen on the aerial view",
+        "source": "esri",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [309.8, 83],
+          [281, 90.5],
+          [230, 103.5],
+          [224, 108],
+          [148.9, 136.3]
+        ],
+        "kind": "alley",
+        "width": 4.9,
+        "reason": "On the map this street lies up to eight metres too far south at the new El Feth school. The corner of the houses beside it is also seen in the panorama of 2018, and fits only here",
+        "source": "esri",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [-128.4, -106.3],
+          [-98.4, -95.2],
+          [-92, -87.9],
+          [-78.6, -86.3],
+          [-77.8, -81],
+          [-42.7, -77.2]
+        ],
+        "kind": "alley",
+        "reason": "The alley that enters the souk at its north-western corner, along the north side of the former town hall",
+        "source": "esri",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-31, -293.6],
+          [-26.5, -281],
+          [-21.2, -270],
+          [-16.4, -259],
+          [-14.4, -248],
+          [-14.6, -236],
+          [-17, -225.5],
+          [-20, -221.8],
+          [-27.2, -218.2]
+        ],
+        "kind": "alley",
+        "width": 5,
+        "reason": "The street between the old cemetery and the ksar. On the aerial view it lies 3 to 5 m further east than on the map, and it is narrower than the ring road",
+        "source": "esri",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [13.2, -270.3],
+          [-15.7, -255.5]
+        ],
+        "kind": "alley",
+        "reason": "Last piece of way 383967422, up to the true course of the street beside the cemetery",
+        "source": "osm",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [21.4, -311.9],
+          [22, -297],
+          [21.6, -277.4]
+        ],
+        "kind": "alley",
+        "reason": "Narrow alley from the ring road, seen on the aerial view beside the houses on the boulders",
+        "source": "esri",
+        "confidence": "probable"
+      },
+      {
+        "line": [
+          [-150, 472],
+          [-134, 475],
+          [-118, 480],
+          [-100, 490],
+          [-87, 507]
+        ],
+        "kind": "main",
+        "width": 13,
+        "reason": "The whole junction before the daïra is asphalt on the aerial view. The map only has the lines of its lanes",
+        "source": "esri",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [-94, 482],
+          [-84, 470],
+          [-72, 455],
+          [-62, 447]
+        ],
+        "kind": "main",
+        "width": 11,
+        "reason": "The asphalt goes on from there to the second island, towards Guerrara",
+        "source": "esri",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [-683.2, 185.1],
+          [-689.9, 179.2],
+          [-690.5, 187.3],
+          [-679, 222.4],
+          [-658.9, 291.2],
+          [-653.6, 294.7]
+        ],
+        "kind": "road",
+        "width": 6,
+        "reason": "Western half of the road beside the Kaf Hamouda mosque, with its measured width",
+        "source": "esri",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [-653.6, 294.7],
+          [-654.3, 289.9],
+          [-660.2, 262.5],
+          [-673.1, 222.6],
+          [-678.4, 204.2],
+          [-683.2, 185.1]
+        ],
+        "kind": "road",
+        "width": 6,
+        "reason": "Eastern half of the same road",
+        "source": "esri",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [1181.6, -130.3],
+          [1223.5, -164.1],
+          [1231, -169.7],
+          [1241.5, -178.8],
+          [1287.9, -213.8]
+        ],
+        "kind": "street",
+        "width": 4.8,
+        "reason": "Lane along the school wing of the Sheikh Amer Central mosque, with its measured width",
+        "source": "esri",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [230, 103.5],
+          [225.8, 114],
+          [221.6, 131],
+          [217.8, 155],
+          [211.8, 188],
+          [204.7, 208],
+          [196, 228]
+        ],
+        "kind": "road",
+        "width": 6,
+        "reason": "The same road between the Taqeblit mosque and the new El Feth school, down to the street in the south. Its asphalt is seen in the photograph of the mosque",
+        "source": "esri",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [2.1, 260],
+          [-14, 266.8],
+          [-28.5, 273.2],
+          [-38, 277.3],
+          [-58, 286.3],
+          [-78, 295.3],
+          [-98, 305.3],
+          [-133, 322.3],
+          [-143, 326.5]
+        ],
+        "kind": "road",
+        "reason": "Street along the north side of the town hall. It is an asphalt street of 9 m on the aerial view, and lies up to 4 m further south than on the map",
+        "source": "esri",
+        "confidence": "sure",
+        "width": 9
+      },
+      {
+        "line": [
+          [-147.9, 324.9],
+          [-171, 335.3],
+          [-224.5, 360.1],
+          [-235, 365.3],
+          [-239.6, 368.4]
+        ],
+        "kind": "street",
+        "reason": "The same street west of the avenue, as on the map",
+        "source": "esri",
+        "confidence": "sure"
+      },
+      {
+        "line": [
+          [-60, 287],
+          [-52.5, 312],
+          [-46, 334.5],
+          [-43.5, 340]
+        ],
+        "kind": "road",
+        "reason": "Open asphalt ground east of the town hall, where cars park. The map only has a line there",
+        "source": "esri",
+        "confidence": "sure",
+        "width": 15
+      },
+      {
+        "line": [
+          [-6.3, 176],
+          [-3.6, 202]
+        ],
+        "kind": "alley",
+        "reason": "Northern piece of the street from the El Boukhari mosque to the ksar, narrow between the houses",
+        "source": "esri",
+        "confidence": "sure",
+        "width": 4.5
+      },
+      {
+        "line": [
+          [-3.6, 202],
+          [-1.5, 216],
+          [1.5, 246],
+          [3.5, 262]
+        ],
+        "kind": "road",
+        "reason": "Middle piece of the street from the El Boukhari mosque to the ksar, with its measured width",
+        "source": "esri",
+        "confidence": "sure",
+        "width": 7
+      },
+      {
+        "line": [
+          [3.5, 262],
+          [6.5, 286],
+          [9, 306],
+          [11.5, 322],
+          [18.7, 346.4],
+          [34, 376.4],
+          [42, 394.4],
+          [47, 403.5]
+        ],
+        "kind": "road",
+        "reason": "Asphalt street before the fronts of the El Boukhari mosque, with its measured width",
+        "source": "esri",
+        "confidence": "sure",
+        "width": 8.5
+      },
+      {
+        "line": [
+          [47, 403.5],
+          [49.4, 403.9],
+          [88, 439]
+        ],
+        "kind": "street",
+        "reason": "The same street south of the main road, as on the map",
+        "source": "esri",
+        "confidence": "sure"
+      }
+    ],
+    "remove": [
+      {
+        "way": 383965878,
+        "reason": "Replaced by the measured line of the inner road on the eastern edge",
+        "source": "esri"
+      },
+      {
+        "way": 383965881,
+        "reason": "Replaced by the measured line of the same street",
+        "source": "esri"
+      },
+      {
+        "way": 383967130,
+        "reason": "Replaced by its line on the aerial view: it runs along the north side of the former town hall and enters the souk at its north-western corner",
+        "source": "esri"
+      },
+      {
+        "way": 1464415635,
+        "reason": "Replaced by the measured line of the same road beside the Kaf Hamouda mosque: both halves together are 12 m wide, and the porch of the mosque stands on the pavement",
+        "source": "esri"
+      },
+      {
+        "way": 1464415636,
+        "reason": "Replaced by the measured line of the same road beside the Kaf Hamouda mosque: both halves together are 12 m wide, and the porch of the mosque stands on the pavement",
+        "source": "esri"
+      },
+      {
+        "way": 782802180,
+        "reason": "Replaced by the measured line of the lane beside the Sheikh Amer Central mosque",
+        "source": "esri"
+      },
+      {
+        "way": 266775442,
+        "reason": "Replaced by its measured line and width beside the town hall",
+        "source": "esri"
+      },
+      {
+        "way": 288047767,
+        "reason": "Replaced by the open square beside the town hall",
+        "source": "esri"
+      },
+      {
+        "way": 266775441,
+        "reason": "Replaced by its measured line and width beside the El Boukhari mosque",
+        "source": "esri"
+      }
+    ],
+    "cut": [
+      {
+        "way": 300131299,
+        "after": [-31, -293.6],
+        "reason": "Behind this corner the way leaves the ring road and lies too far west. Its true course is added",
+        "source": "esri"
+      },
+      {
+        "way": 383967422,
+        "after": [13.2, -270.3],
+        "reason": "Its last piece ended on the old course of the street beside the cemetery",
+        "source": "esri"
+      }
+    ],
+    "paved": [
+      {
+        "way": 383965879,
+        "reason": "The photographs of the market street show squared stone with a gutter in the middle",
+        "source": "atmzab"
+      }
+    ],
+    "islands": [
+      {
+        "at": [-97, 489],
+        "radius": 3.2,
+        "reason": "Round island with the direction signs, seen on the aerial view and in the photograph of 2016",
+        "source": "esri"
+      },
+      {
+        "at": [-69, 453],
+        "radius": 3,
+        "reason": "Round island at the beginning of the road to Guerrara, seen on the aerial view",
+        "source": "esri"
+      }
+    ]
+  },
+  "terraces": [
+    {
+      "what": "Street between the Taqeblit mosque and the new El Feth school",
+      "edge": [
+        [215.6, 115.1, 547, 10],
+        [230, 110, 546.2, 6],
+        [226, 137, 545.8, 4],
+        [221.5, 160, 545.5, 4],
+        [213.5, 201, 545.2, 10],
+        [209, 212, 544, 16],
+        [197, 222, 543.2, 14],
+        [204.4, 187.8, 545.4, 14],
+        [208.5, 155.5, 545.5, 12]
+      ],
+      "reason": "In the photograph of the street its foot line runs level beside the mosque, whose roof edge lies level at 555 m in the panorama of 2018. The height model lets the street fall by 4 m more towards the south",
+      "source": "photos"
+    },
+    {
+      "what": "Foot of the supporting wall of the new El Feth school",
+      "edge": [
+        [252, 147, 537.6, 2],
+        [260, 148, 535.6, 8],
+        [261, 172, 534, 8],
+        [253, 184, 535.2, 6],
+        [250.5, 176, 535.8, 2]
+      ],
+      "reason": "The panorama of 2018 shows the ground at the foot of the wall at 535.4 to 537.4 m. The height model has an even slope there",
+      "source": "photos"
+    },
+    {
+      "what": "Ground under the large ochre house at the inner road",
+      "edge": [
+        [147, -123, 539, 2],
+        [171, -131.5, 534.2, 2],
+        [180, -106, 535.6, 2],
+        [149, -97, 541, 2]
+      ],
+      "reason": "Its flat roof lies at 542.5 m in the photograph from the grove. The height model reaches higher at its south-western corner, so the house stands in the slope",
+      "source": "photos"
+    },
+    {
+      "what": "Yard of the new El Feth school",
+      "edge": [
+        [238.4, 109.4, 543, 3],
+        [244.5, 112.8, 543, 2],
+        [246, 123, 543, 2],
+        [243, 146, 543, 2],
+        [245.2, 152, 543, 2],
+        [244, 176, 543, 4],
+        [240, 194, 543, 8],
+        [230, 196, 543, 8],
+        [226, 204.5, 543.2, 12],
+        [219, 203, 543.6, 12],
+        [222.3, 201.4, 543, 3]
+      ],
+      "reason": "The panorama of 2018 and a photograph from the yard show it level at 543 m, held by a tall wall in the east. The height model has a slope of 4 m there",
+      "source": "photos"
+    },
+    {
+      "what": "Basin above the Ben Zeaker cemetery",
+      "edge": [
+        [-308, -189.5, 538.8, 8],
+        [-300.5, -196.5, 538.8, 9],
+        [-291, -198.5, 538.8, 9],
+        [-277, -194, 538.8, 9],
+        [-262.8, -185, 538.8, 8],
+        [-265.2, -171, 538.8, 5],
+        [-266.6, -160, 538.8, 2.5],
+        [-277.5, -152, 538.8, 6],
+        [-285, -147.5, 538.8, 8],
+        [-291, -149, 538.8, 8],
+        [-294.8, -161, 538.8, 8],
+        [-299.3, -172.5, 538.8, 8]
+      ],
+      "reason": "The aerial view shows a basin full of water, so its ground is level. Its height is that of the slope in its middle, because no picture shows it from the side",
+      "source": "esri"
+    }
+  ],
+  "houses": [
+    {
+      "at": [78, -115],
+      "levels": 2,
+      "top": 552.6,
+      "reason": "Seen in the photograph from the roof south of the mosque (barbora-roof). Measured with the camera of that photograph",
+      "source": "photos"
+    },
+    {
+      "at": [89, -117],
+      "levels": 2,
+      "top": 552.7,
+      "reason": "Seen in the photograph from the roof south of the mosque (barbora-roof). Measured with the camera of that photograph",
+      "source": "photos"
+    },
+    {
+      "at": [62.4, -128.2],
+      "levels": 2,
+      "top": 552.7,
+      "reason": "Its roof lies below the grove in the photograph from the roof south of the mosque (barbora-roof). Measured with the camera of that photograph",
+      "source": "photos"
+    },
+    {
+      "at": [93, -101],
+      "levels": 3,
+      "top": 556.4,
+      "reason": "The photograph barbora-roof was taken from this roof. The height of its camera gives the height of the house",
+      "source": "photos"
+    },
+    {
+      "at": [299.6, 75.9],
+      "levels": 4,
+      "top": 545.3,
+      "reason": "Seen in the panorama of 2018, in the front row above the slope. Measured with the camera of that photograph",
+      "source": "photos"
+    },
+    {
+      "at": [290, 62.5],
+      "levels": 3,
+      "top": 545,
+      "reason": "Seen in the panorama of 2018, in the front row above the slope. Measured with the camera of that photograph",
+      "source": "photos"
+    },
+    {
+      "at": [278.2, 61.7],
+      "levels": 4,
+      "top": 552.4,
+      "reason": "Seen in the panorama of 2018, in the front row above the slope. Measured with the camera of that photograph",
+      "source": "photos"
+    },
+    {
+      "at": [262.6, 36.7],
+      "levels": 4,
+      "top": 552.3,
+      "reason": "Seen in the panorama of 2018, in the front row above the slope. Measured with the camera of that photograph",
+      "source": "photos"
+    },
+    {
+      "at": [258.6, 24.4],
+      "levels": 4,
+      "top": 552.5,
+      "reason": "Seen in the panorama of 2018, in the front row above the slope. Measured with the camera of that photograph",
+      "source": "photos"
+    },
+    {
+      "at": [249.5, 19.6],
+      "levels": 2,
+      "top": 546.6,
+      "reason": "Seen in the panorama of 2018, in the front row above the slope. Measured with the camera of that photograph",
+      "source": "photos"
+    }
+  ]
+}

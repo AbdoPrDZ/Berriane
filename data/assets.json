@@ -1,0 +1,852 @@
+{
+  "about": "Where every file of public/assets/ comes from. Checked by: npm run check:sources",
+  "files": [
+    {
+      "file": "buildings.bin",
+      "title": "Houses of the ksar",
+      "credits": [
+        {
+          "author": "OpenStreetMap contributors",
+          "source": "https://www.openstreetmap.org/copyright",
+          "licence": "ODbL 1.0"
+        },
+        {
+          "author": "Microsoft",
+          "source": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "licence": "ODbL 1.0"
+        },
+        {
+          "author": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+          "source": "https://registry.opendata.aws/copernicus-dem/",
+          "licence": "Copernicus DEM licence, free with credit"
+        }
+      ],
+      "from": [
+        "maps/osm_berriane_2026-12-23.json",
+        "maps/ms_building_footprints_berriane.json",
+        "terrain/Copernicus_DSM_GLO30_N32_E003.tif"
+      ],
+      "changes": "The ground between the streets was divided along the outlines of real houses, and by rule where there are none. Heights follow a rule"
+    },
+    {
+      "file": "credits.json",
+      "title": "Credits",
+      "credits": [
+        {
+          "author": "This project",
+          "source": "This project",
+          "licence": "As the project"
+        }
+      ],
+      "from": []
+    },
+    {
+      "file": "figure.glb",
+      "title": "Movements of the visitor",
+      "credits": [
+        {
+          "author": "Quaternius",
+          "source": "https://opengameart.org/content/universal-animation-library",
+          "licence": "CC0 1.0"
+        }
+      ],
+      "from": [
+        "models/visitor_movements.glb"
+      ],
+      "changes": "Only the skeleton and 7 movements. The body is made by the project"
+    },
+    {
+      "file": "fonts/kufi-arabic.woff2",
+      "title": "Letters kufi-arabic",
+      "credits": [
+        {
+          "author": "Reem Kufi, © 2015-2022 The Reem Kufi Project Authors",
+          "source": "https://github.com/aliftype/reem-kufi",
+          "licence": "SIL Open Font License 1.1"
+        }
+      ],
+      "from": [
+        "fonts/reem-kufi-arabic-wght-normal.woff2"
+      ]
+    },
+    {
+      "file": "fonts/kufi-latin.woff2",
+      "title": "Letters kufi-latin",
+      "credits": [
+        {
+          "author": "Reem Kufi, © 2015-2022 The Reem Kufi Project Authors",
+          "source": "https://github.com/aliftype/reem-kufi",
+          "licence": "SIL Open Font License 1.1"
+        }
+      ],
+      "from": [
+        "fonts/reem-kufi-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "file": "fonts/kufi-licence.txt",
+      "title": "Licence of the letters kufi-licence",
+      "credits": [
+        {
+          "author": "Reem Kufi, © 2015-2022 The Reem Kufi Project Authors",
+          "source": "https://github.com/aliftype/reem-kufi",
+          "licence": "SIL Open Font License 1.1"
+        }
+      ],
+      "from": [
+        "fonts/Reem_Kufi_LICENSE.txt"
+      ]
+    },
+    {
+      "file": "fonts/plex-arabic-400.woff2",
+      "title": "Letters plex-arabic-400",
+      "credits": [
+        {
+          "author": "IBM Plex Sans Arabic, © 2019 IBM Corp.",
+          "source": "https://github.com/IBM/plex",
+          "licence": "SIL Open Font License 1.1"
+        }
+      ],
+      "from": [
+        "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2"
+      ]
+    },
+    {
+      "file": "fonts/plex-arabic-600.woff2",
+      "title": "Letters plex-arabic-600",
+      "credits": [
+        {
+          "author": "IBM Plex Sans Arabic, © 2019 IBM Corp.",
+          "source": "https://github.com/IBM/plex",
+          "licence": "SIL Open Font License 1.1"
+        }
+      ],
+      "from": [
+        "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2"
+      ]
+    },
+    {
+      "file": "fonts/plex-latin-400.woff2",
+      "title": "Letters plex-latin-400",
+      "credits": [
+        {
+          "author": "IBM Plex Sans Arabic, © 2019 IBM Corp.",
+          "source": "https://github.com/IBM/plex",
+          "licence": "SIL Open Font License 1.1"
+        }
+      ],
+      "from": [
+        "fonts/ibm-plex-sans-arabic-latin-400-normal.woff2"
+      ]
+    },
+    {
+      "file": "fonts/plex-latin-600.woff2",
+      "title": "Letters plex-latin-600",
+      "credits": [
+        {
+          "author": "IBM Plex Sans Arabic, © 2019 IBM Corp.",
+          "source": "https://github.com/IBM/plex",
+          "licence": "SIL Open Font License 1.1"
+        }
+      ],
+      "from": [
+        "fonts/ibm-plex-sans-arabic-latin-600-normal.woff2"
+      ]
+    },
+    {
+      "file": "fonts/plex-licence.txt",
+      "title": "Licence of the letters plex-licence",
+      "credits": [
+        {
+          "author": "IBM Plex Sans Arabic, © 2019 IBM Corp.",
+          "source": "https://github.com/IBM/plex",
+          "licence": "SIL Open Font License 1.1"
+        }
+      ],
+      "from": [
+        "fonts/IBM_Plex_Sans_Arabic_LICENSE.txt"
+      ]
+    },
+    {
+      "file": "landmarks.json",
+      "title": "Names and places of the landmarks",
+      "credits": [
+        {
+          "author": "OpenStreetMap contributors",
+          "source": "https://www.openstreetmap.org/copyright",
+          "licence": "ODbL 1.0"
+        }
+      ],
+      "from": [
+        "maps/osm_berriane_2026-12-23.json"
+      ],
+      "changes": "Places were corrected with the official plan of OPVM, photographs and views from above"
+    },
+    {
+      "file": "photos/1885-south.webp",
+      "title": "Photograph 1885-south",
+      "credits": [
+        {
+          "author": "Frédéric-Charles-Émile Bernard",
+          "source": "https://commons.wikimedia.org/?curid=196242559",
+          "licence": "Public domain"
+        }
+      ],
+      "from": [
+        "images/historic/1885_berrian_vue_du_sud.jpg"
+      ],
+      "changes": "Cut and made smaller"
+    },
+    {
+      "file": "photos/1934-grove.webp",
+      "title": "Photograph 1934-grove",
+      "credits": [
+        {
+          "author": "Arnold Heim",
+          "source": "https://commons.wikimedia.org/?curid=185790127",
+          "licence": "CC BY 4.0"
+        }
+      ],
+      "from": [
+        "images/historic/1934_panorama_ORIGINAL.jpg"
+      ],
+      "changes": "Cut and made smaller"
+    },
+    {
+      "file": "photos/2011-souk.webp",
+      "title": "Photograph 2011-souk",
+      "credits": [
+        {
+          "author": "Mustadab",
+          "source": "https://commons.wikimedia.org/wiki/File:March%C3%A9_berriane.jpg",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "from": [
+        "images/modern/2011_market_square.jpg"
+      ],
+      "changes": "Cut and made smaller"
+    },
+    {
+      "file": "photos/2016-daira.webp",
+      "title": "Photograph 2016-daira",
+      "credits": [
+        {
+          "author": "Habib Kaki",
+          "source": "https://commons.wikimedia.org/?curid=60973721",
+          "licence": "CC BY 3.0"
+        }
+      ],
+      "from": [
+        "images/modern/2016_main_street_rn1.jpg"
+      ],
+      "changes": "Cut and made smaller"
+    },
+    {
+      "file": "photos/2016-town-sign.webp",
+      "title": "Photograph 2016-town-sign",
+      "credits": [
+        {
+          "author": "Habib kaki",
+          "source": "https://commons.wikimedia.org/?curid=49846348",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "from": [
+        "images/modern/2016_town_sign_rn1.jpg"
+      ],
+      "changes": "Cut and made smaller"
+    },
+    {
+      "file": "photos/2018-panorama.webp",
+      "title": "Photograph 2018-panorama",
+      "credits": [
+        {
+          "author": "Yelles",
+          "source": "https://commons.wikimedia.org/?curid=68808437",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "from": [
+        "images/modern/2018_panorama_ksar_minaret_palms.jpg"
+      ],
+      "changes": "Cut and made smaller"
+    },
+    {
+      "file": "plants.bin",
+      "title": "Palms, garden walls and wells",
+      "credits": [
+        {
+          "author": "Sentinel-2 cloudless by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016",
+          "source": "https://s2maps.eu",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "author": "OpenStreetMap contributors",
+          "source": "https://www.openstreetmap.org/copyright",
+          "licence": "ODbL 1.0"
+        },
+        {
+          "author": "Microsoft",
+          "source": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "licence": "ODbL 1.0"
+        }
+      ],
+      "from": [
+        "satellite/sentinel2_cloudless_2016.jpg",
+        "maps/osm_berriane_2026-12-23.json",
+        "maps/ms_building_footprints_berriane.json"
+      ],
+      "changes": "Palms were planted by rule where the satellite picture is green. Single palms, walls, wells, channels, weirs and stones are approximations"
+    },
+    {
+      "file": "quarters.bin",
+      "title": "Houses outside the ksar",
+      "credits": [
+        {
+          "author": "OpenStreetMap contributors",
+          "source": "https://www.openstreetmap.org/copyright",
+          "licence": "ODbL 1.0"
+        },
+        {
+          "author": "Microsoft",
+          "source": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "licence": "ODbL 1.0"
+        },
+        {
+          "author": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+          "source": "https://registry.opendata.aws/copernicus-dem/",
+          "licence": "Copernicus DEM licence, free with credit"
+        }
+      ],
+      "from": [
+        "maps/osm_berriane_2026-12-23.json",
+        "maps/ms_building_footprints_berriane.json",
+        "terrain/Copernicus_DSM_GLO30_N32_E003.tif"
+      ],
+      "changes": "The outlines were moved to fit the streets. Where whole houses are missing between them, the ground of the row was divided into plots by rule. Heights follow a rule"
+    },
+    {
+      "file": "sites.json",
+      "title": "Ground of the landmarks",
+      "credits": [
+        {
+          "author": "OpenStreetMap contributors",
+          "source": "https://www.openstreetmap.org/copyright",
+          "licence": "ODbL 1.0"
+        }
+      ],
+      "from": [
+        "maps/osm_berriane_2026-12-23.json"
+      ],
+      "changes": "Outlines come from the map, or are the blocks between its corrected streets. Rectangles were measured on the official plan of OPVM, on the aerial view of Esri or in photographs, as the landmark database says for each"
+    },
+    {
+      "file": "streets.json",
+      "title": "Streets",
+      "credits": [
+        {
+          "author": "OpenStreetMap contributors",
+          "source": "https://www.openstreetmap.org/copyright",
+          "licence": "ODbL 1.0"
+        },
+        {
+          "author": "Microsoft",
+          "source": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "licence": "ODbL 1.0"
+        },
+        {
+          "author": "Sentinel-2 cloudless by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016",
+          "source": "https://s2maps.eu",
+          "licence": "CC BY 4.0"
+        }
+      ],
+      "from": [
+        "maps/osm_berriane_2026-12-23.json",
+        "maps/ms_building_footprints_berriane.json",
+        "satellite/sentinel2_cloudless_2016.jpg"
+      ],
+      "changes": "The wadi beds were read from the satellite picture. Alleys that the map does not have were added. Their junctions and widths were measured on the official plan of OPVM, and for a few on the aerial view of Esri. Other widths were measured between the outlines of houses. Passages to houses that no street reaches were added by rule"
+    },
+    {
+      "file": "terrain.bin",
+      "title": "Heights of the ground, and where it is green",
+      "credits": [
+        {
+          "author": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+          "source": "https://registry.opendata.aws/copernicus-dem/",
+          "licence": "Copernicus DEM licence, free with credit"
+        },
+        {
+          "author": "OpenStreetMap contributors",
+          "source": "https://www.openstreetmap.org/copyright",
+          "licence": "ODbL 1.0"
+        },
+        {
+          "author": "Microsoft",
+          "source": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "licence": "ODbL 1.0"
+        },
+        {
+          "author": "Sentinel-2 cloudless by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016",
+          "source": "https://s2maps.eu",
+          "licence": "CC BY 4.0"
+        }
+      ],
+      "from": [
+        "terrain/Copernicus_DSM_GLO30_N32_E003.tif",
+        "maps/osm_berriane_2026-12-23.json",
+        "maps/ms_building_footprints_berriane.json",
+        "satellite/sentinel2_cloudless_2016.jpg"
+      ],
+      "changes": "Roofs and trees were taken away by an estimate, then smoothed and levelled along the streets"
+    },
+    {
+      "file": "textures/colour-base.avif",
+      "title": "Grain of the surfaces",
+      "credits": [
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/PaintedPlaster017",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Plaster007",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "Poly Haven",
+          "source": "https://polyhaven.com/a/rock_wall_06",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground079S",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground081",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Rock061",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground093C",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/PavingStones070",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Asphalt031",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Planks023A",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Tiles133A",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Metal049A",
+          "licence": "CC0 1.0"
+        }
+      ],
+      "from": [
+        "textures/PaintedPlaster017/Color.jpg",
+        "textures/PaintedPlaster017/NormalGL.jpg",
+        "textures/PaintedPlaster017/Displacement.jpg",
+        "textures/Plaster007/Color.jpg",
+        "textures/Plaster007/NormalGL.jpg",
+        "textures/Plaster007/Displacement.jpg",
+        "textures/rock_wall_06/Color.jpg",
+        "textures/rock_wall_06/NormalGL.jpg",
+        "textures/rock_wall_06/Displacement.jpg",
+        "textures/Ground079S/Color.jpg",
+        "textures/Ground079S/NormalGL.jpg",
+        "textures/Ground079S/Displacement.jpg",
+        "textures/Ground081/Color.jpg",
+        "textures/Ground081/NormalGL.jpg",
+        "textures/Ground081/Displacement.jpg",
+        "textures/Rock061/Color.jpg",
+        "textures/Rock061/NormalGL.jpg",
+        "textures/Rock061/Displacement.jpg",
+        "textures/Ground093C/Color.jpg",
+        "textures/Ground093C/NormalGL.jpg",
+        "textures/Ground093C/Displacement.jpg",
+        "textures/PavingStones070/Color.jpg",
+        "textures/PavingStones070/NormalGL.jpg",
+        "textures/PavingStones070/Displacement.jpg",
+        "textures/Asphalt031/Color.jpg",
+        "textures/Asphalt031/NormalGL.jpg",
+        "textures/Asphalt031/Displacement.jpg",
+        "textures/Planks023A/Color.jpg",
+        "textures/Planks023A/NormalGL.jpg",
+        "textures/Planks023A/Displacement.jpg",
+        "textures/Tiles133A/Color.jpg",
+        "textures/Tiles133A/NormalGL.jpg",
+        "textures/Tiles133A/Displacement.jpg",
+        "textures/Metal049A/Color.jpg",
+        "textures/Metal049A/NormalGL.jpg",
+        "textures/Metal049A/Displacement.jpg"
+      ],
+      "changes": "Made smaller, their usual colour taken out, packed into one picture"
+    },
+    {
+      "file": "textures/colour-high.avif",
+      "title": "Grain of the surfaces",
+      "credits": [
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/PaintedPlaster017",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Plaster007",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "Poly Haven",
+          "source": "https://polyhaven.com/a/rock_wall_06",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground079S",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground081",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Rock061",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground093C",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/PavingStones070",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Asphalt031",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Planks023A",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Tiles133A",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Metal049A",
+          "licence": "CC0 1.0"
+        }
+      ],
+      "from": [
+        "textures/PaintedPlaster017/Color.jpg",
+        "textures/PaintedPlaster017/NormalGL.jpg",
+        "textures/PaintedPlaster017/Displacement.jpg",
+        "textures/Plaster007/Color.jpg",
+        "textures/Plaster007/NormalGL.jpg",
+        "textures/Plaster007/Displacement.jpg",
+        "textures/rock_wall_06/Color.jpg",
+        "textures/rock_wall_06/NormalGL.jpg",
+        "textures/rock_wall_06/Displacement.jpg",
+        "textures/Ground079S/Color.jpg",
+        "textures/Ground079S/NormalGL.jpg",
+        "textures/Ground079S/Displacement.jpg",
+        "textures/Ground081/Color.jpg",
+        "textures/Ground081/NormalGL.jpg",
+        "textures/Ground081/Displacement.jpg",
+        "textures/Rock061/Color.jpg",
+        "textures/Rock061/NormalGL.jpg",
+        "textures/Rock061/Displacement.jpg",
+        "textures/Ground093C/Color.jpg",
+        "textures/Ground093C/NormalGL.jpg",
+        "textures/Ground093C/Displacement.jpg",
+        "textures/PavingStones070/Color.jpg",
+        "textures/PavingStones070/NormalGL.jpg",
+        "textures/PavingStones070/Displacement.jpg",
+        "textures/Asphalt031/Color.jpg",
+        "textures/Asphalt031/NormalGL.jpg",
+        "textures/Asphalt031/Displacement.jpg",
+        "textures/Planks023A/Color.jpg",
+        "textures/Planks023A/NormalGL.jpg",
+        "textures/Planks023A/Displacement.jpg",
+        "textures/Tiles133A/Color.jpg",
+        "textures/Tiles133A/NormalGL.jpg",
+        "textures/Tiles133A/Displacement.jpg",
+        "textures/Metal049A/Color.jpg",
+        "textures/Metal049A/NormalGL.jpg",
+        "textures/Metal049A/Displacement.jpg"
+      ],
+      "changes": "Made smaller, their usual colour taken out, packed into one picture"
+    },
+    {
+      "file": "textures/land.webp",
+      "title": "Colours of the land",
+      "credits": [
+        {
+          "author": "Sentinel-2 cloudless by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016",
+          "source": "https://s2maps.eu",
+          "licence": "CC BY 4.0"
+        }
+      ],
+      "from": [
+        "satellite/sentinel2_cloudless_2016.jpg"
+      ],
+      "changes": "Made smaller and softer"
+    },
+    {
+      "file": "textures/relief-base.avif",
+      "title": "Relief of the surfaces",
+      "credits": [
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/PaintedPlaster017",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Plaster007",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "Poly Haven",
+          "source": "https://polyhaven.com/a/rock_wall_06",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground079S",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground081",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Rock061",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground093C",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/PavingStones070",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Asphalt031",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Planks023A",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Tiles133A",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Metal049A",
+          "licence": "CC0 1.0"
+        }
+      ],
+      "from": [
+        "textures/PaintedPlaster017/Color.jpg",
+        "textures/PaintedPlaster017/NormalGL.jpg",
+        "textures/PaintedPlaster017/Displacement.jpg",
+        "textures/Plaster007/Color.jpg",
+        "textures/Plaster007/NormalGL.jpg",
+        "textures/Plaster007/Displacement.jpg",
+        "textures/rock_wall_06/Color.jpg",
+        "textures/rock_wall_06/NormalGL.jpg",
+        "textures/rock_wall_06/Displacement.jpg",
+        "textures/Ground079S/Color.jpg",
+        "textures/Ground079S/NormalGL.jpg",
+        "textures/Ground079S/Displacement.jpg",
+        "textures/Ground081/Color.jpg",
+        "textures/Ground081/NormalGL.jpg",
+        "textures/Ground081/Displacement.jpg",
+        "textures/Rock061/Color.jpg",
+        "textures/Rock061/NormalGL.jpg",
+        "textures/Rock061/Displacement.jpg",
+        "textures/Ground093C/Color.jpg",
+        "textures/Ground093C/NormalGL.jpg",
+        "textures/Ground093C/Displacement.jpg",
+        "textures/PavingStones070/Color.jpg",
+        "textures/PavingStones070/NormalGL.jpg",
+        "textures/PavingStones070/Displacement.jpg",
+        "textures/Asphalt031/Color.jpg",
+        "textures/Asphalt031/NormalGL.jpg",
+        "textures/Asphalt031/Displacement.jpg",
+        "textures/Planks023A/Color.jpg",
+        "textures/Planks023A/NormalGL.jpg",
+        "textures/Planks023A/Displacement.jpg",
+        "textures/Tiles133A/Color.jpg",
+        "textures/Tiles133A/NormalGL.jpg",
+        "textures/Tiles133A/Displacement.jpg",
+        "textures/Metal049A/Color.jpg",
+        "textures/Metal049A/NormalGL.jpg",
+        "textures/Metal049A/Displacement.jpg"
+      ],
+      "changes": "Made smaller, lean and height packed into one picture"
+    },
+    {
+      "file": "textures/relief-high.avif",
+      "title": "Relief of the surfaces",
+      "credits": [
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/PaintedPlaster017",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Plaster007",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "Poly Haven",
+          "source": "https://polyhaven.com/a/rock_wall_06",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground079S",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground081",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Rock061",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Ground093C",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/PavingStones070",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Asphalt031",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Planks023A",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Tiles133A",
+          "licence": "CC0 1.0"
+        },
+        {
+          "author": "ambientCG",
+          "source": "https://ambientcg.com/a/Metal049A",
+          "licence": "CC0 1.0"
+        }
+      ],
+      "from": [
+        "textures/PaintedPlaster017/Color.jpg",
+        "textures/PaintedPlaster017/NormalGL.jpg",
+        "textures/PaintedPlaster017/Displacement.jpg",
+        "textures/Plaster007/Color.jpg",
+        "textures/Plaster007/NormalGL.jpg",
+        "textures/Plaster007/Displacement.jpg",
+        "textures/rock_wall_06/Color.jpg",
+        "textures/rock_wall_06/NormalGL.jpg",
+        "textures/rock_wall_06/Displacement.jpg",
+        "textures/Ground079S/Color.jpg",
+        "textures/Ground079S/NormalGL.jpg",
+        "textures/Ground079S/Displacement.jpg",
+        "textures/Ground081/Color.jpg",
+        "textures/Ground081/NormalGL.jpg",
+        "textures/Ground081/Displacement.jpg",
+        "textures/Rock061/Color.jpg",
+        "textures/Rock061/NormalGL.jpg",
+        "textures/Rock061/Displacement.jpg",
+        "textures/Ground093C/Color.jpg",
+        "textures/Ground093C/NormalGL.jpg",
+        "textures/Ground093C/Displacement.jpg",
+        "textures/PavingStones070/Color.jpg",
+        "textures/PavingStones070/NormalGL.jpg",
+        "textures/PavingStones070/Displacement.jpg",
+        "textures/Asphalt031/Color.jpg",
+        "textures/Asphalt031/NormalGL.jpg",
+        "textures/Asphalt031/Displacement.jpg",
+        "textures/Planks023A/Color.jpg",
+        "textures/Planks023A/NormalGL.jpg",
+        "textures/Planks023A/Displacement.jpg",
+        "textures/Tiles133A/Color.jpg",
+        "textures/Tiles133A/NormalGL.jpg",
+        "textures/Tiles133A/Displacement.jpg",
+        "textures/Metal049A/Color.jpg",
+        "textures/Metal049A/NormalGL.jpg",
+        "textures/Metal049A/Displacement.jpg"
+      ],
+      "changes": "Made smaller, lean and height packed into one picture"
+    },
+    {
+      "file": "views.json",
+      "title": "Opening flight and best views",
+      "credits": [
+        {
+          "author": "This project",
+          "source": "This project",
+          "licence": "As the project"
+        }
+      ],
+      "from": []
+    }
+  ]
+}

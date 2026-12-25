@@ -1,0 +1,384 @@
+{
+  "about": "Houses outside the ksar. What was seen on the aerial view of Esri and cannot be read from the outlines of Microsoft. `ms` is the number of an outline, counted from 0, in maps/ms_building_footprints_berriane.json. Metres: x east, z south of 32.8300 N, 3.7650 E.",
+  "zones": {
+    "note": "Houses in the zone \"fronts\" have doors, windows and shops. All others are simple. A place in `changes` overrules the rule: its houses get the zone it names.",
+    "aroundKsar": 1000,
+    "aroundLandmark": 150,
+    "changes": []
+  },
+  "full": {
+    "source": "esri",
+    "note": "A place in each block between streets that is built up on the aerial view, though most of its houses have no outline",
+    "at": [
+      [-202, 261],
+      [-255, 271],
+      [-223, 320],
+      [-335, 210],
+      [-164, 373],
+      [-269, 348],
+      [-244, 394],
+      [-331, 333],
+      [-301, 394],
+      [-539, 91],
+      [-114, 547],
+      [487, -409],
+      [-264, 616],
+      [-543, 405],
+      [-500, 469],
+      [-479, 519],
+      [-281, 670],
+      [-527, 502],
+      [-563, 462],
+      [-716, 165],
+      [-254, 746],
+      [-716, 349],
+      [-817, 198],
+      [-358, 762],
+      [-477, 713],
+      [-720, 478],
+      [-782, 383],
+      [-419, 764],
+      [-711, 508],
+      [-627, 626],
+      [-777, 446],
+      [-750, 521],
+      [-767, 558],
+      [-733, 650],
+      [-822, 543],
+      [-828, 578],
+      [-779, 663],
+      [-820, 630],
+      [-825, 676],
+      [-535, 968],
+      [-826, 748],
+      [-825, 784],
+      [-381, 1077],
+      [-785, 830],
+      [-559, 1001],
+      [-490, 1055],
+      [-860, 790],
+      [-387, 1105],
+      [-590, 1065],
+      [-448, 1134],
+      [959, 823],
+      [-718, 1056],
+      [-696, 1076],
+      [-602, 1206],
+      [-709, 1148],
+      [-569, 1228],
+      [-601, 1230],
+      [-762, 1151],
+      [-723, 1187],
+      [-719, 1212],
+      [-482, 1342],
+      [-410, 1367],
+      [-638, 1283],
+      [-678, 1264],
+      [-430, 1386],
+      [-463, 1388],
+      [1519, -249],
+      [-1343, 1033],
+      [-1482, 1025],
+      [-1688, 743],
+      [-1546, 1033],
+      [-1728, 736],
+      [-1683, 890],
+      [-1767, 730],
+      [-1719, 879],
+      [-1700, 949],
+      [-1834, 727],
+      [-275, 180]
+    ]
+  },
+  "whole": [
+    {
+      "ms": 4708,
+      "source": "esri",
+      "note": "School around a yard"
+    },
+    {
+      "ms": 4997,
+      "source": "esri",
+      "note": "Works in the north"
+    },
+    {
+      "ms": 3895,
+      "source": "esri",
+      "note": "Sports hall with a blue roof"
+    },
+    {
+      "ms": 7238,
+      "source": "esri",
+      "note": "School"
+    },
+    {
+      "ms": 1908,
+      "source": "esri",
+      "note": "Hall of a mosque without a name in the sources"
+    },
+    {
+      "ms": 3667,
+      "source": "esri",
+      "note": "Hall of a mosque without a name in the sources, on the northern road"
+    },
+    {
+      "ms": 5953,
+      "source": "esri",
+      "note": "Shed with a blue roof"
+    },
+    {
+      "ms": 7458,
+      "source": "esri",
+      "note": "Shed with a blue roof"
+    },
+    {
+      "ms": 6517,
+      "source": "esri",
+      "note": "Shed with a green roof"
+    },
+    {
+      "ms": 7133,
+      "source": "esri",
+      "note": "Large building, not finished"
+    },
+    {
+      "ms": 6587,
+      "source": "esri",
+      "note": "Large building beside the bus station"
+    },
+    {
+      "ms": 7261,
+      "source": "esri",
+      "note": "School with a yard"
+    },
+    {
+      "ms": 5291,
+      "source": "esri",
+      "note": "Large building"
+    },
+    {
+      "ms": 5556,
+      "source": "esri",
+      "note": "Works"
+    },
+    {
+      "ms": 35,
+      "source": "esri",
+      "note": "Barracks with brown roofs"
+    },
+    {
+      "ms": 391,
+      "source": "esri",
+      "note": "Works"
+    },
+    {
+      "ms": 9463,
+      "source": "esri",
+      "note": "Single large building"
+    },
+    {
+      "ms": 6958,
+      "source": "esri",
+      "note": "Large building"
+    },
+    {
+      "ms": 8854,
+      "source": "esri",
+      "note": "Hall with a white roof"
+    },
+    {
+      "ms": 2106,
+      "source": "esri",
+      "note": "Large building with two courts"
+    },
+    {
+      "ms": 8319,
+      "source": "esri",
+      "note": "Large building"
+    },
+    {
+      "ms": 4392,
+      "source": "esri",
+      "note": "Works"
+    },
+    {
+      "ms": 1150,
+      "source": "esri",
+      "note": "Shed"
+    },
+    {
+      "ms": 7499,
+      "source": "esri",
+      "note": "Hall with a red roof"
+    },
+    {
+      "ms": 2589,
+      "source": "esri",
+      "note": "Large building"
+    },
+    {
+      "ms": 6514,
+      "source": "esri",
+      "note": "Shed"
+    },
+    {
+      "ms": 3218,
+      "source": "esri",
+      "note": "Hall of a mosque without a name in the sources"
+    },
+    {
+      "ms": 7723,
+      "source": "esri",
+      "note": "Hall with a white roof"
+    },
+    {
+      "ms": 7151,
+      "source": "esri",
+      "note": "Works"
+    },
+    {
+      "ms": 731,
+      "source": "esri",
+      "note": "Large building"
+    },
+    {
+      "ms": 4866,
+      "source": "esri",
+      "note": "Works"
+    },
+    {
+      "ms": 5569,
+      "source": "esri",
+      "note": "Large building"
+    },
+    {
+      "ms": 7996,
+      "source": "esri",
+      "note": "Shed"
+    },
+    {
+      "ms": 275,
+      "source": "esri",
+      "note": "Building with brown roofs around a court"
+    },
+    {
+      "ms": 2528,
+      "source": "esri",
+      "note": "Hall with a white roof"
+    },
+    {
+      "ms": 7990,
+      "source": "esri",
+      "note": "Hall with a white roof"
+    },
+    {
+      "ms": 5963,
+      "source": "esri",
+      "note": "Works"
+    },
+    {
+      "ms": 6431,
+      "source": "esri",
+      "note": "Building in the training centre"
+    },
+    {
+      "ms": 4199,
+      "source": "esri",
+      "note": "Works"
+    }
+  ],
+  "open": [
+    {
+      "ms": 7235,
+      "source": "esri",
+      "note": "Loop of a road"
+    },
+    {
+      "ms": 7713,
+      "source": "esri",
+      "note": "Loop of a road"
+    },
+    {
+      "ms": 1290,
+      "source": "esri",
+      "note": "Bare land"
+    },
+    {
+      "ms": 2912,
+      "source": "esri",
+      "note": "Bare land"
+    },
+    {
+      "ms": 428,
+      "source": "esri",
+      "note": "Bare land"
+    },
+    {
+      "ms": 427,
+      "source": "esri",
+      "note": "Road"
+    },
+    {
+      "ms": 1284,
+      "source": "esri",
+      "note": "Road"
+    },
+    {
+      "ms": 3147,
+      "source": "esri",
+      "note": "Road beside a filling station"
+    },
+    {
+      "ms": 8958,
+      "source": "esri",
+      "note": "Pitch"
+    },
+    {
+      "ms": 9296,
+      "source": "esri",
+      "note": "Pitch"
+    },
+    {
+      "ms": 5787,
+      "source": "esri",
+      "note": "Yard"
+    },
+    {
+      "ms": 267,
+      "source": "esri",
+      "note": "Concrete ground"
+    },
+    {
+      "ms": 640,
+      "source": "esri",
+      "note": "A low shed between trees at the junction before the daïra"
+    }
+  ],
+  "openBoxes": [
+    {
+      "box": [2850, 1040, 3460, 1430],
+      "source": "esri",
+      "note": "Water basins east of the town"
+    },
+    {
+      "box": [-1395, 775, -1295, 905],
+      "source": "esri",
+      "note": "Pool, pitch and stadium"
+    },
+    {
+      "box": [-318, 100, -293, 118],
+      "source": "esri",
+      "note": "Yard with a tree west of the Emir Abdelkader school"
+    },
+    {
+      "box": [-319, 139, -302, 146],
+      "source": "esri",
+      "note": "Trees north of a small white house west of the Emir Abdelkader school"
+    },
+    {
+      "box": [-318, 161, -300, 167],
+      "source": "esri",
+      "note": "Trees south of the same house"
+    }
+  ]
+}

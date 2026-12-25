@@ -1,0 +1,18 @@
+# Written by hand or by other tools
+.agents/
+AGENTS.md
+PROMPT.md
+assets/
+data/landmarks.json
+package-lock.json
+
+# Generated
+data/reference-only.json
+public/
+dist/
+coverage/
+test-results/
+playwright-report/
+# Written by scripts.
+data/assets.json
+data/outlines.json

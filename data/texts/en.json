@@ -1,0 +1,541 @@
+{
+  "ui": {
+    "town": "Berriane",
+    "move": "Ways to move",
+    "overview": "Overview",
+    "walk": "Walk",
+    "fly": "Fly",
+    "ownEyes": "Own eyes (V)",
+    "keysOverview": "Drag to turn, scroll to come nearer. Click a building to read about it",
+    "keysWalk": "W A S D to walk, Shift to run (press again to go faster), Space to jump, up to three times",
+    "keysFly": "W A S D to fly, E and Q for up and down, Shift to go faster",
+    "fingersOverview": "Drag to turn, two fingers to move and to come nearer. Tap a building to read about it",
+    "fingersWalk": "Push on the left side to walk, drag on the right side to look around",
+    "fingersFly": "Drag to look around, two fingers to go forwards",
+    "mouseTaken": "Esc gives the mouse back",
+    "mouseFree": "Click the picture to look around with the mouse, Esc to go back",
+    "walkSoon": "Walking begins in a moment",
+    "noWalls": "The walls of the town could not be loaded, so nobody can walk yet.",
+    "tryAgain": "Try again",
+    "faster": "Faster",
+    "jump": "Jump",
+    "light": "Light",
+    "golden": "Golden hour",
+    "midday": "Midday",
+    "sunset": "Sunset",
+    "blue": "Blue hour",
+    "tools": "Tools",
+    "close": "Close",
+    "places": "Places",
+    "search": "Search a place",
+    "searchHint": "Mosque, school, souk …",
+    "found": "Places found: {n}",
+    "nothingFound": "No place has this name.",
+    "views": "Best views",
+    "opening": "Opening flight",
+    "skip": "Skip",
+    "placeUnknown": "Place not yet known",
+    "gone": "No longer standing",
+    "map": "Map",
+    "mapOfTown": "Map of the town. North is up",
+    "north": "N",
+    "evidence": "How sure?",
+    "evidenceIntro": "Not everything here is equally well documented. The colours show where the shapes come from.",
+    "colours": "Colour the town",
+    "evidencePhotographed": "Landmark, its outside is seen in photographs",
+    "evidencePartly": "Landmark, only a part or one side is seen",
+    "evidencePlain": "Landmark, its outside is not known: plain walls on the real outline",
+    "evidenceOutline": "House on a real outline. Its height and its look follow a rule",
+    "evidenceRule": "House placed by a rule, where no outline was found",
+    "evidenceRest": "All else keeps its colour: ground, streets, palms and garden walls. Streets come from maps. Palms, garden walls and wells are approximations.",
+    "settings": "Settings",
+    "language": "Language",
+    "quality": "Quality",
+    "qualityAuto": "Fits this computer",
+    "qualityBase": "Simple",
+    "qualityHigh": "High",
+    "calm": "Less movement",
+    "calmNote": "The view changes at once, without a flight",
+    "names": "Show names over the town",
+    "eyesFirst": "Walk through my own eyes",
+    "mouseSpeed": "Speed of the mouse",
+    "about": "About",
+    "credits": "Credits",
+    "creditsIntro": "These maps, pictures and works of others are part of this page. Thank you.",
+    "licence": "Licence",
+    "changes": "Changes",
+    "fromAbove": "See from above",
+    "standBefore": "Stand before it",
+    "today": "What is seen here",
+    "past": "In earlier times",
+    "history": "History",
+    "noHistory": "No source was found for its history.",
+    "yearUnknown": "Year not known",
+    "sure": "How sure is this?",
+    "place": "Place",
+    "look": "Look",
+    "placeSure": "Sure: a map or plan names it there",
+    "placeProbable": "Probable: found by several clues",
+    "placeNotKnown": "Not known",
+    "lookPhotographed": "Seen in photographs",
+    "lookPartly": "Only partly seen in photographs",
+    "lookNotKnown": "No photograph of the outside",
+    "uncertain": "What is not certain",
+    "sources": "Sources",
+    "markHere": "Not certain here",
+    "nearby": "Read about this place",
+    "ofPlace": "Photograph: {author}, {licence}"
+  },
+  "categories": {
+    "old town": "Old town",
+    "minaret": "Minaret",
+    "mosque": "Mosque",
+    "school": "School",
+    "shrine": "Shrine",
+    "market square": "Market square",
+    "street": "Street",
+    "cemetery": "Cemetery",
+    "gate, lost": "Lost gate",
+    "defence, lost": "Lost towers",
+    "defence": "Defence",
+    "palm grove": "Palm grove",
+    "landscape": "Landscape",
+    "wadi": "Wadi",
+    "square": "Squares",
+    "historic house": "Historic house",
+    "community house": "Community house",
+    "public building": "Public building"
+  },
+  "views": {
+    "town": "The whole town",
+    "minaret": "The old minaret",
+    "alley": "The minaret from the alley",
+    "souk": "The square of the souk",
+    "market": "The market street",
+    "west": "The ksar from the west",
+    "valley": "The valley and its palm groves",
+    "kaf": "The Kaf Hamouda mosque"
+  },
+  "sources": {
+    "laasaker": "Ismaïl Laasaker, “Berriane, histoire et civilisation” (in Arabic), quoted by atmzab.net",
+    "maarouf": "Belhadj Maarouf, on the mosques of the M'zab (in Arabic), 2007, quoted by Laasaker",
+    "atmzab": "atmzab.net, pages about Berriane",
+    "opvm": "OPVM, guide to the monuments, 2012, with the official plan",
+    "opvm-web": "OPVM, web page about the old town, 2013",
+    "osm": "OpenStreetMap",
+    "esri": "Esri World Imagery, view from the air. Only measured, not shown",
+    "dem": "Copernicus height model",
+    "sentinel": "Sentinel-2 satellite picture by EOX, 2016",
+    "abbassa": "abbassa.wordpress.com, old postcards and class photographs",
+    "meige": "Roland Meige, “Oasis algériennes”, 2023",
+    "press": "Echorouk newspaper and local film channels",
+    "photos": "Photographs of this place, compared with the model"
+  },
+  "pictures": {
+    "1885-south": "The old town from the south, 1885 or earlier, with the old minaret on the left",
+    "1934-grove": "The old town behind the palm grove, 1934, with the old minaret",
+    "2011-souk": "The old souk, 2011, looking west",
+    "2016-daira": "The main road with the seat of the daïra, 2016",
+    "2016-town-sign": "The town sign on the national road RN1, 2016, between the stony slopes",
+    "2018-panorama": "The town from the hills in the east, 2018. The tall minaret is that of Kaf Hamouda"
+  },
+  "works": {
+    "houses": {
+      "name": "Houses",
+      "changes": "The outlines were moved to fit the streets, and divided by a rule where houses are missing. Heights follow a rule."
+    },
+    "streets": {
+      "name": "Streets and wadis",
+      "changes": "Alleys were added and widths were measured. The wadi beds were read from the satellite picture."
+    },
+    "grounds": {
+      "name": "Places and outlines of the landmarks",
+      "changes": "Corrected with the official plan, photographs and views from above."
+    },
+    "heights": {
+      "name": "Heights of the ground",
+      "changes": "Roofs and trees were taken away by an estimate. Then the ground was smoothed and levelled along the streets."
+    },
+    "plants": {
+      "name": "Palms, garden walls and wells",
+      "changes": "Planted by a rule where the satellite picture is green."
+    },
+    "land": {
+      "name": "Colours of the land",
+      "changes": "Made smaller and softer."
+    },
+    "surfaces": {
+      "name": "Surfaces of walls and ground",
+      "changes": "Made smaller and packed together. Their colour was taken out."
+    },
+    "movements": {
+      "name": "Movements of the visitor",
+      "changes": "Only the skeleton and seven movements. The body was made for this page."
+    },
+    "photographs": {
+      "name": "Photographs",
+      "changes": "Cut and made smaller."
+    },
+    "letters": {
+      "name": "Letters",
+      "changes": "Not changed. Only Arabic and Latin letters are loaded."
+    }
+  },
+  "landmarks": {
+    "ksar": {
+      "look": "The old town covers a rocky hill and narrows towards the north. Houses of two or three floors in ochre, pink-brown and bare stone step down the slope to the palm grove. One tall minaret rises near the top. Many houses have been rebuilt.",
+      "past": "Pictures of 1885 and 1934 show the old town alone, with the palm grove and open desert around it.",
+      "history": [
+        "The town is named in an agreement of the councils.",
+        "Founded in this year, according to Ismaïl Laasaker.",
+        "Founded in this year, according to an older web page of OPVM.",
+        "Founded in this year, according to the guide of OPVM. The same year is carved in the Barbora mosque.",
+        "Protected as national heritage, together with the oasis around it."
+      ],
+      "uncertain": [
+        "The year of its founding. The sources differ.",
+        "The outlines of single houses. Maps cover about 55 % of the ground between the streets. The rest was divided by a rule.",
+        "The heights and slopes of the alleys."
+      ]
+    },
+    "old-minaret": {
+      "look": "A square tower of about 19.5 metres that narrows evenly towards the top, with soft edges. Four tapering horns stand on its corners, and the edge dips between them. Each side has one round opening near the top and a few small upright slits. The render is smooth and yellow-ochre.",
+      "past": "An engraving and photographs of 1885, 1934 and 1956 show the same shape. The render was rougher then, with stone showing through, and an open court lay beside the tower.",
+      "history": [
+        "Built together with the mosque. The year 1101 of the Hijra (1689/90) is carved on it.",
+        "Restored. This year is carved on it too.",
+        "The mosque around it was taken down. The tower was kept."
+      ],
+      "uncertain": [
+        "Its height above the roof terrace: between 11 and 13.5 metres. All its widths change with it.",
+        "What the published size of its base, 2.70 × 2.47 metres, measures. Most likely it is the inside.",
+        "Whether the published height of 19.50 metres includes the horns.",
+        "The number and the place of the slits on the two sides that no photograph shows well."
+      ]
+    },
+    "barbora-mosque": {
+      "look": "The mosque fills a whole block between four streets. High plain walls in ochre stand on a brown-red foot, with tall green shutters, green doors and a green canopy over a side door. On the roof terrace are turquoise walls, low rooms beside the minaret and a skylight under a low pale-blue dome. The model shows the building of 1960.",
+      "past": "Until 1958 the mosque had low rooms on thick pillars with round and pointed arches, a court with arcades, an outside stair and stores for dates. It was whitewashed.",
+      "history": [
+        "The mosque moved here from an older one nearby. The year was carved above its main door.",
+        "Taken down because it had become too small. Only the minaret was kept.",
+        "Opened again, larger by the ground of three houses.",
+        "Its well is about 46 metres deep. Half of its water was for the mosque and half for the people."
+      ],
+      "uncertain": [
+        "The main entrance, and the fronts in the north and east.",
+        "An old postcard shows arches that fit the former building, but it does not name the mosque.",
+        "The date of one picture of the former building: 1954 or 1958.",
+        "The rooms on the roof terrace and their sizes. They were read from a single photograph."
+      ]
+    },
+    "sidi-smahi-mosque": {
+      "look": "Only its white roof is known, seen from above, beside the street and the old cemetery. The outline is real. The walls and the door of the model are plain, because no photograph shows them.",
+      "history": [
+        "Built beside the old cemetery and the great north gate. The minaret came later, and a room for Quran teaching is joined to the mosque."
+      ],
+      "uncertain": [
+        "The front and the entrance. The plain door stands for an entrance that no picture shows.",
+        "The minaret. A text names one, but its shape, height and place are not known, so none is shown.",
+        "Whether the mosque of 1882 is the one that the official plan calls Sidi-Smahi. Place, press and a film agree, but no text says it."
+      ]
+    },
+    "taqeblit-mosque": {
+      "look": "A long ochre building on a sloping street, about 9.5 metres high on that side. A porch with two wide white arches on columns leads to a wooden door, with green tiles, steps and railings. Above it are small square green windows.",
+      "history": ["Opened."],
+      "uncertain": [
+        "Three of its four sides. Only one small photograph was found, of the eastern side. The others are plain in the model.",
+        "Whether it has a minaret. None is seen in the photograph or from above."
+      ]
+    },
+    "kaf-hamouda-mosque": {
+      "look": "A long ochre front on the street, with a school wing and two rows of windows. A porch with white twisted columns, arches and patterned metal doors stands over steps of red tiles. White and green arcades run around the court. The minaret is slimmer and sharper than the old one, with four horns and many small square openings.",
+      "history": [
+        "Built.",
+        "Work on the minaret began on 16 May.",
+        "A film of the building work was published. At its end the minaret is finished."
+      ],
+      "uncertain": [
+        "The height of the minaret: about 34 metres, worked out from a panorama of 2018 and a film. It may be 30 to 37 metres.",
+        "The eastern and northern sides and their windows.",
+        "How the arches run around the courts. The photographs show only parts of them.",
+        "The school beside the mosque. Only its front on the street is seen."
+      ]
+    },
+    "sheikh-amer-central-mosque": {
+      "look": "A large hall under a flat white roof, with a long school wing on its northern side and a court between them. Only the view from above is known, so the walls of the model are plain.",
+      "history": ["The mosque and its school opened on 10 October."],
+      "uncertain": [
+        "Whether the mosque of 1998 is the one that is called Central today.",
+        "The outside, the entrance, and whether there is a minaret.",
+        "The windows and doors. They stand in plain rows, because no source shows them or the colour of the walls."
+      ]
+    },
+    "sheikh-amer-east-mosque": {
+      "look": "This mosque is not shown yet, because its place is not confirmed.",
+      "history": [
+        "A text lists a mosque at the 60 dwellings of the Sheikh Amer quarter, perhaps this one. It was under construction when the text was written."
+      ],
+      "uncertain": [
+        "Its place.",
+        "Its outside.",
+        "The year it was built.",
+        "Whether the mosque at the 60 dwellings is the one called East."
+      ]
+    },
+    "sheikh-amer-west-mosque": {
+      "look": "This mosque is not shown yet, because its place is not known.",
+      "history": [
+        "A text lists a mosque in the quarter Sheikh Amer 2, perhaps this one. It was under construction when the text was written."
+      ],
+      "uncertain": [
+        "Its place. The street Cheikh Amer 2 lies about 500 metres west of the Central mosque, but the view from the air shows no mosque there.",
+        "Its outside.",
+        "The year it was built.",
+        "Whether the mosque of Sheikh Amer 2 is the one called West."
+      ]
+    },
+    "boukhari-mosque": {
+      "look": "On the avenue stands a corner building with the name on a board and a long window of glass blocks. Beside it are a wall under climbing plants with purple flowers and a white gate with a round arch. The prayer hall behind has a large flat roof.",
+      "history": ["Opened."],
+      "uncertain": [
+        "The southern, northern and eastern sides, and what stands behind the gate.",
+        "A wide arch over the pavement that a film shows close to the mosque. Its place is not known, so it is not built.",
+        "Whether it has a minaret.",
+        "The windows and doors of the sides that no picture shows. They stand in plain rows."
+      ]
+    },
+    "el-feth-old": {
+      "look": "A long building of bare stone on a steep slope above the road. A deep, tall entrance with steps opens near one end, beside two larger windows and a row of small ones with white frames. Heavy sloping buttresses and a stone wall hold the slope.",
+      "past": "Older pictures show a court with plastered walls, barred windows with white frames, and an outside stair over a flat arch.",
+      "history": [
+        "The school took over Quran teaching in the town.",
+        "The El Feth association was founded. It runs the school.",
+        "468 pupils were counted on 1 January."
+      ],
+      "uncertain": [
+        "Whether the deep entrance leads only into the school or also to the alley behind it, as the official plan suggests.",
+        "The court. Its place is seen from above, but its windows are known only from pictures of about 1950 to 1970.",
+        "The place. The point on the map lies 50 metres away. The building was found with the help of photographs.",
+        "The year in which the association was founded: 1945 or 1946. The texts differ.",
+        "How it has looked since about 2000, the likely age of the colour photographs."
+      ]
+    },
+    "el-feth-new": {
+      "look": "Two floors in pale yellow. A long arcade of round arches on thin columns with orange capitals runs along the ground floor. Above it is an open gallery with square pillars and a railing. A pink-brown block of four floors stands beside it.",
+      "past": "At first the school had only one floor, with a stone edge, dark arches and thin columns. A board read “مدرسة الفتح 1927-1945”.",
+      "history": [],
+      "uncertain": [
+        "The year it was built, and the year of the upper floor.",
+        "The side towards the street.",
+        "The buildings beside the long wing. They are known only from above and from a panorama of 2018."
+      ]
+    },
+    "mouloud-kacem-school": {
+      "look": "Its wings stand around a paved court with trees. The walls are ochre and pale, with arched niches and a tiled foot.",
+      "history": [],
+      "uncertain": [
+        "The front on the street, and the gate.",
+        "Which side of the court the photograph shows.",
+        "The year it was built.",
+        "The windows on the outer sides. They stand in plain rows, because no source shows them."
+      ]
+    },
+    "emir-abdelkader-school": {
+      "look": "Long wings around a court with a large tree. Only the view from above is known, so the walls of the model are plain.",
+      "history": [
+        "The school stands where lime was once burnt in kilns.",
+        "A class photograph was taken in the school year 1975/76."
+      ],
+      "uncertain": [
+        "The look of the building. The only photograph that was found shows a class before a blank wall.",
+        "The windows and doors. They stand in plain rows, because no source shows them or the colour of the walls."
+      ]
+    },
+    "lalla-sahla": {
+      "look": "A small open shrine on four corner pillars with pointed arches, painted turquoise. It has a cream dome with a red star and crescent, turned points on its corners, and a low stone wall around it. Shops stand in the streets beside it.",
+      "past": "Old photographs show it white, with four plain horns and a small pointed cone, alone on a bare plain beside the road south of the town.",
+      "history": [
+        "Built in about this year as a prayer place for travellers. People said goodbye here with the words “may God make it easy” (يسهل).",
+        "Repaired after this year."
+      ],
+      "uncertain": [
+        "Whether a low wall or an iron fence stands around it today.",
+        "One old postcard says only “mausoleum”. Its pillars, platform, road and palms are the same as here."
+      ]
+    },
+    "old-souk": {
+      "look": "A long paved square, about 40 metres from west to east, between two rows of round arches. The walls above them are pink-ochre and cream, with a few windows, wooden shutters and lanterns. At the west end a wall stands on four arches, with a flagpole on its roof.",
+      "past": "The building at the west end was once the town hall. At the east end stood a house over one very wide low arch, with a balcony and three tall windows.",
+      "history": [
+        "The market moved twice as the town grew: from the upper street to the middle one, and then to the lower one.",
+        "On 3 November a passage was opened from the motor road to the market."
+      ],
+      "uncertain": [
+        "The exact width, and the number of arches in the eastern half.",
+        "The east end as it is today. A roof still spans the street there, but the arch below it is known only from old pictures."
+      ]
+    },
+    "market-street": {
+      "look": "A narrow street paved with squared stone, with a gutter in the middle. Its small shops have metal shutters in blue, green and turquoise. The walls are yellow and pink with a darker foot, and one part of the street passes under an arch.",
+      "history": [],
+      "uncertain": [
+        "Which part of the street each photograph shows.",
+        "The order and the colours of the shops."
+      ]
+    },
+    "old-cemetery": {
+      "look": "Stony ground with plain upright stones. White shrines stand at the edge towards the old town. The largest has an open arch and a closed room, each under a pointed cone. A garden wall and palms close one side.",
+      "history": [
+        "This was the first cemetery of the town, shared by all its people.",
+        "It was flooded."
+      ],
+      "uncertain": [
+        "Whether its two names, Thniya and Hammou n Salem, mean the same cemetery.",
+        "The exact places of the smaller shrines and tombs, and which of them still stand.",
+        "The course of the garden wall in the west and south."
+      ]
+    },
+    "ben-zeaker-cemetery": {
+      "look": "A reddish stony slope with small upright stones and white-topped walls. A winding path leads to a prayer terrace. From here people like to look at the old town, with the old minaret on the left.",
+      "history": ["The old prayer place was rebuilt in 1953 and 1954."],
+      "uncertain": [
+        "The name of the cemetery on this ground.",
+        "The course of the curved walls beside the terrace. They are known from one photograph.",
+        "The basin with blue water above it. Its outline was seen from the air. What it is for, and how its edge looks, is not known."
+      ]
+    },
+    "great-north-gate": {
+      "look": "The gate is gone. A sign stands about where it was.",
+      "past": "It was a large gate with two leaves. Above it was a guard room of two chambers, with two pillars and openings for rifles.",
+      "history": [
+        "The gate was as old as the town. It was closed at night and had a guard. Travellers who came home fired powder here."
+      ],
+      "uncertain": ["Its exact place, and every detail that the text does not give."]
+    },
+    "other-gates": {
+      "look": "These gates are gone, and their exact places are not known. So they are not shown.",
+      "history": [
+        "A text lists them: Ben Asker street; two at the old cemetery; Khalef street; one beside a large family house; the main shopping street north of Lalla Sahla; the middle street; the upper street at the Taqeblit mosque; three at Boutara; two at Kharradja; one at the old El Feth school."
+      ],
+      "uncertain": [
+        "All their places.",
+        "Whether a covered passage in one photograph was one of them."
+      ]
+    },
+    "watch-towers": {
+      "look": "All the towers were taken down, and their exact places are not known. So they are not shown.",
+      "past": "An engraving shows square towers on the crest of the hill, to the left of the minaret.",
+      "history": [
+        "A text names three: opposite the Ben Asker cemetery, beside a large family house, and on the southern side."
+      ],
+      "uncertain": ["Their places."]
+    },
+    "rampart-houses": {
+      "look": "Tall, nearly blind walls stand on boulders above the bend of the road. They are of stone under red-brown render, with a few small square openings.",
+      "history": [
+        "The town had a wall, and it fell. A later attempt to build one was not finished."
+      ],
+      "uncertain": [
+        "Which houses exactly the photograph shows. Their shape follows it. Their place was chosen because the road bends there above rocks."
+      ]
+    },
+    "sheikh-amer-shrine": {
+      "look": "This place is not shown yet, because its exact position is not known. Photographs show a white prayer terrace with a low thick wall, and beside it an open shrine on four pillars with a tall pointed dome. From there people see the town with both its minarets.",
+      "history": ["Laid out by Sheikh Atfiyach to show the direction of prayer."],
+      "uncertain": ["Its place. It lies on a hill across the palm grove, east of the old town."]
+    },
+    "palm-grove": {
+      "look": "Date palms of different heights stand over small plots with grain, vegetables and citrus trees. Between them are walls of earth and stone, basins, channels that share out the water, and wells with two pillars.",
+      "history": ["The oasis has about 25,000 palms."],
+      "uncertain": [
+        "The places of single palms, walls, wells and channels. The grove stands where the satellite picture and the aerial view show trees."
+      ]
+    },
+    "plateau": {
+      "look": "Low stony hills with flat tops, reddish soil and pale gravel. Hardly anything grows here.",
+      "history": [],
+      "uncertain": [
+        "Everything smaller than the 30-metre cells of the height model.",
+        "The ground far from the town. One of the photographs for it was taken 35 kilometres further north."
+      ]
+    },
+    "wadis": {
+      "look": "Dry beds of sand and stones between low walls, weirs and dams. On a few days they carry brown floods.",
+      "history": [
+        "A flood on 30 September. Eight people died.",
+        "The dam of the wadi Ballouh.",
+        "The dam of the wadi Soudane, in January."
+      ],
+      "uncertain": ["Which of the beds bears which name."]
+    },
+    "neighbourhood-squares": {
+      "look": "Between the houses the streets widen here and there. These widenings follow the plan. Only the souk is documented by name.",
+      "history": [],
+      "uncertain": ["The names and the places of the other squares."]
+    },
+    "dar-al-hajar": {
+      "look": "A sign stands at the point of the map. Which of the houses around it is meant is not known yet.",
+      "history": [],
+      "uncertain": ["Which house it is.", "Its look and its history. No source was found."]
+    },
+    "wedding-hall": {
+      "look": "A large ochre house on the slope, about eight metres high on the side of the main road. There it has tall narrow windows, in groups and in two rows, under a flat earth-coloured roof.",
+      "history": ["The first collective wedding took place on 19 July."],
+      "uncertain": [
+        "Whether this house is the house of weddings. This follows only from the point on the map.",
+        "The western side and the entrance.",
+        "What the second roof is used for.",
+        "The height of the second roof. It is an estimate."
+      ]
+    },
+    "town-hall": {
+      "look": "A main building with a flat roof, about 7.7 metres high, a part around a small court, and trees along the southern side. Only the view from above is known, so the walls of the model are plain.",
+      "history": [],
+      "uncertain": [
+        "The look of the building. No photograph was found.",
+        "The windows and doors. They stand in plain rows, because no source shows them or the colour of the walls."
+      ]
+    },
+    "daira": {
+      "look": "A long ochre building with two high floors on the main road. Its northern part is higher, with tall arched windows between slim ribs. In the middle is a porch with a deep arched entrance, a balcony and a flag. A garden with palms lies before the northern end.",
+      "history": [],
+      "uncertain": [
+        "Everything that the photograph does not show: the back, the southern end, and the ground floor behind the signs.",
+        "The heights and places along the front. They were worked out from one photograph, to about half a metre.",
+        "How far the garden wall runs on behind the trees."
+      ]
+    }
+  },
+  "about": [
+    {
+      "title": "What this is",
+      "text": [
+        "This is the town of Berriane in Ghardaïa Province, Algeria, rebuilt from an official plan, maps, satellite pictures, old and new photographs, and texts.",
+        "It is not a survey. Some buildings are documented well, others hardly at all. Every place in the list says how sure it is, and what is not certain."
+      ]
+    },
+    {
+      "title": "What is known well",
+      "text": [
+        "The course of the streets, the plan of the old town, the shape and the height of the old minaret, and the outside of the Barbora mosque, the old souk, the two El Feth schools and Lalla Sahla."
+      ]
+    },
+    {
+      "title": "What is not known",
+      "text": [
+        "The outsides of the Sidi Smahi mosque, the Sheikh Amer Central mosque, the town hall and the Emir Abdelkader school. No photograph was found, so their walls are plain.",
+        "The places of two Sheikh Amer mosques, of the Sheikh Ammi Amer shrine, and of most of the lost gates and towers. They are in the list, but not on the map.",
+        "The look of single houses. Their colours, doors and windows follow rules that were learnt from photographs of Berriane. No house claims to be the house of a real person."
+      ]
+    },
+    {
+      "title": "What was chosen",
+      "text": [
+        "The town is shown as it is today. What was lost is told in texts and is not built.",
+        "Pictures of other towns of the M'zab were never used as a model for a building.",
+        "Most photographs could only be compared, not shown, because their licence does not allow it."
+      ]
+    }
+  ]
+}

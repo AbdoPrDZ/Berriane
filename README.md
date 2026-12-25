@@ -1,0 +1,112 @@
+# Berriane · بريان
+
+A 3D reconstruction of the real town of Berriane, in Ghardaïa Province, Algeria, for the browser.
+
+The town can be seen from above, flown over and walked through, in four kinds of light. Its landmarks can be found and read about in
+Arabic, French and English. The page says what is documented and what is an approximation: the streets, the landmarks and most houses
+stand where they really are, but the look of ordinary houses follows rules taken from photographs. It is a reconstruction, not a copy.
+
+What exists and what is still open stands in
+[`.agents/plans.progress/BERRIANE.progress.md`](.agents/plans.progress/BERRIANE.progress.md).
+
+## Run it
+
+Needs Node.js 22.18 or newer, and a browser with WebGL 2. Nothing else has to be downloaded: the town is in `public/assets/`.
+
+```sh
+npm ci
+npm run dev
+```
+
+The finished page: `npm run build`, then `npm run preview`. The folder `dist/` works on any web server that serves files, also in a
+subfolder. It has to be served: opened as a file, a browser does not load it.
+
+The first visit begins with a flight over the town. Any key ends it, and "Places" plays it again. An address can name a view, for example
+`#orbit=70,-137,135,13,60` (place, direction, tilt and distance) or `#walk=-85,-76,97,-3`, and a light: `?light=sunset`.
+
+## Move around
+
+| Keys                  | Does                                                                        |
+| --------------------- | --------------------------------------------------------------------------- |
+| Drag, scroll          | Overview: turn, come nearer                                                 |
+| Click the picture     | Walking and flying: the view follows the mouse. Escape gives the mouse back |
+| W A S D or the arrows | Walk or fly                                                                 |
+| Shift                 | Hold it to run. Press it again and again for the next speeds, up to 30 m/s  |
+| Space                 | Jump. Again in the air: a long jump, then a somersault                      |
+| V, scroll             | Through the own eyes or from behind; how far behind                         |
+| E and Q               | Fly up and down                                                             |
+| Escape                | Back to the overview                                                        |
+| / and I               | Search; read about the landmark that is near                                |
+
+## Check it
+
+| Command                                     | Does                                                                                                      |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `npm run typecheck`, `lint`, `format:check` | Types, rules and layout of the code                                                                       |
+| `npm test`                                  | Tests of the calculations and checks                                                                      |
+| `npm run test:e2e`                          | Tests of the finished page in a real browser. Needs a build, and once `npx playwright install chromium`   |
+| `npm run test:firefox`                      | The same in Firefox. Needs once `npx playwright install firefox`                                          |
+| `npm run geo`                               | Makes the ground and the streets from the collected maps. Needs `assets/download/`                        |
+| `npm run facts`                             | Makes only the landmarks and texts of the page from `data/`. Needs no downloads                           |
+| `npm run assets`                            | Makes the pictures of the surfaces and the movements of the visitor. Needs `assets/download/`             |
+| `npm run photos`                            | Finds the camera of the photographs in `data/photos.json` and measures with them                          |
+| `npm run check:data`                        | Checks the hand-written data: form, ids, sources, places                                                  |
+| `npm run check:sources`                     | Finds published files that may not be published, or that have no known source. Every build runs it too    |
+| `npm run measure`                           | What a picture costs the graphics card, compared with the limits. Needs a build, and nothing else running |
+| `npm run measure route`, `flight`, `high`   | Only the way through the town, only the opening flight, or the way on the quality level "high"            |
+
+The development server also has three pages for the work on the town: `/dev/map` (streets, plots and landmarks from above), `/dev/compare`
+(a photograph over the model) and `/dev/landmark` (one landmark alone).
+
+## How the town gets into the browser
+
+```text
+assets/download/   maps, photographs, surfaces          not in Git
+data/              what people wrote and measured       in Git
+      |  npm run geo, facts, assets                     on a computer, only after a change
+      v
+public/assets/     the finished files, 6 MB             in Git
+      |  loaded by the page
+      v
+workers            turn plots, rules and landmark modules into shapes, and work out the light
+      v
+the graphics card
+```
+
+Most changes need no download. Names, texts, history and confidence of a landmark: change `data/`, then `npm run facts`. The shape of a
+landmark or the look of houses: change the code, and the page shows it at once. Streets, plots, the grove, or the ground a landmark
+stands on: change `data/`, then `npm run geo`.
+
+`npm run geo` needs four files in `assets/download/`:
+
+| File                                        | Where to get it                                                                                                                                                                                                                                      |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `maps/osm_berriane_2026-12-23.json`         | The answer of [Overpass](https://overpass-api.de/) to `scripts/geo/osm.overpassql`. A newer answer has other streets, so the corrections in `data/` have to be checked again                                                                         |
+| `maps/ms_building_footprints_berriane.json` | [Microsoft's building outlines](https://github.com/microsoft/GlobalMLBuildingFootprints), Algeria, quadkey 122002321, 2026-02-03. Only the lines between 32.795 and 32.860 N and 3.730 and 3.805 E, in their order, as one JSON list                 |
+| `terrain/Copernicus_DSM_GLO30_N32_E003.tif` | [Copernicus heights](https://registry.opendata.aws/copernicus-dem/), the 30 m tile `N32_00_E003_00`                                                                                                                                                  |
+| `satellite/sentinel2_cloudless_2016.jpg`    | [Sentinel-2 cloudless 2016](https://s2maps.eu), [this part](https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&srs=EPSG:4326&bbox=3.730,32.795,3.805,32.860&width=1400&height=1440&format=image/jpeg&styles=) |
+
+`npm run assets` needs the surfaces, photographs, letters and movements that [`data/assets.json`](data/assets.json) names, each with its source.
+
+## Where things are
+
+| Folder             | Holds                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| `src/`             | The page                                                                                               |
+| `scripts/`         | Checks, and the preparation of the town's data                                                         |
+| `data/`            | The landmark database, the texts in three languages, and source and licence of every published file    |
+| `public/`          | What the browser loads as it is                                                                        |
+| `assets/download/` | Collected photographs, maps and documents. Not in Git, because many may be looked at but not published |
+
+After a change in `assets/download/` or its `INDEX.md`, run `npm run check:sources -- --update`.
+
+## Whose work is in it
+
+- The town data comes from OpenStreetMap contributors and Microsoft and stays under the
+  [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). This also holds for the files made from it in `public/assets/`.
+- Heights: Copernicus. Colours of the land: Sentinel-2 cloudless by EOX. Surfaces: ambientCG and Poly Haven. Letters: IBM Plex Sans Arabic
+  and Reem Kufi. Photographs: their makers on Wikimedia Commons. Movements of the visitor: Quaternius.
+- The complete list, with authors, sources and licences, is [`data/assets.json`](data/assets.json). The page shows it under "About".
+- Many photographs were only looked at and measured, most of all those of OPVM and atmzab.net, and the aerial view of Esri. They are not in
+  the page, and `npm run check:sources` makes sure of it.
+- The licence of the code is not chosen yet. The owner decides it before anything is published.

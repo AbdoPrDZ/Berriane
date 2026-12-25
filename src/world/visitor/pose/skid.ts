@@ -1,0 +1,100 @@
+import { Quaternion, Vector3, type Object3D } from "three";
+import { ease, mix, type Vec3 } from "../../../core/space.ts";
+import { SIZE } from "../size.ts";
+import type { Limbs } from "./limbs.ts";
+
+// How the visitor stops from the second and the third speed. They turn to the side, go down deep with one leg far ahead
+// and a hand near the ground, look where they slide, and come up again while they get slower. It only looks different:
+// how far they slide is a matter of the simulation.
+
+/** How far the body turns away from where it goes, in radians: its right side goes first. */
+const TURN = 1.12;
+/** In metres of the figure: how far the hips go down and stay behind, and where the feet stand before and behind them. */
+const HIPS = { down: 0.37, behind: 0.16 };
+const FEET = { ahead: 0.56, behind: 0.3, out: 0.1 };
+/** The back leans away from where they go, and over the knees. In radians, shared by three parts of it. */
+const BACK = { away: 0.34, over: 0.52 };
+/** How quickly they go down and come up again. */
+const SOFT = { down: 17, up: 6.5 };
+
+const UP = new Vector3(0, 1, 0);
+
+export function createSkid(
+  figure: Object3D,
+  { hips, spine, neck, head, legs, arms, ...limbs }: Limbs,
+) {
+  const { turn, shift, face } = limbs;
+  const [first, last] = [legs.R, legs.L];
+  const [front, rear] = [arms.R, arms.L];
+  const goes = new Vector3(0, 0, 1);
+  let deep = 0;
+
+  return {
+    /** How deep they are in the slide, from 0 to 1. */
+    get deep() {
+      return deep;
+    },
+    /** After everything else that moves the body. `ground` is the direction in which the ground looks. */
+    frame(
+      place: Object3D,
+      { slides, velocity, ground }: { slides: boolean; velocity: Vec3; ground: Vec3 | null },
+      seconds: number,
+    ) {
+      deep = mix(deep, Number(slides), ease(slides ? SOFT.down : SOFT.up, seconds));
+      if (!slides && deep < 0.004) deep = 0;
+      if (deep === 0) return;
+      if (slides && Math.hypot(velocity.x, velocity.z) > 0.5)
+        goes.set(velocity.x, 0, velocity.z).normalize();
+
+      figure.rotation.y += TURN * deep;
+      figure.updateWorldMatrix(true, true);
+      const base = place.getWorldPosition(new Vector3());
+      const [ankles, soles] = [first, last].reduce(
+        ([heights, turns], { end }) => [
+          [...heights, end.getWorldPosition(new Vector3()).y - base.y],
+          [...turns, end.getWorldQuaternion(new Quaternion())],
+        ],
+        [[], []] as [number[], Quaternion[]],
+      );
+      // Where the chest looks now, and how high the ground is at a place beside the middle.
+      const faces = goes.clone().applyAxisAngle(UP, TURN * deep);
+      const rise = (x: number, z: number) =>
+        ground && ground.y > 0.6 ? -(ground.x * x + ground.z * z) / ground.y : 0;
+      const spot = (ahead: number, out: number, high: number) => {
+        const at = goes.clone().multiplyScalar(ahead * SIZE);
+        at.addScaledVector(faces, out * SIZE);
+        return at.set(base.x + at.x, base.y + high + rise(at.x, at.z), base.z + at.z);
+      };
+
+      const low = hips.getWorldPosition(new Vector3());
+      low.y -= HIPS.down * SIZE * deep;
+      low.addScaledVector(goes, -HIPS.behind * SIZE * deep);
+      shift(hips, low);
+
+      const away = new Vector3().crossVectors(UP, goes).negate();
+      const over = new Vector3().crossVectors(UP, faces);
+      for (const bone of spine) {
+        turn(bone, away, (BACK.away / spine.length) * deep);
+        turn(bone, over, (BACK.over / spine.length) * deep);
+      }
+      // The head stays upright and looks where they slide.
+      for (const [bone, part] of [
+        [neck, 0.42],
+        [head, 0.42],
+      ] as const) {
+        turn(bone, over, -BACK.over * part * deep);
+        turn(bone, away, -BACK.away * part * deep);
+        turn(bone, UP, -TURN * part * deep);
+      }
+
+      const knees = faces.clone().addScaledVector(goes, 0.25);
+      limbs.lead(first, spot(FEET.ahead, FEET.out, ankles[0]!), knees, deep);
+      limbs.lead(last, spot(-FEET.behind, FEET.out, ankles[1]!), faces, deep);
+      // The soles stay on the ground.
+      for (const [i, { end }] of [first, last].entries()) face(end, soles[i]!);
+      const elbows = faces.clone().negate();
+      limbs.lead(rear, spot(-0.52, 0.42, 0.16), elbows, deep);
+      limbs.lead(front, spot(0.46, 0.34, 0.86), elbows.clone().addScaledVector(UP, -0.4), deep);
+    },
+  };
+}

@@ -1,0 +1,1376 @@
+{
+  "about": "What the satellite picture does not say about the plants. The groves themselves come from that picture. It is of 2016 and shows 10 m as one point, so groves that are narrow or younger were measured on the aerial view, as rectangles. Metres: x east, z south of 32.8300 N, 3.7650 E. Rows were seen on the aerial view of Esri, only their place, direction and distance were read. Trees that would stand on the lanes of the map were moved beside them, to the side on which they were seen. Degrees are from east towards south.",
+  "notGreen": [
+    {
+      "box": [2300, 700, 3400, 1500],
+      "source": "esri",
+      "reason": "Basins of water east of the town, dark like a grove"
+    },
+    {
+      "box": [-1200, 1270, -1000, 1420],
+      "source": "esri",
+      "reason": "A sports ground"
+    }
+  ],
+  "dense": [
+    {
+      "at": [338, 40],
+      "size": [30, 36],
+      "turn": 0,
+      "source": "esri",
+      "note": "Between the main road and the first houses of the ksar. The panorama of 2018 shows it too",
+      "tall": 8.5
+    },
+    {
+      "at": [340, -293],
+      "size": [58, 22],
+      "turn": 69,
+      "source": "esri",
+      "note": "East bank of the wadi"
+    },
+    {
+      "at": [366, -241],
+      "size": [66, 26],
+      "turn": 62,
+      "source": "esri",
+      "note": "East bank of the wadi, further down"
+    },
+    {
+      "at": [298, -497],
+      "size": [55, 26],
+      "turn": 88,
+      "green": 0.5,
+      "source": "esri",
+      "note": "Orchard above the east bank"
+    },
+    {
+      "at": [298, -397],
+      "size": [120, 36],
+      "turn": 65,
+      "green": 0.75,
+      "source": "esri",
+      "note": "East bank of the wadi, opposite the ksar"
+    },
+    {
+      "at": [275, -329],
+      "size": [58, 16],
+      "turn": -20,
+      "green": 0.7,
+      "source": "esri",
+      "note": "Hedge beside the ford"
+    },
+    {
+      "at": [358, -301],
+      "size": [50, 18],
+      "turn": 62,
+      "green": 0.6,
+      "source": "esri",
+      "note": "East bank, below the slope"
+    },
+    {
+      "at": [384, -264],
+      "size": [44, 16],
+      "turn": 55,
+      "green": 0.6,
+      "source": "esri",
+      "note": "East bank, below the houses"
+    },
+    {
+      "at": [281, -304],
+      "size": [34, 24],
+      "turn": 0,
+      "green": 0.7,
+      "source": "esri",
+      "note": "Garden south of the ford"
+    },
+    {
+      "at": [86, -999],
+      "size": [180, 40],
+      "turn": -28,
+      "green": 0.75,
+      "source": "esri",
+      "note": "North edge of the grove"
+    },
+    {
+      "at": [189, -1024],
+      "size": [40, 50],
+      "turn": 0,
+      "green": 0.6,
+      "source": "esri",
+      "note": "North edge of the grove"
+    },
+    {
+      "at": [323, -989],
+      "size": [46, 40],
+      "turn": -25,
+      "green": 0.4,
+      "source": "esri",
+      "note": "Fields between hedges, north-east"
+    },
+    {
+      "at": [386, -1012],
+      "size": [165, 28],
+      "turn": -43,
+      "green": 0.7,
+      "source": "esri",
+      "note": "Long orchard, north-east"
+    },
+    {
+      "at": [509, -1062],
+      "size": [118, 24],
+      "turn": 49,
+      "green": 0.7,
+      "source": "esri",
+      "note": "Narrow garden, north-east"
+    },
+    {
+      "at": [269, -1132],
+      "size": [56, 36],
+      "turn": 0,
+      "green": 0.7,
+      "source": "esri",
+      "note": "Side valley in the north-east"
+    },
+    {
+      "at": [169, -784],
+      "size": [40, 34],
+      "turn": 0,
+      "green": 0.6,
+      "source": "esri",
+      "note": "East edge of the grove"
+    },
+    {
+      "at": [-377, -1292],
+      "size": [110, 20],
+      "turn": 85,
+      "green": 0.4,
+      "source": "esri",
+      "note": "Side valley in the north, western arm"
+    },
+    {
+      "at": [-311, -1229],
+      "size": [90, 34],
+      "turn": -38,
+      "green": 0.75,
+      "source": "esri",
+      "note": "Side valley in the north, eastern arm"
+    },
+    {
+      "at": [-237, -1287],
+      "size": [90, 30],
+      "turn": -42,
+      "green": 0.4,
+      "source": "esri",
+      "note": "Side valley in the north, orchard at its end"
+    },
+    {
+      "at": [-384, -1207],
+      "size": [80, 40],
+      "turn": 85,
+      "green": 0.4,
+      "source": "esri",
+      "note": "Side valley in the north, fields and hedges"
+    },
+    {
+      "at": [-436, -1124],
+      "size": [110, 40],
+      "turn": -30,
+      "green": 0.5,
+      "source": "esri",
+      "note": "Side valley in the north, its mouth"
+    },
+    {
+      "at": [-512, -1052],
+      "size": [36, 70],
+      "turn": 0,
+      "green": 0.6,
+      "source": "esri",
+      "note": "Side valley in the north, west side of its mouth"
+    },
+    {
+      "at": [-349, -987],
+      "size": [170, 18],
+      "turn": -3,
+      "green": 0.35,
+      "source": "esri",
+      "note": "North edge of the grove"
+    },
+    {
+      "at": [-186, -1037],
+      "size": [30, 50],
+      "turn": 0,
+      "green": 0.7,
+      "source": "esri",
+      "note": "North edge of the grove"
+    },
+    {
+      "at": [-129, -927],
+      "size": [110, 24],
+      "turn": 25,
+      "green": 0.5,
+      "source": "esri",
+      "note": "North edge of the grove"
+    },
+    {
+      "at": [-149, -867],
+      "size": [190, 110],
+      "turn": 0,
+      "green": 0.25,
+      "source": "esri",
+      "note": "Gardens with single trees"
+    },
+    {
+      "at": [23, -957],
+      "size": [90, 50],
+      "turn": -35,
+      "green": 0.75,
+      "source": "esri",
+      "note": "North edge of the grove"
+    },
+    {
+      "at": [-181, -329],
+      "size": [22, 40],
+      "turn": 10,
+      "green": 0.6,
+      "source": "esri",
+      "note": "Garden between the houses north-west of the ksar"
+    },
+    {
+      "at": [-149, -264],
+      "size": [90, 60],
+      "turn": 25,
+      "green": 0.35,
+      "source": "esri",
+      "note": "Gardens between the houses north-west of the ksar"
+    },
+    {
+      "at": [-227, -272],
+      "size": [24, 40],
+      "turn": 0,
+      "green": 0.75,
+      "source": "esri",
+      "note": "Beside the road, north of the Ben Zeaker cemetery"
+    },
+    {
+      "at": [-204, -230],
+      "size": [70, 30],
+      "turn": 45,
+      "green": 0.65,
+      "source": "esri",
+      "note": "Beside the road, north-east of the Ben Zeaker cemetery"
+    },
+    {
+      "at": [-909, -422],
+      "size": [115, 20],
+      "turn": 4,
+      "green": 0.5,
+      "source": "esri",
+      "note": "North of the road to the west"
+    },
+    {
+      "at": [-917, 35],
+      "size": [56, 40],
+      "turn": -20,
+      "green": 0.75,
+      "source": "esri",
+      "note": "Western grove"
+    },
+    {
+      "at": [-861, 70],
+      "size": [70, 50],
+      "turn": 30,
+      "green": 0.7,
+      "source": "esri",
+      "note": "Western grove, orchard"
+    },
+    {
+      "at": [-889, 110],
+      "size": [18, 20],
+      "turn": 0,
+      "green": 0.7,
+      "source": "esri",
+      "note": "Western grove"
+    },
+    {
+      "at": [-934, 173],
+      "size": [50, 50],
+      "turn": 0,
+      "green": 0.5,
+      "source": "esri",
+      "note": "Western grove"
+    },
+    {
+      "at": [-984, 163],
+      "size": [50, 60],
+      "turn": 0,
+      "green": 0.5,
+      "source": "esri",
+      "note": "Western grove"
+    },
+    {
+      "at": [-984, 223],
+      "size": [60, 50],
+      "turn": 0,
+      "green": 0.35,
+      "source": "esri",
+      "note": "Western grove, its south end"
+    },
+    {
+      "at": [-1044, 163],
+      "size": [100, 30],
+      "turn": -5,
+      "green": 0.5,
+      "source": "esri",
+      "note": "Western grove"
+    },
+    {
+      "at": [-964, -37],
+      "size": [50, 50],
+      "turn": 0,
+      "green": 0.35,
+      "source": "esri",
+      "note": "Western grove"
+    },
+    {
+      "at": [-821, -74],
+      "size": [40, 50],
+      "turn": 0,
+      "green": 0.5,
+      "source": "esri",
+      "note": "Western grove"
+    },
+    {
+      "at": [-721, -380],
+      "size": [40, 40],
+      "turn": 0,
+      "green": 0.6,
+      "source": "esri",
+      "note": "Western grove, beside the road"
+    },
+    {
+      "at": [561, 26],
+      "size": [70, 28],
+      "turn": 0,
+      "green": 0.6,
+      "source": "esri",
+      "note": "South of the main road, east of the grove"
+    },
+    {
+      "at": [771, -222],
+      "size": [32, 130],
+      "turn": 8,
+      "green": 0.75,
+      "source": "esri",
+      "note": "Gully between the eastern quarters"
+    },
+    {
+      "at": [429, -32],
+      "size": [40, 30],
+      "turn": -30,
+      "green": 0.5,
+      "source": "esri",
+      "note": "North of the main road"
+    },
+    {
+      "at": [486, -60],
+      "size": [36, 20],
+      "turn": -20,
+      "green": 0.5,
+      "source": "esri",
+      "note": "North of the main road"
+    },
+    {
+      "at": [666, 810],
+      "size": [50, 110],
+      "turn": 0,
+      "green": 0.35,
+      "source": "esri",
+      "note": "Orchard on the east bank, south"
+    },
+    {
+      "at": [143, 410],
+      "size": [44, 20],
+      "turn": 20,
+      "green": 0.5,
+      "source": "esri",
+      "note": "Between the houses south of the ksar"
+    },
+    {
+      "at": [616, 616],
+      "size": [24, 40],
+      "turn": 0,
+      "green": 0.7,
+      "source": "esri",
+      "note": "East bank, south"
+    },
+    {
+      "at": [676, 438],
+      "size": [20, 40],
+      "turn": 20,
+      "green": 0.6,
+      "source": "esri",
+      "note": "Between the houses in the south-east"
+    },
+    {
+      "at": [898, -1165],
+      "size": [88, 120],
+      "turn": 2,
+      "green": 0.75,
+      "source": "esri",
+      "note": "Large garden in the north-east valley"
+    },
+    {
+      "at": [896, -1262],
+      "size": [40, 90],
+      "turn": 0,
+      "green": 0.4,
+      "source": "esri",
+      "note": "Garden in the north-east valley"
+    },
+    {
+      "at": [816, -1137],
+      "size": [70, 50],
+      "turn": 0,
+      "green": 0.3,
+      "source": "esri",
+      "note": "Garden in the north-east valley"
+    },
+    {
+      "at": [346, -1272],
+      "size": [50, 120],
+      "turn": 25,
+      "green": 0.3,
+      "source": "esri",
+      "note": "Beside the track to the north"
+    },
+    {
+      "at": [-904, -1194],
+      "size": [80, 30],
+      "turn": 5,
+      "green": 0.5,
+      "source": "esri",
+      "note": "Side valley in the north-west"
+    },
+    {
+      "at": [-1014, -1272],
+      "size": [30, 70],
+      "turn": -20,
+      "green": 0.5,
+      "source": "esri",
+      "note": "Side valley in the north-west"
+    },
+    {
+      "at": [-654, -967],
+      "size": [60, 60],
+      "turn": 0,
+      "green": 0.5,
+      "source": "esri",
+      "note": "North edge of the western grove"
+    },
+    {
+      "at": [-849, -940],
+      "size": [100, 28],
+      "turn": -5,
+      "green": 0.5,
+      "source": "esri",
+      "note": "North edge of the western grove"
+    },
+    {
+      "at": [-954, -897],
+      "size": [60, 25],
+      "turn": -10,
+      "green": 0.5,
+      "source": "esri",
+      "note": "North edge of the western grove"
+    },
+    {
+      "at": [-911, -732],
+      "size": [90, 60],
+      "turn": -10,
+      "green": 0.6,
+      "source": "esri",
+      "note": "Orchard in the western grove"
+    },
+    {
+      "at": [-824, -724],
+      "size": [50, 25],
+      "turn": 0,
+      "green": 0.6,
+      "source": "esri",
+      "note": "Orchard in the western grove"
+    },
+    {
+      "at": [-529, -782],
+      "size": [44, 40],
+      "turn": 25,
+      "green": 0.6,
+      "source": "esri",
+      "note": "Fork of the wadi"
+    },
+    {
+      "at": [-764, -679],
+      "size": [40, 24],
+      "turn": 0,
+      "green": 0.5,
+      "source": "esri",
+      "note": "South edge of the western grove"
+    },
+    {
+      "at": [-204, -624],
+      "size": [120, 30],
+      "turn": 0,
+      "green": 0.5,
+      "source": "esri",
+      "note": "Orchard beside the wadi"
+    },
+    {
+      "at": [-814, -547],
+      "size": [30, 40],
+      "turn": 0,
+      "green": 0.5,
+      "source": "esri",
+      "note": "South edge of the western grove"
+    },
+    {
+      "at": [-739, -517],
+      "size": [24, 50],
+      "turn": 0,
+      "green": 0.6,
+      "source": "esri",
+      "note": "South edge of the western grove"
+    }
+  ],
+  "rows": [
+    {
+      "at": [340, -110],
+      "size": [112, 190],
+      "turn": 0,
+      "step": 8,
+      "source": "esri"
+    },
+    {
+      "at": [540, 285],
+      "size": [104, 320],
+      "turn": 0,
+      "step": 8,
+      "source": "esri"
+    },
+    {
+      "at": [590, 640],
+      "size": [60, 330],
+      "turn": 0,
+      "step": 8,
+      "source": "esri"
+    },
+    {
+      "at": [455, 945],
+      "size": [90, 76],
+      "turn": 60,
+      "step": 8,
+      "source": "esri"
+    },
+    {
+      "at": [92, -565],
+      "size": [120, 60],
+      "turn": 20,
+      "step": 7.5,
+      "source": "esri"
+    },
+    {
+      "at": [-2330, -365],
+      "size": [130, 90],
+      "turn": 55,
+      "step": 7.5,
+      "source": "esri"
+    },
+    {
+      "at": [-2215, -500],
+      "size": [120, 70],
+      "turn": -30,
+      "step": 7.5,
+      "source": "esri"
+    }
+  ],
+  "single": [
+    {
+      "kind": "palm",
+      "at": [-2, 280],
+      "tall": 7,
+      "source": "esri",
+      "note": "Beside the shrine Lalla Sahla"
+    },
+    {
+      "kind": "palm",
+      "at": [-74.6, 493.5],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Garden of the daïra"
+    },
+    {
+      "kind": "palm",
+      "at": [-72.2, 499],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Garden of the daïra"
+    },
+    {
+      "kind": "palm",
+      "at": [-68.5, 503],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Garden of the daïra"
+    },
+    {
+      "kind": "palm",
+      "at": [-62.6, 507.6],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Garden of the daïra"
+    },
+    {
+      "kind": "palm",
+      "at": [-61.5, 482.1],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Garden of the daïra"
+    },
+    {
+      "kind": "palm",
+      "at": [-56, 494],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Garden of the daïra"
+    },
+    {
+      "kind": "palm",
+      "at": [-53, 500.5],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Garden of the daïra"
+    },
+    {
+      "kind": "palm",
+      "at": [-65, 476],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Garden of the daïra"
+    },
+    {
+      "kind": "palm",
+      "at": [-73.9, 533],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [-63.4, 542.6],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [-52.5, 552.5],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [-17, 596],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [-8, 603.4],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [-5, 612],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [1, 628],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [6, 636],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [11.6, 636.2],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [17.2, 646.9],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [28.7, 670.1],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [36, 712.9],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [-1, 578],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [2, 583],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [7, 589],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [20, 610],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [28, 624],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "tree",
+      "at": [-101, 435],
+      "tall": 5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "tree",
+      "at": [-94, 443],
+      "tall": 5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "tree",
+      "at": [-88, 450],
+      "tall": 5,
+      "source": "esri",
+      "note": "Beside the main road"
+    },
+    {
+      "kind": "palm",
+      "at": [236, 193],
+      "tall": 2.7,
+      "source": "esri",
+      "note": "Yard of the new El Feth school, seen in the panorama of 2018 too"
+    },
+    {
+      "kind": "palm",
+      "at": [236.5, 186.6],
+      "tall": 2.5,
+      "source": "esri",
+      "note": "Yard of the new El Feth school, seen in the panorama of 2018 too"
+    },
+    {
+      "kind": "palm",
+      "at": [243, 167],
+      "tall": 4.3,
+      "source": "esri",
+      "note": "Yard of the new El Feth school, seen in the panorama of 2018 too"
+    },
+    {
+      "kind": "tree",
+      "at": [242, 161],
+      "tall": 3.6,
+      "source": "esri",
+      "note": "Yard of the new El Feth school, seen in the panorama of 2018 too"
+    },
+    {
+      "kind": "tree",
+      "at": [239.5, 166],
+      "tall": 3.2,
+      "source": "esri",
+      "note": "Yard of the new El Feth school, seen in the panorama of 2018 too"
+    },
+    {
+      "kind": "tree",
+      "at": [-625, 181],
+      "tall": 5,
+      "source": "esri",
+      "note": "Court of the school at the Kaf Hamouda mosque"
+    },
+    {
+      "kind": "tree",
+      "at": [-618, 182],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Court of the school at the Kaf Hamouda mosque"
+    },
+    {
+      "kind": "tree",
+      "at": [-631, 184],
+      "tall": 4,
+      "source": "esri",
+      "note": "Court of the school at the Kaf Hamouda mosque"
+    },
+    {
+      "kind": "tree",
+      "at": [-629, 260.5],
+      "tall": 4,
+      "source": "esri",
+      "note": "Garden court of the Kaf Hamouda mosque"
+    },
+    {
+      "kind": "tree",
+      "at": [877.5, 57.5],
+      "tall": 5,
+      "source": "esri",
+      "note": "Court of the Mouloud Kacem school"
+    },
+    {
+      "kind": "tree",
+      "at": [880, 62.5],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Court of the Mouloud Kacem school"
+    },
+    {
+      "kind": "tree",
+      "at": [859, 84.5],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Beside the Mouloud Kacem school, in the south-west"
+    },
+    {
+      "kind": "tree",
+      "at": [864.5, 87.5],
+      "tall": 6,
+      "source": "esri",
+      "note": "Beside the Mouloud Kacem school, in the south-west"
+    },
+    {
+      "kind": "tree",
+      "at": [861, 92],
+      "tall": 5,
+      "source": "esri",
+      "note": "Beside the Mouloud Kacem school, in the south-west"
+    },
+    {
+      "kind": "tree",
+      "at": [867.5, 96],
+      "tall": 5,
+      "source": "esri",
+      "note": "Beside the Mouloud Kacem school, in the south-west"
+    },
+    {
+      "kind": "tree",
+      "at": [857.5, 96],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Beside the Mouloud Kacem school, in the south-west"
+    },
+    {
+      "kind": "tree",
+      "at": [872.5, 32.5],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Beside the Mouloud Kacem school, in the north"
+    },
+    {
+      "kind": "tree",
+      "at": [862.5, 38],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Beside the Mouloud Kacem school, in the north"
+    },
+    {
+      "kind": "tree",
+      "at": [-228, 156],
+      "tall": 7,
+      "source": "esri",
+      "note": "Large trees in the court of the Emir Abdelkader school"
+    },
+    {
+      "kind": "tree",
+      "at": [-226.5, 165],
+      "tall": 8,
+      "source": "esri",
+      "note": "Large trees in the court of the Emir Abdelkader school"
+    },
+    {
+      "kind": "tree",
+      "at": [-231.5, 162],
+      "tall": 7,
+      "source": "esri",
+      "note": "Large trees in the court of the Emir Abdelkader school"
+    },
+    {
+      "kind": "tree",
+      "at": [-227, 171.5],
+      "tall": 6,
+      "source": "esri",
+      "note": "Large trees in the court of the Emir Abdelkader school"
+    },
+    {
+      "kind": "tree",
+      "at": [-246, 146],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "North-western corner of the Emir Abdelkader school"
+    },
+    {
+      "kind": "tree",
+      "at": [-90.2, 329.6],
+      "tall": 8,
+      "source": "esri",
+      "note": "Small court of the town hall"
+    },
+    {
+      "kind": "tree",
+      "at": [-74.4, 333.5],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Eastern side of the town hall"
+    },
+    {
+      "kind": "tree",
+      "at": [-71.5, 338.5],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Eastern side of the town hall"
+    },
+    {
+      "kind": "tree",
+      "at": [-66, 308],
+      "tall": 3.8,
+      "source": "esri",
+      "note": "Eastern side of the town hall"
+    },
+    {
+      "kind": "tree",
+      "at": [49, 383.5],
+      "tall": 4.6,
+      "source": "esri",
+      "note": "Entrance court of the El Boukhari mosque"
+    },
+    {
+      "kind": "tree",
+      "at": [1241.5, -142.8],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Eastern side of the Sheikh Amer Central mosque"
+    },
+    {
+      "kind": "tree",
+      "at": [1246, -122],
+      "tall": 5,
+      "source": "esri",
+      "note": "Eastern side of the Sheikh Amer Central mosque"
+    },
+    {
+      "kind": "tree",
+      "at": [1245.5, -127],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Eastern side of the Sheikh Amer Central mosque"
+    },
+    {
+      "kind": "tree",
+      "at": [-307.5, -184],
+      "tall": 5,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-302, -176],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-299, -169.5],
+      "tall": 5,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-295.8, -164],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-292.5, -155],
+      "tall": 4,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-305.5, -163],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-306, -156],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-312, -145],
+      "tall": 5,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-305.5, -148],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-299, -149],
+      "tall": 4,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-261, -181],
+      "tall": 5,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-256, -177.5],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Beside the basin above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-276.5, -141],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Two groups of trees above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-280.5, -133],
+      "tall": 6,
+      "source": "esri",
+      "note": "Two groups of trees above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-275.5, -127],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Two groups of trees above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-279.5, -120],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Two groups of trees above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-260.5, -144],
+      "tall": 7,
+      "source": "esri",
+      "note": "Two groups of trees above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-257, -138.5],
+      "tall": 6,
+      "source": "esri",
+      "note": "Two groups of trees above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-264.5, -137.5],
+      "tall": 7,
+      "source": "esri",
+      "note": "Two groups of trees above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-262, -131],
+      "tall": 7,
+      "source": "esri",
+      "note": "Two groups of trees above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-267, -126.5],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Two groups of trees above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-264, -120],
+      "tall": 6,
+      "source": "esri",
+      "note": "Two groups of trees above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-269, -115],
+      "tall": 6,
+      "source": "esri",
+      "note": "Two groups of trees above the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "tree",
+      "at": [-327, -176],
+      "tall": 6.5,
+      "source": "esri",
+      "note": "Between the basin and the road"
+    },
+    {
+      "kind": "tree",
+      "at": [-325.5, -167.5],
+      "tall": 6,
+      "source": "esri",
+      "note": "Between the basin and the road"
+    },
+    {
+      "kind": "tree",
+      "at": [-317.5, -171],
+      "tall": 5,
+      "source": "esri",
+      "note": "Between the basin and the road"
+    },
+    {
+      "kind": "tree",
+      "at": [-327.5, -153.5],
+      "tall": 6,
+      "source": "esri",
+      "note": "Between the basin and the road"
+    },
+    {
+      "kind": "tree",
+      "at": [-326, -146],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Between the basin and the road"
+    },
+    {
+      "kind": "tree",
+      "at": [-329, -120],
+      "tall": 6,
+      "source": "esri",
+      "note": "Between the basin and the road"
+    },
+    {
+      "kind": "tree",
+      "at": [-329.5, -108],
+      "tall": 6,
+      "source": "esri",
+      "note": "Between the basin and the road"
+    },
+    {
+      "kind": "tree",
+      "at": [-330, -97],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Between the basin and the road"
+    },
+    {
+      "kind": "tree",
+      "at": [-301, 112],
+      "tall": 5.5,
+      "source": "esri",
+      "note": "Yards west of the Emir Abdelkader school"
+    },
+    {
+      "kind": "tree",
+      "at": [-314, 142.5],
+      "tall": 4,
+      "source": "esri",
+      "note": "Yards west of the Emir Abdelkader school"
+    },
+    {
+      "kind": "tree",
+      "at": [-307, 142],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Yards west of the Emir Abdelkader school"
+    },
+    {
+      "kind": "tree",
+      "at": [-315.5, 164.5],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Yards west of the Emir Abdelkader school"
+    },
+    {
+      "kind": "tree",
+      "at": [-309.5, 164.5],
+      "tall": 5,
+      "source": "esri",
+      "note": "Yards west of the Emir Abdelkader school"
+    },
+    {
+      "kind": "tree",
+      "at": [-303.5, 163],
+      "tall": 4.5,
+      "source": "esri",
+      "note": "Yards west of the Emir Abdelkader school"
+    }
+  ],
+  "lines": [
+    {
+      "kind": "tree",
+      "line": [
+        [-300, -60],
+        [-266, -16]
+      ],
+      "step": 9,
+      "tall": 5,
+      "source": "esri",
+      "note": "Row of trees in the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "bush",
+      "line": [
+        [-250, -78],
+        [-232, -5]
+      ],
+      "step": 2.2,
+      "tall": 2,
+      "source": "esri",
+      "note": "Hedge at the Ben Zeaker cemetery"
+    },
+    {
+      "kind": "bush",
+      "line": [
+        [243.4, 154],
+        [242.6, 174]
+      ],
+      "step": 2,
+      "tall": 2.2,
+      "source": "photos",
+      "note": "Hedge in the yard of the new El Feth school"
+    },
+    {
+      "kind": "tree",
+      "line": [
+        [886.5, 71],
+        [897, 65.5]
+      ],
+      "step": 4,
+      "tall": 4,
+      "source": "esri",
+      "note": "Along the southern wing of the Mouloud Kacem school"
+    },
+    {
+      "kind": "tree",
+      "line": [
+        [-247.5, 161.5],
+        [-245, 177]
+      ],
+      "step": 4.5,
+      "tall": 3.8,
+      "source": "esri",
+      "note": "Western edge of the court of the Emir Abdelkader school"
+    },
+    {
+      "kind": "bush",
+      "line": [
+        [-234, 198.5],
+        [-222.5, 196.8]
+      ],
+      "step": 2.2,
+      "tall": 1.8,
+      "source": "esri",
+      "note": "Behind the large roof of the Emir Abdelkader school"
+    },
+    {
+      "kind": "tree",
+      "line": [
+        [-91.5, 311.5],
+        [-81, 319]
+      ],
+      "step": 5,
+      "tall": 5,
+      "source": "esri",
+      "note": "North-eastern side of the town hall"
+    },
+    {
+      "kind": "tree",
+      "line": [
+        [-105.5, 359.5],
+        [-73.5, 343.5]
+      ],
+      "step": 4.6,
+      "tall": 4.8,
+      "source": "esri",
+      "note": "Between the town hall and the low rooms in the south"
+    },
+    {
+      "kind": "tree",
+      "line": [
+        [62, 393],
+        [85.5, 384.5]
+      ],
+      "step": 4.5,
+      "tall": 3.4,
+      "source": "esri",
+      "note": "Southern side of the El Boukhari mosque"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "about": "The opening flight, and the views that show the town best. Places are metres from the middle of the ksar (east, south), heights are metres above the ground, directions are degrees from north towards east, and `tilt` is how far down the view looks. Made into public/assets/views.json by `npm run facts`. A test checks that the flight touches nothing.",
+  "opening": {
+    "stops": [
+      {
+        "time": 0,
+        "at": [700, -1300],
+        "high": 120,
+        "to": [250, -480],
+        "toHigh": 0,
+        "shows": "The rocky plateau north-east of the town, with the evening sun from the right"
+      },
+      {
+        "time": 11,
+        "at": [400, -760],
+        "high": 52,
+        "to": [160, -340],
+        "toHigh": 0,
+        "shows": "The edge of the plateau, and the band of palms below"
+      },
+      {
+        "time": 18,
+        "at": [250, -470],
+        "high": 26,
+        "to": [115, -345],
+        "toHigh": 3,
+        "shows": "Low over the palm grove"
+      },
+      {
+        "time": 24,
+        "at": [90, -390],
+        "high": 27,
+        "to": [15, -262],
+        "toHigh": 6,
+        "shows": "The northern tip of the ksar, with the rampart houses on their boulders"
+      },
+      {
+        "time": 31,
+        "at": [-130, -290],
+        "high": 40,
+        "to": [20, -200],
+        "toHigh": 2,
+        "shows": "The old cemetery at the foot of the hill, and the minaret above it"
+      },
+      {
+        "time": 38,
+        "at": [-190, -130],
+        "high": 46,
+        "to": [-15, -112],
+        "toHigh": 3,
+        "shows": "The ksar from the west, in the light of the evening"
+      },
+      {
+        "time": 45,
+        "at": [-90, -95],
+        "high": 42,
+        "to": [66, -134],
+        "toHigh": 8,
+        "shows": "The square of the souk below, and the minaret ahead"
+      }
+    ],
+    "end": {
+      "time": 54,
+      "at": [70, -137],
+      "turn": 135,
+      "tilt": 13,
+      "far": 60,
+      "high": 19.5,
+      "shows": "The old minaret and the Barbora mosque, with the sun on their western side"
+    },
+    "wait": 16,
+    "names": [
+      {
+        "landmark": "plateau",
+        "from": 1.5,
+        "until": 8
+      },
+      {
+        "landmark": "palm-grove",
+        "from": 13,
+        "until": 20
+      },
+      {
+        "landmark": "rampart-houses",
+        "from": 22,
+        "until": 27
+      },
+      {
+        "landmark": "old-cemetery",
+        "from": 28,
+        "until": 32.5
+      },
+      {
+        "landmark": "ksar",
+        "from": 34,
+        "until": 38
+      },
+      {
+        "landmark": "old-souk",
+        "from": 39.5,
+        "until": 44
+      },
+      {
+        "landmark": "old-minaret",
+        "from": 49,
+        "until": 54
+      }
+    ]
+  },
+  "best": [
+    {
+      "id": "town",
+      "above": {
+        "at": [20, 20],
+        "turn": 28,
+        "tilt": 24,
+        "far": 780
+      },
+      "shows": "The pear-shaped ksar between its groves"
+    },
+    {
+      "id": "minaret",
+      "above": {
+        "at": [70, -137],
+        "turn": 135,
+        "tilt": 13,
+        "far": 60,
+        "high": 19.5
+      },
+      "shows": "The same as the end of the flight"
+    },
+    {
+      "id": "alley",
+      "stand": {
+        "at": [68, -110],
+        "turn": 2,
+        "tilt": -16
+      },
+      "shows": "The minaret as the photographs from the street show it"
+    },
+    {
+      "id": "souk",
+      "stand": {
+        "at": [-85, -76],
+        "turn": 97,
+        "tilt": -3
+      },
+      "shows": "The square between its two arcades"
+    },
+    {
+      "id": "market",
+      "stand": {
+        "at": [-29, -26],
+        "turn": 178,
+        "tilt": -3
+      },
+      "shows": "The covered part of the market street"
+    },
+    {
+      "id": "west",
+      "above": {
+        "at": [-40, -120],
+        "turn": 75,
+        "tilt": 14,
+        "far": 420
+      },
+      "shows": "The old town over the Ben Zeaker cemetery"
+    },
+    {
+      "id": "valley",
+      "above": {
+        "at": [150, 120],
+        "turn": 240,
+        "tilt": 16,
+        "far": 700
+      },
+      "shows": "The town between the groves, against the evening sun"
+    },
+    {
+      "id": "kaf",
+      "above": {
+        "at": [-638, 240],
+        "turn": 120,
+        "tilt": 9,
+        "far": 170,
+        "high": 34
+      },
+      "shows": "The new minaret in the west"
+    }
+  ]
+}

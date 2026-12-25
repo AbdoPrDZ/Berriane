@@ -1,0 +1,2225 @@
+{
+  "about": "Downloads that may be looked at, but never published. Made by: npm run check:sources -- --update",
+  "files": [
+    {
+      "path": "documents/abbassa_photos_anciennes.html",
+      "bytes": 140355,
+      "sha256": "5531b6baedacb5f34e326a56c0ac3ae8cb61007877f4526e89ac8dbbbd283d1d"
+    },
+    {
+      "path": "documents/abbassa_photos_de_classe.html",
+      "bytes": 135146,
+      "sha256": "39f6daeb4ea77026a2e3c0d1a3322a29283c69a2b486bbcc8168701c4a3df18a"
+    },
+    {
+      "path": "documents/atmzab/3an-bilad-chabala__qosor-mundathira-bergane.html",
+      "bytes": 55830,
+      "sha256": "9c26f600a8033d69fd5b9143954d78d5ec29166409683b8fe24a29dcb7a85219"
+    },
+    {
+      "path": "documents/atmzab/a3rache-berriane.html",
+      "bytes": 95304,
+      "sha256": "82388612d7d10e0a5092b45e84055f5c53816e29ab8682e9c35cf70d32b8193c"
+    },
+    {
+      "path": "documents/atmzab/architecture-berriane.html",
+      "bytes": 95783,
+      "sha256": "07b0f4d7f08c1a372e377d8178197dcaac4f909c701076615ad599556da33edf"
+    },
+    {
+      "path": "documents/atmzab/berryane-12.html",
+      "bytes": 48137,
+      "sha256": "bdf471b602eb4f48884fdb35fddcd504f946374796bacbdbefac77d3b6d41956"
+    },
+    {
+      "path": "documents/atmzab/berryane-13.html",
+      "bytes": 97158,
+      "sha256": "0011628803ec1aae516c8c6db691961aeb67e75c36037a1327fbd4fd25e07394"
+    },
+    {
+      "path": "documents/atmzab/berryane-16.html",
+      "bytes": 48532,
+      "sha256": "958b624c503df1439bf8cb3ee09aa7bf9fd56f8a5ed09259eea82abe5728d5ea"
+    },
+    {
+      "path": "documents/atmzab/berryane-17.html",
+      "bytes": 46458,
+      "sha256": "1f1c3d4b1c9415e6a606b909e1bfb3fdba846045de6fbf1ea45cde6de393192b"
+    },
+    {
+      "path": "documents/atmzab/berryane-18.html",
+      "bytes": 222856,
+      "sha256": "57d50969d68214dfde4eea9b761e5c87032c1f733d1abb593d072aea8be7ff7a"
+    },
+    {
+      "path": "documents/atmzab/berryane-19.html",
+      "bytes": 53605,
+      "sha256": "5c744994880776618b1db647b8ddb7943d5637cee3c3580663e206c1e3d08d82"
+    },
+    {
+      "path": "documents/atmzab/berryane-20.html",
+      "bytes": 72559,
+      "sha256": "a6ff8db5127164bbe4035080bcc54cf0d546a9bce20b577b89627b8cfcf6ca6a"
+    },
+    {
+      "path": "documents/atmzab/berryane-3.html",
+      "bytes": 49573,
+      "sha256": "f2aa5927fdebd8dde99966e7fd42e148db5c768fe31130bf60b6daed3fa92d4c"
+    },
+    {
+      "path": "documents/atmzab/berryane-4.html",
+      "bytes": 45784,
+      "sha256": "0909b003bd51773e901f815baeb698039875f5bd33dab419ec5b073fedb4e2ba"
+    },
+    {
+      "path": "documents/atmzab/berryane-5.html",
+      "bytes": 110880,
+      "sha256": "7cce7c15941836e1bd906142ae4a7b07495ae1886d93566e12404280463b3bf4"
+    },
+    {
+      "path": "documents/atmzab/berryane-aicha-daddi-addoune.html",
+      "bytes": 49339,
+      "sha256": "670544da6c36cc4a6c43400c7795d92329105bc3e171abae611d77a414735c88"
+    },
+    {
+      "path": "documents/atmzab/berryane-chikh-3amer.html",
+      "bytes": 49290,
+      "sha256": "93267e2ceee9e4ff4eb1e803b10708b250539809a1612f8b543870a6f065e741"
+    },
+    {
+      "path": "documents/atmzab/berryane-chikh-abd-el-ghani.html",
+      "bytes": 50721,
+      "sha256": "f8fb643abbfaaef9f3be4dcb5ae31834f2f8d7a3a95585e4186920ec0f720164"
+    },
+    {
+      "path": "documents/atmzab/berryane-chikh-saleh-2.html",
+      "bytes": 50865,
+      "sha256": "949923bffdef64a30bde8a6b14550971c81a479c0e8b2d136cd6ced162edaf79"
+    },
+    {
+      "path": "documents/atmzab/berryane-chikh-saleh.html",
+      "bytes": 49183,
+      "sha256": "e3ab4f5b283ca028c6ac3b39fa7e69bab6f48c7c5c3b7042436feba8756d133c"
+    },
+    {
+      "path": "documents/atmzab/berryane-lalla-sahla.html",
+      "bytes": 47374,
+      "sha256": "681294e1d01d5fe1827a15c183fbe4806ee69b98cdb5bddf2a3a550557e9debc"
+    },
+    {
+      "path": "documents/atmzab/berryane-soukkan.html",
+      "bytes": 59124,
+      "sha256": "c204a84b8544c80a924feb73d30c67f68cd189083636383c07564fba96b8f7e2"
+    },
+    {
+      "path": "documents/atmzab/berryane-tamndelt-lkaket.html",
+      "bytes": 45096,
+      "sha256": "12ae394c2be3f28205cf456cb2e91229536c5b37b63f6ecee3c65bb3112ad19c"
+    },
+    {
+      "path": "documents/atmzab/cimeti-re-berriane-2.html",
+      "bytes": 52275,
+      "sha256": "61b1654514ec43e5a40e1615e5feea314506a301d450d05db5daa0eda9f8540d"
+    },
+    {
+      "path": "documents/atmzab/culture-berriane-2.html",
+      "bytes": 70762,
+      "sha256": "386625fb66862b9e73cd0a70cd5b35d048902bd55d8cb6e4502dd412b5cd8c0e"
+    },
+    {
+      "path": "documents/atmzab/diff-rents-v-nements-berriane-3.html",
+      "bytes": 53164,
+      "sha256": "78606371e254d4fa9e6d2ccac3f8fe5ba87cf8606d8516757d666d7f901025cc"
+    },
+    {
+      "path": "documents/atmzab/four-berriane-2.html",
+      "bytes": 48996,
+      "sha256": "f5a6ed43b412aedbe3830c476bcaf40461fd1d08f5d8bd9848f062db3dba407d"
+    },
+    {
+      "path": "documents/atmzab/kaf-hammouda.html",
+      "bytes": 47920,
+      "sha256": "2b339fd91b302072703b46f9325defc39c9b8a90ca83ba8537f3176b4f410ebc"
+    },
+    {
+      "path": "documents/atmzab/maqamat-berriane-2.html",
+      "bytes": 51475,
+      "sha256": "f9818cda3faea4aa190337ce8e1e440497f286a4cefe6a7674ab590d528333f2"
+    },
+    {
+      "path": "documents/atmzab/mosque-berriane-2.html",
+      "bytes": 67698,
+      "sha256": "dfe288fe9e8cbda7e86dd2ccdb8d0329770ec064ab538f9c5280916baf7ffe30"
+    },
+    {
+      "path": "documents/atmzab/nachaat-berriane.html",
+      "bytes": 48666,
+      "sha256": "f90c7dc7c8889e44835a3b74fd414499cff1ad1fcf9feb93bda5bb9e45c392c2"
+    },
+    {
+      "path": "documents/atmzab/qasr-berriane-2.html",
+      "bytes": 53647,
+      "sha256": "4d0f3106d7c99077c46868e9598266bd3b7903a0b05bdbbb5f5ef91267b1e651"
+    },
+    {
+      "path": "documents/atmzab/qosor-mzab-7__berryane-hamou-n-salem.html",
+      "bytes": 50802,
+      "sha256": "d0e58c97176f5421ab5036faf08a1a7084e3048a0a4a2a67a55e8de2e4d09884"
+    },
+    {
+      "path": "documents/atmzab/qosor-mzab-7__berryane-taassis.html",
+      "bytes": 48061,
+      "sha256": "f860da2a726941b8b0e1e1e0ebe8881988f3393c89cb76269b93f3153a3c480b"
+    },
+    {
+      "path": "documents/atmzab/sante-post-berriane.html",
+      "bytes": 55728,
+      "sha256": "9f977762f8e8e5ead86ded45d046b4fb0b838fb00d97d1d38cdc5adcc131c13c"
+    },
+    {
+      "path": "documents/atmzab/souk-berriane.html",
+      "bytes": 48403,
+      "sha256": "46ce2dbcb0bc07ac30e46cb8211f5bff0ebaedb2577ad56fea1b5d0fa0c78cf4"
+    },
+    {
+      "path": "documents/atmzab/tarikh-ll3ibra__inchaa-berriane.html",
+      "bytes": 46767,
+      "sha256": "7d25d0de866ba5446718248df11785ab917836b658e9299f1a6a665ee6e25aba"
+    },
+    {
+      "path": "documents/bnour.html",
+      "bytes": 57186,
+      "sha256": "48713cb76238b30f4eec6bf99765eae9c3aecf3d3fbae796382be4d636012f81"
+    },
+    {
+      "path": "documents/frwiki.txt",
+      "bytes": 11785,
+      "sha256": "d6e517bec7013947ab9d55c95b2a085d4c369f5b2b9bf12dfbf5b80b5d296b39"
+    },
+    {
+      "path": "documents/meige_2023_oasis_algeriennes.pdf",
+      "bytes": 5119881,
+      "sha256": "77cd8246d2277d9481516e679a93bff565006584b6d4ee416b6b97d6a9786051"
+    },
+    {
+      "path": "documents/opvm-brochures/102_earthen_construction.swf",
+      "bytes": 6513482,
+      "sha256": "abdd1d445e2b4a1888e6b3ff4b29450a928d908e87eb4fd0ea9cd81cddae4cee"
+    },
+    {
+      "path": "documents/opvm-brochures/110_traditional_house.swf",
+      "bytes": 6999824,
+      "sha256": "14591164b57d4f9b1e25e21dcb17a5ab1a64adb0fb3e340679c51fba108af721"
+    },
+    {
+      "path": "documents/opvm-brochures/112_facades_maintenance.swf",
+      "bytes": 1123763,
+      "sha256": "2bbf1679d490c54babdbdfcb06f19ab1ead34e43c9c769ead7d88c13b6840335"
+    },
+    {
+      "path": "documents/opvm-brochures/114_roofing.swf",
+      "bytes": 1789606,
+      "sha256": "2686b532319ef553740a87001b5b7a3e62257b0d07ceb240f38ff453323267c5"
+    },
+    {
+      "path": "documents/opvm-brochures/116_heritage_wilaya.swf",
+      "bytes": 8240264,
+      "sha256": "7af6a3933fb9c2b5bafdbcf5399dcaa5cabca801767e829af53c8cd91052cf71"
+    },
+    {
+      "path": "documents/opvm-brochures/117_guide_monuments.swf",
+      "bytes": 5620953,
+      "sha256": "43346da2c6794855611a13bef4cb8ff5b56822ed159b628265ac0287baadb1c8"
+    },
+    {
+      "path": "documents/opvm_20131210145349_ksar_de_berriane.pdf",
+      "bytes": 2394959,
+      "sha256": "7708a7161f0301c797e78805a67e661ab00f98d39ec665047129c45be95e908f"
+    },
+    {
+      "path": "documents/wb_fr2013.html",
+      "bytes": 20295,
+      "sha256": "236f874f0697aab6e8b859565853b51a2a0d09576bd37ec505161feb79937857"
+    },
+    {
+      "path": "documents/wb_fr2014.html",
+      "bytes": 19890,
+      "sha256": "1cfbc139fd2fe276325d71ca587a8e144634bce57b1c1513323516d0f061e508"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما.jpeg",
+      "bytes": 137690,
+      "sha256": "c9fc3f45abcc1bcc9aa4679670e3bc3615462a2ce192e086cbff88498816813a"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_11.jpeg",
+      "bytes": 136491,
+      "sha256": "1fe3d2c7a5b2fafa9d7575f6723a17fde7e01c94b2b851fc9fefccd893c2126f"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_12.jpeg",
+      "bytes": 142371,
+      "sha256": "9b35be231db93fac513bf797c7bb08222d1078f958d6d2eb440ce6965cf2d396"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_13.jpeg",
+      "bytes": 133331,
+      "sha256": "9707ffcac01e34c8d9adefef003a778dd6f46bda5ee32c9f5343ac8df4622fb3"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_14.jpeg",
+      "bytes": 150434,
+      "sha256": "46777590421ed90df799ec4b0373883580c93a234d30dd99566863f9caf59f74"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_16.jpeg",
+      "bytes": 125774,
+      "sha256": "f25ef7c7c5b5902a8455f089934ac7c05f7d8256d91666ad9f03ae4be84fea8b"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_18.jpeg",
+      "bytes": 135881,
+      "sha256": "c46b74ff5769d36d847bfbc0c0d095570d9f730d01e7cdffab63607043c43302"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_2.jpeg",
+      "bytes": 121649,
+      "sha256": "25000a6b9c1128a75c4d648246305417e258fa4ff26705a74112e5a51b3fb13c"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_3.jpeg",
+      "bytes": 121834,
+      "sha256": "3b64095be9e21b3484706bbca87cf6bc2862994ce37faaac9d457aa8435dd629"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_4.jpeg",
+      "bytes": 129806,
+      "sha256": "b913830d78f527419612750cad3b10006fc50f4ab688da5555401190402fe2c9"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_5.jpeg",
+      "bytes": 140813,
+      "sha256": "6d809d6162041e71e00601e4b9ede1fe7376425e2738910eb85bd6ce191105d3"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_6.jpeg",
+      "bytes": 160603,
+      "sha256": "a5f110adde3c3006332bde02cab59a4d5d0a5277a3f7ef433c6fba1f0c1bd650"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_7.jpeg",
+      "bytes": 171615,
+      "sha256": "afd2e31c1b38d4b2a074aebeb45d55088f142efae628c6b708963f9ca643cfdb"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_8.jpeg",
+      "bytes": 114421,
+      "sha256": "f0f8dc93e4370e5420566900d5b8927ab24b30f846b99fd374916d3c7403d37f"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/بابا_ولجما_9.jpeg",
+      "bytes": 140250,
+      "sha256": "1c488144616904568a3c0d9a3734b1527db46b8a647d15c3dac7bfc6e57a91cf"
+    },
+    {
+      "path": "images/atmzab/Baba_weljemma/مقام_بابا_ولجما_بريان.jpg",
+      "bytes": 57006,
+      "sha256": "16d17f132cf5fd87262f3f70c439a4004478af325cf5fd7956f4e661b4f6dee7"
+    },
+    {
+      "path": "images/atmzab/Ballouh/Tissembadh.webp",
+      "bytes": 90770,
+      "sha256": "92153bce37d389def85825dfa7d118abf3a3819096999335eb94ce7e1f0873ba"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوج_7_2011.webp",
+      "bytes": 72500,
+      "sha256": "7a1ed50a0c400b75c3cfebf88b3cbc6d1e836ba11b9f6bc04842815c88365c13"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح.webp",
+      "bytes": 52520,
+      "sha256": "b8ba0d342f9862baa4ae7956f99738ea57673fbd41d98713ca9622f0f533bf19"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_07_2011.webp",
+      "bytes": 73992,
+      "sha256": "ad6bce78cf3eff6b9fbf0430639c938a2b0cab13ff7c728d38265a38686ca447"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_20.webp",
+      "bytes": 69600,
+      "sha256": "d072224ff02c2046c5314d942da92c7391d099cc834123d5c840ead9f83991b0"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_2011.webp",
+      "bytes": 55020,
+      "sha256": "81c716099de2813abbabe65e5f2e950d46e034163b7447ed3e116a82bec85e30"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_2011_11.webp",
+      "bytes": 66388,
+      "sha256": "4ecf7c85f7f26cbe9df7dbeb46f632aeeeece7e91408644575f9be5ec9cc66fd"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_2011_7.webp",
+      "bytes": 72270,
+      "sha256": "f05a9b0ea057c0e1fa84bd4c88bd68f33520e81518f448421a58b5d78ba018e3"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_21.webp",
+      "bytes": 62252,
+      "sha256": "9999ca81e812e83cb910cc93fb0e86a9748aa763cb826d7a6e0505808b011fd6"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_23.webp",
+      "bytes": 45432,
+      "sha256": "544472b7c6ac56d6587e0719c344a5ca592852c8101a9fa0696be56abf8b133a"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_بريان.webp",
+      "bytes": 31518,
+      "sha256": "2f4325928056b9327f5632df21fa7ec2b460be6944efc8d727b9fd90966d2c0e"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_بريان_2.webp",
+      "bytes": 17534,
+      "sha256": "d32bdf136ee3daf3f904be626c384ef20004e454f911f140e07530bccd0ae680"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_بريان_4.webp",
+      "bytes": 22102,
+      "sha256": "fe6be9d8661fd51401886b305d9bc7a0f8b27b3db67f10720f79cb774a5c7dad"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_بريان_5.webp",
+      "bytes": 17534,
+      "sha256": "d32bdf136ee3daf3f904be626c384ef20004e454f911f140e07530bccd0ae680"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بالوح_سد_2011.webp",
+      "bytes": 60316,
+      "sha256": "6e38163a50fe045ea76cc2c6da648ed8478b709691ca2a45d9c48e4b407612b8"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بلوح_برڤان.webp",
+      "bytes": 26018,
+      "sha256": "b4513dc4b1538ee747318211b70be0850092b3d279181d8ae494d39c8c009659"
+    },
+    {
+      "path": "images/atmzab/Ballouh/بلوح_برڤان_3.jpg",
+      "bytes": 37160,
+      "sha256": "77b6bc80966c9bf46ba70cabc777297a7041f394db3e61f2792924812400011a"
+    },
+    {
+      "path": "images/atmzab/Divers/Bergan_lala_sahla.jpg",
+      "bytes": 170763,
+      "sha256": "8d2f2671830505231ac265216aae2da1c3a354ce0110785654286bd5ea745f6f"
+    },
+    {
+      "path": "images/atmzab/Divers/jpg.webp",
+      "bytes": 7446,
+      "sha256": "236cec3adfead1776114d226ac305ddbaa45c675b6fbce3790a662a02608ab0c"
+    },
+    {
+      "path": "images/atmzab/Divers/السور.webp",
+      "bytes": 50336,
+      "sha256": "0733631b75412ffbe39f6a163a08e970964c1355e4ff858bb48a99a908f2fa6a"
+    },
+    {
+      "path": "images/atmzab/Divers/اللوحة_من_رسم__le_commandant_G._CAUVET_1900_02.webp",
+      "bytes": 25878,
+      "sha256": "5f87e55c88a54b3d4ea7ef7ee941fd92d5d2ab9b874a948eeb190e54509185d3"
+    },
+    {
+      "path": "images/atmzab/Divers/بريان_1934.jpg",
+      "bytes": 30486,
+      "sha256": "a78733c17a29e44289e380127fe9f4f8538e7fd873a0ff258d28fbb4a024e484"
+    },
+    {
+      "path": "images/atmzab/Divers/بريان_باليد_N.F.webp",
+      "bytes": 85312,
+      "sha256": "be178f7fcdcd45465596a577541328e59df255a72ad3bda470635fbb44872ec1"
+    },
+    {
+      "path": "images/atmzab/Divers/تاجمي_بريان_02.webp",
+      "bytes": 107070,
+      "sha256": "cac95e5c6f13d7a9a50b7a683a2e8f5f2792310a982bd9227e5cdbd5705f3366"
+    },
+    {
+      "path": "images/atmzab/Divers/س_تيرست.jpg",
+      "bytes": 58066,
+      "sha256": "167842521487cf4f274f86dfa9ebcb8604368cf55f0e19b5c0f94b775a4314e6"
+    },
+    {
+      "path": "images/atmzab/Divers/س_تيرست_02.jpg",
+      "bytes": 74813,
+      "sha256": "2e9b32cad951d3b96e8cab645068276f114f89c69a2414d55dbcba4637ef3ccc"
+    },
+    {
+      "path": "images/atmzab/Divers/س_تيرست_04.jpg",
+      "bytes": 72614,
+      "sha256": "804daccfdb4b7c3a2f72232746467c0b129ff3ded64a1b2419d960f8e642ac30"
+    },
+    {
+      "path": "images/atmzab/Divers/سوف_08.webp",
+      "bytes": 55624,
+      "sha256": "a10406f7dd2e3e226ca77f57b6f443e8b2ecc59aa128cc8d5329dc18b8bb22a1"
+    },
+    {
+      "path": "images/atmzab/El_fath/01__الفتح_الجديده.webp",
+      "bytes": 38698,
+      "sha256": "84d78281e4c8569844a0f9dc3430696b3b5254dee41fe113e972e6e68bd138fd"
+    },
+    {
+      "path": "images/atmzab/El_fath/01_بربورة.webp",
+      "bytes": 51692,
+      "sha256": "3607107b967ec5d3f6a12abdcc6cf8030ee39dbab2e11949415a08f43338768b"
+    },
+    {
+      "path": "images/atmzab/El_fath/الفتح.webp",
+      "bytes": 23872,
+      "sha256": "1e50831e169a67c1045b52803da3f26dee9cc446367820cf61fcab12f37bdc28"
+    },
+    {
+      "path": "images/atmzab/El_fath/الفتح_الجديدة.webp",
+      "bytes": 10216,
+      "sha256": "c22ed34905ad1b12fa7d4d949e6012fe280dec45fac70c676a971a215ba2f2f5"
+    },
+    {
+      "path": "images/atmzab/El_fath/الفتح_القديمة_2.webp",
+      "bytes": 46764,
+      "sha256": "c651573438885b74079d75793dce6fb88a7f43f8489ca32c0018bd219020aeb4"
+    },
+    {
+      "path": "images/atmzab/El_fath/الفتح_القديمة_35.webp",
+      "bytes": 54460,
+      "sha256": "658f1252c8e1a4c78a6a9a3544d99da9e4eb70a600e2146395d276953f002026"
+    },
+    {
+      "path": "images/atmzab/INDEX.md",
+      "bytes": 78272,
+      "sha256": "53d5f60ceaf1fa29648d3a19126d116752ed41caea788f66b44966b9cbf2c8bc"
+    },
+    {
+      "path": "images/atmzab/MAWLID/كاف_حموده_برڤان.webp",
+      "bytes": 31018,
+      "sha256": "1ba10c89dfc1a7fd5806f27676dc3c76bfc5216c64565b53ac3889c61f600dc4"
+    },
+    {
+      "path": "images/atmzab/MAWLID/ن_وامان_05.webp",
+      "bytes": 16840,
+      "sha256": "bacfe18df1dc084ee62f0314d53e472d420c8ab256c3d63fc0524addb1263d79"
+    },
+    {
+      "path": "images/atmzab/MAWLID/ن_وامان_06.webp",
+      "bytes": 16730,
+      "sha256": "c714cd801fc33b1587f01955dd8c90523278dfb5b078b8f191787f6d19f8fae3"
+    },
+    {
+      "path": "images/atmzab/MAWLID/ن_وامان_07.webp",
+      "bytes": 19174,
+      "sha256": "b1b9f4bdabad401ed69dd6ab1b6a7e6e1a839b39e9a018f848fb9012ad8ba902"
+    },
+    {
+      "path": "images/atmzab/MAWLID/ن_وامان_08.webp",
+      "bytes": 18280,
+      "sha256": "be7f51b257a08cac2496e38e7fb5de11e8f722183b4efa1456dc348130702f87"
+    },
+    {
+      "path": "images/atmzab/Ma3alim_tarikhya/awrir_n_hammouda.webp",
+      "bytes": 9810,
+      "sha256": "f550854ef5fa72a2b20c83c574d64e494ff2f66aacb46c48baa0985b0b7dac2f"
+    },
+    {
+      "path": "images/atmzab/Pont/berriane_56.webp",
+      "bytes": 50548,
+      "sha256": "7f0c8031d9bcc37e5b3ea32700117f8e88b1a1a2601a8e5f620201c41abe5327"
+    },
+    {
+      "path": "images/atmzab/Qosor_mzab/10_berrian_1888.webp",
+      "bytes": 13114,
+      "sha256": "97f65006fd7be5f03eb5d8fe84fd9f55777e14a55a2bdd53b1371ba18f9d068b"
+    },
+    {
+      "path": "images/atmzab/Rue/السوق.webp",
+      "bytes": 7172,
+      "sha256": "736cd2928ce2bc9c9bd918032473cb95236596edd918b7ea635a2a949308ee87"
+    },
+    {
+      "path": "images/atmzab/Rue/السوق_02.jpg",
+      "bytes": 80776,
+      "sha256": "31c385a07894f07128a32ac8a08f49d2573b880c5361e7c10afc394261d807b9"
+    },
+    {
+      "path": "images/atmzab/Rue/السوق_03.webp",
+      "bytes": 37318,
+      "sha256": "606e3103fc2eadbef4284cdddcd1443feb282af85d8bcce4de7de39891346f25"
+    },
+    {
+      "path": "images/atmzab/Rue/بريان_آغلاد.jpg",
+      "bytes": 35823,
+      "sha256": "a14b357069fb3d15cdcb9a4f2cb205f090034aa17d37874f7b32c136ab1cb7fa"
+    },
+    {
+      "path": "images/atmzab/Rue/شارع_السوق_65.webp",
+      "bytes": 83148,
+      "sha256": "4608ebf8fe4b611b8ce2851d0f03cabb967280e6f67b6864c90a108bf11fd7eb"
+    },
+    {
+      "path": "images/atmzab/Rue/كاف_حموده_آغرم.webp",
+      "bytes": 5066,
+      "sha256": "eec7f890a2c4052ec1f193a45ad10b34c48c850da6b4d0fcaa2e1363aafa2eec"
+    },
+    {
+      "path": "images/atmzab/SSed_n_lemlaga/ئغزر_ن_زرڤي_برڤان.jpg",
+      "bytes": 69924,
+      "sha256": "be923caae7544fcd184eef80d4b41c6b1af984b354bc3117255f7b87e29f6379"
+    },
+    {
+      "path": "images/atmzab/SSed_n_lemlaga/ئغزر_ن_زرڤي_برڤان_2.webp",
+      "bytes": 16798,
+      "sha256": "78816a978acaf3a19a45778ce9fe154116e81b33d2fcd5e6cb3c4f840dbe7685"
+    },
+    {
+      "path": "images/atmzab/SSed_n_lemlaga/اسد_ن_لملاڤا__2_برڤان.jpg",
+      "bytes": 64259,
+      "sha256": "243fac71c8c8fa11297711df0f3259fdd1f373acb0cf7407baaceabaf592a60e"
+    },
+    {
+      "path": "images/atmzab/SSed_n_lemlaga/اسد_ن_لملاڤا_برڤان.webp",
+      "bytes": 57624,
+      "sha256": "f0b055f064a13f1d5190a752b730952250a0d6336b416fae005017e944f78ad9"
+    },
+    {
+      "path": "images/atmzab/SSoudane/ئغزر_ن_سودان_برڤان.webp",
+      "bytes": 35764,
+      "sha256": "2f7a9bde2cb6d9fdfd23ae4784d83a3194bf0c6ac7c6a3281707e2e6462201b0"
+    },
+    {
+      "path": "images/atmzab/SSoudane/ئغزر_ن_سودان_برڤان_2.webp",
+      "bytes": 33426,
+      "sha256": "c5eaff935f571880b8aa74bcd5ce303b105801a8e6e47705056c86a58cf9b53e"
+    },
+    {
+      "path": "images/atmzab/SSoudane/ئغزر_ن_سودان_برڤان_3.webp",
+      "bytes": 4692,
+      "sha256": "9a054450c2d423127ef64cc202317aa9e9ba9acb8fe50d26e3a16707e78166ee"
+    },
+    {
+      "path": "images/atmzab/SSoudane/سودان.webp",
+      "bytes": 56068,
+      "sha256": "fd04a655e03fd3ae736dc166aeac07e8fe5fa82da44848ea240359b873c4cff3"
+    },
+    {
+      "path": "images/atmzab/SSoudane/سودان_02.webp",
+      "bytes": 53408,
+      "sha256": "a9fe8920be9eb96e08e6a1095229e935dd9ee8cf32c0e3701b8a97dd9032c40d"
+    },
+    {
+      "path": "images/atmzab/SSoudane/سودان_03.webp",
+      "bytes": 36304,
+      "sha256": "c5b205010286ca5bea65ae88fa5c777b86cc463f26f6542725abc70b6bb8ef58"
+    },
+    {
+      "path": "images/atmzab/SSoudane/سودان_2011.webp",
+      "bytes": 36082,
+      "sha256": "e089de1c44b5753b1017b3bda7cd23e0377a749bac1f70da414d4b5152deae12"
+    },
+    {
+      "path": "images/atmzab/SSoudane/سوف_ن_سودان.webp",
+      "bytes": 30098,
+      "sha256": "aa83e126aa79ca7fdfac7c8f7b89133d9ac40b34d764fd163279b65731ecb04f"
+    },
+    {
+      "path": "images/atmzab/SSouq/بريان_أرشيف.webp",
+      "bytes": 87214,
+      "sha256": "ab497e700be52cb445fb7c67a83be153fa9cffb2446f92bea11a5efa448130e4"
+    },
+    {
+      "path": "images/atmzab/SSouq/بريان_السوق_1899-1900.webp",
+      "bytes": 14502,
+      "sha256": "4f0a66c4b75255d5285d7cab60f502cfdc623d62edfb3721211abd594812d5ae"
+    },
+    {
+      "path": "images/atmzab/SSouq/بريان_السوق_1900.webp",
+      "bytes": 9720,
+      "sha256": "537fc121fceffdc45450502ba64b7db4a582a84e84934e6560727e46a8fcb1df"
+    },
+    {
+      "path": "images/atmzab/SSouq/بريان_السوق_1935.webp",
+      "bytes": 34038,
+      "sha256": "00dd753bfb2e38b5838bac9c571a9786e304767393da456425f4ae6a981aab35"
+    },
+    {
+      "path": "images/atmzab/SSouq/بريان_السوق_2.webp",
+      "bytes": 13348,
+      "sha256": "453fd42b356837e040f5932f97e448aab5e51c936899e5b33597c167ecd5dcea"
+    },
+    {
+      "path": "images/atmzab/SSouq/بريان_السوق_3.webp",
+      "bytes": 36188,
+      "sha256": "80261a31c733bd9028b6116641f3a086454fde493a267d9681ff8582c14ac546"
+    },
+    {
+      "path": "images/atmzab/SSouq/بريان_السوق_5.webp",
+      "bytes": 11900,
+      "sha256": "df49409983dd173b6011889ae34f0fd43827581cc1f1322b338eb9adb4ff9a08"
+    },
+    {
+      "path": "images/atmzab/SSouq/سوق_برڤان.webp",
+      "bytes": 48992,
+      "sha256": "7bedfbb596cc245fb89f6fceb218487466d2fd53acf5e4a2e209e798e60a960b"
+    },
+    {
+      "path": "images/atmzab/SSouq/شارع_السوق_65.webp",
+      "bytes": 83148,
+      "sha256": "4608ebf8fe4b611b8ce2851d0f03cabb967280e6f67b6864c90a108bf11fd7eb"
+    },
+    {
+      "path": "images/atmzab/Sed_Lhanyet/آحباس_ن_لحنيت.jpg",
+      "bytes": 111678,
+      "sha256": "8771265bb25e57d68adad3efdede40fd45fe2da8e290d12d85d0ddca0e4907d3"
+    },
+    {
+      "path": "images/atmzab/Sed_Lhanyet/آحباس_ن_لحنيت__02.jpg",
+      "bytes": 114080,
+      "sha256": "f474714451bd2356e46b412d19b52d8e53193557515ad9450d8019d0e1a669c2"
+    },
+    {
+      "path": "images/atmzab/Sed_Lhanyet/آحباس_ن_لحنيت__03.webp",
+      "bytes": 106352,
+      "sha256": "7c94cf007385ec578b9c88884060ba86c475e40086b33c14fb8de977297a3307"
+    },
+    {
+      "path": "images/atmzab/Sed_Lhanyet/آحباس_ن_لحنيت__05.webp",
+      "bytes": 58332,
+      "sha256": "33ac2a4bdc4bffe0f61a3a94b2ecb1066901c18d205e3854b747864cab5f0baf"
+    },
+    {
+      "path": "images/atmzab/Tamejjida_taqeblit/تاقبليت.webp",
+      "bytes": 6822,
+      "sha256": "c01ad7da97e7ebb5520be104bf143570475b711733152adbc87aaf9f11145dd4"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Lkaket/تمنضلت_ن_لكاكت.jpg",
+      "bytes": 116690,
+      "sha256": "b0ab84e1f843ecfcd18774ee599a095f0d11a453632c403f23d79a4dc6ee4c39"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Lkaket/تمنضلت_ن_لكاكت_02.jpg",
+      "bytes": 133027,
+      "sha256": "a522388a9b9f54364a4c4cbcd981ecf89a5dd21e8535f01772754cfb6cd1d48f"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Lkaket/تمنضلت_ن_لكاكت_03.jpg",
+      "bytes": 115135,
+      "sha256": "6cacb83ebb35c880cab66123c354d448ffc1f07efdfcb843c1d7092801a2f2dd"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Lkaket/تمنضلت_ن_لكاكت_04.jpg",
+      "bytes": 124467,
+      "sha256": "f132d7f07da12ea329bf70a4f7baa0933b72aa98bb4550f1ff21b0196ae4eca6"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_01.webp",
+      "bytes": 105756,
+      "sha256": "48766b492c09fac0004f7208d47514c73ecfa21c427f98e87716528abf29ecf3"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_02.jpg",
+      "bytes": 139671,
+      "sha256": "21173bd098cfc866c52c0d6d4ac381832d3828728b9607b9c7dfdea2234ee936"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_03.jpg",
+      "bytes": 131477,
+      "sha256": "7fd63236a803b57188f59cded1a7bc557391b944bf04e69007dd993c16773be2"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_04.jpg",
+      "bytes": 141817,
+      "sha256": "399afee02cf4f91d58fef29f9b3830b233f639b3b965e3ba907f33528e52d716"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_05.jpg",
+      "bytes": 162079,
+      "sha256": "050192bbd8a6e57019a8e9782ad68ae687424810dab945095d461d08c1324f4f"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_06.jpg",
+      "bytes": 151638,
+      "sha256": "e002b120ecf85a1c008ee6913f0963d19e4fe43a206a39925bbdc8ab4a5c8dd0"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_08.jpg",
+      "bytes": 128776,
+      "sha256": "05a09c62c77e1c300000b91d2d85079bad090733a90a1aa582bf3608041487cd"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_09.jpg",
+      "bytes": 131951,
+      "sha256": "6f633a648ca7573a82a0d5b961d08bb1cfdaded291359d53e9f1a2aba98f55f8"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_10.jpg",
+      "bytes": 103468,
+      "sha256": "78a4dc69c83ecbbd9dd9aa41a14a833d31ace4c99eec0ab568aa63a84ce17593"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_11.jpg",
+      "bytes": 107058,
+      "sha256": "0b0a59947ca437fdebb295ce78165b5b9d37955c1e5d3eae85ec51edcd4d43f1"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_12.jpg",
+      "bytes": 125809,
+      "sha256": "ebd28177ff9d4573898fa1194f80c4f92e0e9771006d0280906b373ef7a10416"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_13.jpg",
+      "bytes": 123975,
+      "sha256": "4b666b62973bab7a02fdb8073c795251bcfd2ebb9a8bd99a71476a8c09677b5b"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_14.jpg",
+      "bytes": 123917,
+      "sha256": "5b427ed4836aee81f131a1fadfaec2ef762c572ee6aad6aaedc0fdce8f3f2844"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_15.jpg",
+      "bytes": 162227,
+      "sha256": "e0d2a2ae0d0cbfe18a9cd6f62bcda928b7f700165388e20071ecdc3715d758d5"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_16.jpg",
+      "bytes": 129986,
+      "sha256": "56be622e7224d11d8dcc215b96d023f87392491555e8b47f2b076215eef86a7f"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_17.jpg",
+      "bytes": 116001,
+      "sha256": "49a916e30dc97fffaab5f44634c1004c73c729432374b7a892f469a51eed4d76"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_18.jpg",
+      "bytes": 99948,
+      "sha256": "64f91bff6c8bb274d4b7451c4d2762306863e7361d1ac821c9ed73587d599d79"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_19.jpg",
+      "bytes": 110858,
+      "sha256": "5771ebcd720d79f262048a740d90741e51bd62230469b84946b89ee2aa7a1599"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_زرڨي_20.jpg",
+      "bytes": 128277,
+      "sha256": "07011d0e6b4b9755695cc1579d1e677b7883836f8458fcd191ddeb697d9eed66"
+    },
+    {
+      "path": "images/atmzab/Tamendelt_Zergui/تمنضلت_ن_لكاكت_01.jpg",
+      "bytes": 122989,
+      "sha256": "3dddd17399894e7c3a5c050003ded0d171b10edf9df7e60ea878ed3a4dc79f9a"
+    },
+    {
+      "path": "images/atmzab/abdelghni/مقبرة_الشيخ_عبد_الغني_برڤان.webp",
+      "bytes": 54316,
+      "sha256": "33432dcaf470fcea576d7865545d1e4e15d95b898880c85efe65009c3f652972"
+    },
+    {
+      "path": "images/atmzab/abdelghni/مقبرة_الشيخ_عبد_الغني_في_قصر_برڤان.webp",
+      "bytes": 48160,
+      "sha256": "dd37506536b2403c6abcfd34333658db1e019201f2edc4d336481a4e8dba302f"
+    },
+    {
+      "path": "images/atmzab/aghzo_lalla_aicha/أغزو_ن__لالا_عيشا_لمنداد_ن_آحباس_ن_لحنيت_0.jpg",
+      "bytes": 162206,
+      "sha256": "3ae8bf4e0155195b92d5c0005f680a7f8a128c1713e451a4c5e5adf21ef4aa16"
+    },
+    {
+      "path": "images/atmzab/aghzo_lalla_aicha/أغزو_ن__لالا_عيشا_لمنداد_ن_آحباس_ن_لحنيت_01.jpg",
+      "bytes": 170099,
+      "sha256": "b403712691245825e916f353464e2738077e0eb52352d758d7069601fe18e87d"
+    },
+    {
+      "path": "images/atmzab/aghzo_lalla_aicha/أغزو_ن__لالا_عيشا_لمنداد_ن_آحباس_ن_لحنيت_02.jpg",
+      "bytes": 153200,
+      "sha256": "181c55b43cac125a66177f0d4f88c37d1c1ea44abd822b95358f11ecc877a73f"
+    },
+    {
+      "path": "images/atmzab/aghzo_lalla_aicha/أغزو_ن__لالا_عيشا_لمنداد_ن_آحباس_ن_لحنيت_03.jpg",
+      "bytes": 134511,
+      "sha256": "2987bfc1fd0d5bdef2dfc15a00041ab8f69ebf42f8d4b6241af4b65df3fd9250"
+    },
+    {
+      "path": "images/atmzab/aghzo_lalla_aicha/أغزو_ن__لالا_عيشا_لمنداد_ن_آحباس_ن_لحنيت_04.jpg",
+      "bytes": 140729,
+      "sha256": "47ca064dc43b2fccf2100b7085e7e220edc4391253d536390277ed7f9be9ba7d"
+    },
+    {
+      "path": "images/atmzab/aghzo_lalla_aicha/أغزو_ن__لالا_عيشا_لمنداد_ن_آحباس_ن_لحنيت_05.jpg",
+      "bytes": 115975,
+      "sha256": "f1297372df035b156c089e9322b60778ed44ccde38a221acaf999602edeb4c5a"
+    },
+    {
+      "path": "images/atmzab/aghzo_lalla_aicha/أغزو_ن__لالا_عيشا_لمنداد_ن_آحباس_ن_لحنيت_06.webp",
+      "bytes": 101326,
+      "sha256": "c7cef91f210d7a2c1342ab3965c2bcfc764e27038510fec6e024d22ba881fca3"
+    },
+    {
+      "path": "images/atmzab/aghzo_lalla_aicha/أغزو_ن__لالا_عيشا_لمنداد_ن_آحباس_ن_لحنيت_07.jpg",
+      "bytes": 122342,
+      "sha256": "a305ae806ac51eb79b20f4b5c89e11b443ae6d4049add83dcb6829e48e72a1f7"
+    },
+    {
+      "path": "images/atmzab/archive/bergane_22.jpg",
+      "bytes": 48186,
+      "sha256": "ddd3c928f85625bf134517667eedc903544cba419b00ff63b41a9a12a75388d1"
+    },
+    {
+      "path": "images/atmzab/archive/أرشيف__استخراج_الماء_من_البئر_بالطريقة_التقليدية_بريان.jpg",
+      "bytes": 99793,
+      "sha256": "eb778bc337dbf3ac3041059f04ecdaef54b1cf7964f9b09c1fde3e95578219ce"
+    },
+    {
+      "path": "images/atmzab/archive/أرشيف__بريان_1888.webp",
+      "bytes": 39584,
+      "sha256": "76b651c800d55c47ced100f0ccf3eee33602efc400f479d02503a67e200fc407"
+    },
+    {
+      "path": "images/atmzab/archive/أرشيف__بريان_1899.webp",
+      "bytes": 10432,
+      "sha256": "410467bd97c618e26fc9a2af3da29f785d72a654e03a0f77501e30fe1b894e74"
+    },
+    {
+      "path": "images/atmzab/archive/أرشيف__بريان_5.jpg",
+      "bytes": 40683,
+      "sha256": "61e69637dc10f33891c92682b87c661aa5c9671a2dc73a32ad33dca718054de4"
+    },
+    {
+      "path": "images/atmzab/archive/أرشيف__بريان__سنوات_1930.webp",
+      "bytes": 18696,
+      "sha256": "1189e2d51be9a3f9f64061d79edbbdb5b3f564fcf19b78502c43479db9aea557"
+    },
+    {
+      "path": "images/atmzab/archive/أرشيف__بريان_تحمالت_ن_بنزعكر.webp",
+      "bytes": 58984,
+      "sha256": "d025eeebe0b7bc4f5597b64df03476659f044e192f2b95968aa1b779ce646606"
+    },
+    {
+      "path": "images/atmzab/archive/أرشيف__بريان_تحمالت_ن_بنزعكر_2.webp",
+      "bytes": 13288,
+      "sha256": "a98b25d187fca8bfcaf868a7fd8f6e66ca00fbe0bc59e5dafb190b838687f458"
+    },
+    {
+      "path": "images/atmzab/archive/أرشيف_أغرم_ن_بريان__1950.jpg",
+      "bytes": 102192,
+      "sha256": "e163bd0720eaab21b65680b49185a19477527402babbb43b34628da4db24a09c"
+    },
+    {
+      "path": "images/atmzab/archive/تعليم_الصلاة_المدرسة_القديمة.webp",
+      "bytes": 74068,
+      "sha256": "9ee20a7191140d3094d2d4ffa71603e5cceb8b342d916c1b8106d210700276f8"
+    },
+    {
+      "path": "images/atmzab/ben_ze3ker/تمنضلت_ن_بن_زعكر.webp",
+      "bytes": 129326,
+      "sha256": "d68988b9112dc32181d0677754c6f33a75b9796924638597e64774071cffdef2"
+    },
+    {
+      "path": "images/atmzab/ben_ze3ker/تمنضلت_ن_بن_زعكر_02.webp",
+      "bytes": 130188,
+      "sha256": "ca371e0d8405e34035be8739a3e062085b78a5d7687b247a4920a13c7b934a4b"
+    },
+    {
+      "path": "images/atmzab/ben_ze3ker/تمنضلت_ن_بن_زعكر_03.webp",
+      "bytes": 72668,
+      "sha256": "ddc0bbf992df45bbab35389294ff16a8c3d0eff950b4de5b4cc42a25475be698"
+    },
+    {
+      "path": "images/atmzab/chikh_ammi_3amer/مقام_أمي_عامر_بريان_2.webp",
+      "bytes": 25756,
+      "sha256": "0b4e19d0da5be191c1d2159ae5f9805c417c023762af17ec82beb6ee25539679"
+    },
+    {
+      "path": "images/atmzab/chikh_ammi_3amer/مقام_أمي_عامر_بريان_3.webp",
+      "bytes": 92830,
+      "sha256": "91a144220d6c2fea2102ea325d607073ea9c696623c161c1c3a8a1273f6d517d"
+    },
+    {
+      "path": "images/atmzab/chikh_ammi_3amer/مقام_أمي_عامر_بريان_4.webp",
+      "bytes": 66988,
+      "sha256": "881f9a2873379e73dc72f2bbff24d0499efc00078cb25acbd8d3ed0e090fb31a"
+    },
+    {
+      "path": "images/atmzab/chikh_ammi_3amer/مقام_أمي_عامر_بريان_5.webp",
+      "bytes": 51956,
+      "sha256": "f1d1d13b4cb05bc491763e9aede8fc1a3170072e84201b6e6dd6710b9f80aec3"
+    },
+    {
+      "path": "images/atmzab/chikh_ammi_3amer/مقام_أمي_عامر_بريان_6.webp",
+      "bytes": 29992,
+      "sha256": "f1907db37772bd799dcc8928c3909b3296f67c314a5d2578f5577062e38ebddb"
+    },
+    {
+      "path": "images/atmzab/chikh_ammi_3amer/مقام_أمي_عامر_بريان_7.webp",
+      "bytes": 44008,
+      "sha256": "8c343bb02c8eb8c58bdd5e43a81e25bc40c2129886eb4a8016859df86de46ae5"
+    },
+    {
+      "path": "images/atmzab/chikh_ammi_3amer/مقام_الشيخ_عامر_الشماخي_بريان_2.webp",
+      "bytes": 33364,
+      "sha256": "c1572fe3951460ce83ac87de5c63e6b7f33080f319a63af00f8a0e6f3a445cfb"
+    },
+    {
+      "path": "images/atmzab/chikh_saleh/الشيخ_صالح_10.webp",
+      "bytes": 165254,
+      "sha256": "1580f0c98f75af7aeb3226603023eb770acf2d50c86adc054e4bba57d33b5d49"
+    },
+    {
+      "path": "images/atmzab/chikh_saleh/الشيخ_صالح_12.webp",
+      "bytes": 142550,
+      "sha256": "4201fefb4d629b0e568d2c09ff3e1db57270e202c400d6768d48c4a5ae9ee22f"
+    },
+    {
+      "path": "images/atmzab/chikh_saleh/الشيخ_صالح_13.webp",
+      "bytes": 215674,
+      "sha256": "a6e8a23e8edc0e25df0e185666bf01c5d1f354f4b1eb394e4116f332d46d1353"
+    },
+    {
+      "path": "images/atmzab/chikh_saleh/الشيخ_صالح_15.webp",
+      "bytes": 129282,
+      "sha256": "02c819eb5ecbef410e63a850c6928224b7a86fc354cc2ed646c591041d2bab78"
+    },
+    {
+      "path": "images/atmzab/chikh_saleh/مقام_الشيخ_صالح_بريان_أزرڤي.webp",
+      "bytes": 51444,
+      "sha256": "4573f3a4daa15d8b8b5f1343da2f1c1b5c5b84012e66380ac14590103aa4d64b"
+    },
+    {
+      "path": "images/atmzab/chikh_saleh/مقام_الشيخ_صالح_بريان_أزرڤي_2.webp",
+      "bytes": 84644,
+      "sha256": "6ba128e7d4edf3f1ff5c4a63b398912c3891764add132b0cbd83f7ef8338c924"
+    },
+    {
+      "path": "images/atmzab/chikh_saleh/مقام_الشيخ_صالح_بريان_أزرڤي_3.webp",
+      "bytes": 87968,
+      "sha256": "239a3e22aeb3a842236238d69ea9de302254bb1e0035923630d68b0f208d8962"
+    },
+    {
+      "path": "images/atmzab/chikh_saleh/مقام_الشيخ_صالح_بريان_أزرڤي_4.jpg",
+      "bytes": 87509,
+      "sha256": "fb4f6f8323280b1a11dee7d7586fd6acf984ae26344d21e7286364409d963519"
+    },
+    {
+      "path": "images/atmzab/el_wad/ئغزر_ن_سودان_برڤان.webp",
+      "bytes": 35764,
+      "sha256": "2f7a9bde2cb6d9fdfd23ae4784d83a3194bf0c6ac7c6a3281707e2e6462201b0"
+    },
+    {
+      "path": "images/atmzab/el_wad/اسد_ن_لملاڤا_اسودان_برڤان.jpg",
+      "bytes": 64259,
+      "sha256": "243fac71c8c8fa11297711df0f3259fdd1f373acb0cf7407baaceabaf592a60e"
+    },
+    {
+      "path": "images/atmzab/el_wad/واد_نسا_في_برڤان_Oued_Nssa.jpg",
+      "bytes": 114371,
+      "sha256": "d0a23603be6d323b5d0e624e9c9b52586a91962a1a59ecfa8275c3a82d7fdc9f"
+    },
+    {
+      "path": "images/atmzab/hemmou_n_salem/مقام_سيدي_حشود__برڤان.jpg",
+      "bytes": 119713,
+      "sha256": "490bcc0abe45bf533082b1a5c518944476998c0268f7a8484c678ae783bf19f8"
+    },
+    {
+      "path": "images/atmzab/hemmou_n_salem/مقام_سيدي_حشود__برڤان_2.jpg",
+      "bytes": 26617,
+      "sha256": "c5d96f2d749aa16144b5dd99a19c728520aec728c0a7500d959e5832028d5ec1"
+    },
+    {
+      "path": "images/atmzab/hemmou_n_salem/مقام_سيدي_حشود__برڤان_3.webp",
+      "bytes": 58768,
+      "sha256": "2ae7b9e966878f2698d008479151c8d772415cf53092f5c83de70ea42b3fdb3a"
+    },
+    {
+      "path": "images/atmzab/hemmou_n_salem/مقام_سيدي_حشود__برڤان_8.webp",
+      "bytes": 68898,
+      "sha256": "cfe63de1b591abbaef7f67670cb5e0fe28097eadede2a3deec9283d6a5a4edb1"
+    },
+    {
+      "path": "images/atmzab/hemmou_n_salem/مقبرة_حمو_ن_سالم_برڤان.webp",
+      "bytes": 16180,
+      "sha256": "0ad7eff2bc94cb0c5df21fc186879dcbf68df3f5e0801256bca2841660ff3444"
+    },
+    {
+      "path": "images/atmzab/hemmou_n_salem/مقبرة_حمو_ن_سالم_برڤان_2.jpg",
+      "bytes": 31310,
+      "sha256": "74a2059d868ab772f6dbe412787e1f71b12f36661da23436c6f38e8e1f3c7281"
+    },
+    {
+      "path": "images/atmzab/hemmou_n_salem/مقبرة_حمو_ن_سالم_برڤان_3.webp",
+      "bytes": 23594,
+      "sha256": "b9c8a0231906a957498d7f28e76ddb443cdea388e7618220568f0473118abebc"
+    },
+    {
+      "path": "images/atmzab/hemmou_n_salem/مقبرة_حمو_ن_سالم_برڤان_4.jpg",
+      "bytes": 26617,
+      "sha256": "c5d96f2d749aa16144b5dd99a19c728520aec728c0a7500d959e5832028d5ec1"
+    },
+    {
+      "path": "images/atmzab/hemmou_n_salem/ن_سالم_مساح_2008.webp",
+      "bytes": 71794,
+      "sha256": "061cbbe33a5045f4434add05f64e4a4982edf41e5bda1d11bc81fbc175e9c256"
+    },
+    {
+      "path": "images/atmzab/keffous_/أغزو_ن_كفوس.jpg",
+      "bytes": 97225,
+      "sha256": "8f09da0c03baea75d3e38130d6dc327973f5c9bc2baf5c73d922cdf3d49ab4e9"
+    },
+    {
+      "path": "images/atmzab/keffous_/تيرست_ن_كفوس_2.webp",
+      "bytes": 17246,
+      "sha256": "66c11a6a857b83d888ac05d547733e5d33e3baccfec2e619a50eeb9d74732059"
+    },
+    {
+      "path": "images/atmzab/keffous_/كفوس.jpeg",
+      "bytes": 34718,
+      "sha256": "6c5b9dae89cae1fdedff159b5935799569d8ea8e9f0aa183d26f49f5f8df7b2f"
+    },
+    {
+      "path": "images/atmzab/keffous_/كفوس_01.webp",
+      "bytes": 33778,
+      "sha256": "a91c4fc77a745643f1a922adcc4103f873f1f066767cf381f0cd57200793f08b"
+    },
+    {
+      "path": "images/atmzab/keffous_/كفوس_02.webp",
+      "bytes": 33778,
+      "sha256": "a91c4fc77a745643f1a922adcc4103f873f1f066767cf381f0cd57200793f08b"
+    },
+    {
+      "path": "images/atmzab/keffous_/كفوس_03.webp",
+      "bytes": 33502,
+      "sha256": "f4ee2fb19ef53c566758c891ddcb62053f34e44c910802fbadf3f0917bc9afd4"
+    },
+    {
+      "path": "images/atmzab/keffous_/كفوس_2.jpeg",
+      "bytes": 36199,
+      "sha256": "891cede43a3331edd0c248d3d2e5cd19ba0913cf8bdbafd18a95099af651739e"
+    },
+    {
+      "path": "images/atmzab/kosor_mzab_7/Berriane.jpg",
+      "bytes": 116001,
+      "sha256": "810ceddb3333953691fd1cb6bfc936044b3eeeb33ff80096673916418b32a7f0"
+    },
+    {
+      "path": "images/atmzab/lalla_sahla/01_لالا_ساهلا.webp",
+      "bytes": 109580,
+      "sha256": "9a4b9cec974458699e5c50fdcb90f992678fb55184fd3ca49c38dcc8f6a87800"
+    },
+    {
+      "path": "images/atmzab/lalla_sahla/ساهلا_5.webp",
+      "bytes": 7610,
+      "sha256": "d901ac91a5a38353f4e604e11f5906b8cf9900f89b9cc49f5512d2e624cf9d60"
+    },
+    {
+      "path": "images/atmzab/lalla_sahla/لالا_ساهلا_10.webp",
+      "bytes": 12738,
+      "sha256": "a38028c8d98d6d37ca3380df0dbf1de7ec6e9096d77db144696c3f90a0bb510f"
+    },
+    {
+      "path": "images/atmzab/lalla_sahla/لالا_ساهلا_بودوايا.jpg",
+      "bytes": 34896,
+      "sha256": "0e6d4d334d0fc75af7375ebe4ae2ff3a1b234e73c4f3979ee8a3fa0582fcd6e4"
+    },
+    {
+      "path": "images/atmzab/manifest.json",
+      "bytes": 93765,
+      "sha256": "1fd002d8d7b2555c1355c2940aef3d626bd9c4643e60ff970cdce5acd34941a1"
+    },
+    {
+      "path": "images/atmzab/netham-saqy/taqsim-myah-bergan.webp",
+      "bytes": 77984,
+      "sha256": "64b16115db6f5bf5a5265398e6f7e05c1422c8068164fd4c66667be671988150"
+    },
+    {
+      "path": "images/atmzab/oasis/بريان_سد_لملاقا.jpg",
+      "bytes": 78066,
+      "sha256": "ec811cb09337b17b332254385ea0fca394ed0ac1e974d1add29452d68437cc67"
+    },
+    {
+      "path": "images/atmzab/portre/01_أرشيف_2.jpg",
+      "bytes": 69385,
+      "sha256": "b40db3d307f12cd6b19a2e7d4e4a4e0a3b30ba1f7278a75b35544a5f0444f04f"
+    },
+    {
+      "path": "images/atmzab/portre/38.webp",
+      "bytes": 59708,
+      "sha256": "80c799cafd4bf2d3fde75467e15f0c4d26b078aa7ac5e503dcd4a598ed78cce7"
+    },
+    {
+      "path": "images/atmzab/portre/67.webp",
+      "bytes": 4658,
+      "sha256": "0f5c3ed4b5f90eb404f1894309c0324bf844c937c2bfc8d017a3036d1888357e"
+    },
+    {
+      "path": "images/atmzab/portre/69.webp",
+      "bytes": 17326,
+      "sha256": "008615d9235739a53d6703ca5826702c33e798f7102719772f12dc80b83280ef"
+    },
+    {
+      "path": "images/atmzab/portre/bergane.jpg",
+      "bytes": 64700,
+      "sha256": "df26bc61ec99d4c5911e85854b5e1119268d1ff7b0cb699909a5a9c6399f53b9"
+    },
+    {
+      "path": "images/atmzab/portre/آت_ئبرقان.webp",
+      "bytes": 129142,
+      "sha256": "1edb216a3d7157e17a7c2374b96c25d5815f98602ab04d34e1bb1ece3c5874b9"
+    },
+    {
+      "path": "images/atmzab/portre/بريان.jpg",
+      "bytes": 132646,
+      "sha256": "ce689267c9b1e8f609e7f5c7ac0402581b0ca4a86d32e6116e42a012d4066b95"
+    },
+    {
+      "path": "images/atmzab/portre/بريان.webp",
+      "bytes": 67970,
+      "sha256": "5fc2006b9c954ae94f2bc659e42c7caae04fd86bf140c513d906b37de29b2889"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_11.webp",
+      "bytes": 59708,
+      "sha256": "80c799cafd4bf2d3fde75467e15f0c4d26b078aa7ac5e503dcd4a598ed78cce7"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_12.jpg",
+      "bytes": 37542,
+      "sha256": "ea023d01b7fef9b98e7708fde2ec3beb96e48e538ad99462367c2e4d57f6ad9a"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_2.webp",
+      "bytes": 10518,
+      "sha256": "39597c5176e100fc378adf3f596a68ee5777e0d01c1a56b2851ff08ed413f6c3"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_3.jpg",
+      "bytes": 133174,
+      "sha256": "2e3fcdb36757bb3ba4670f5e8faaedfd518ffb4310b12c6e75d4ab543b1056c4"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_30.webp",
+      "bytes": 31226,
+      "sha256": "c02272e99b77a15973b3b80d555b6565c7072550538774df03ac804c3dcac76d"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_31.webp",
+      "bytes": 21548,
+      "sha256": "14b1d6f815109005c9c7557535ecf757b0e2e8722f0a10be2e816d37d07d13e6"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_32.webp",
+      "bytes": 34604,
+      "sha256": "4688b2bc05e33858769906c676352ae6b7842077441a9fc8274d6dc5fa1fc43d"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_33.webp",
+      "bytes": 44794,
+      "sha256": "ddb1fd678bd1b677a9b90f0eb8d29b07b8ad3fb7132f77087d63c9795d229d24"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_34.webp",
+      "bytes": 53012,
+      "sha256": "19ef38fde5441beec1978f57fac1d6e58ba768322b18d53e19954a1c84ff0f34"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_35.webp",
+      "bytes": 74978,
+      "sha256": "f92860abafb18e70f18ed3ce88f391ec1f6b09f283b11305632569aaab8f8ad7"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_36.webp",
+      "bytes": 81780,
+      "sha256": "581e20c3815d5513f34302c18490851e2cc745ed0fafa046ae9dabf97f5674eb"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_37.webp",
+      "bytes": 55710,
+      "sha256": "dd74ff633eb5a449b7ff75010f214c05b34b8f599bfa31cc29b3b470531c8964"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_38.webp",
+      "bytes": 23034,
+      "sha256": "76272089a583a1601060ef3359b8544faf15d22aa53e4028a11a438d62dc8b3a"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_39.webp",
+      "bytes": 82218,
+      "sha256": "750b95925a11ce338f3d477eee1301608683a197bb3cfcc8b4a0da8db1398e20"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_4.jpg",
+      "bytes": 69385,
+      "sha256": "b40db3d307f12cd6b19a2e7d4e4a4e0a3b30ba1f7278a75b35544a5f0444f04f"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_40.webp",
+      "bytes": 48564,
+      "sha256": "e0f55213046d5e6f9c9e7456ae70a5b6df9de3138afc8e1a070bbe57dfec44f1"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_41.webp",
+      "bytes": 36746,
+      "sha256": "f0a241867a3bd0f513809666c285f413f1644fc03fca30c6811a90a7db8e5af7"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_42.webp",
+      "bytes": 89058,
+      "sha256": "7c06ce612fab38578d94e5fd7c427213f259fddea64ab999b2a5bbb9c127ad24"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_43.webp",
+      "bytes": 63452,
+      "sha256": "c54ce475feaa9fc379f84d9a3a872eb3aa524c1f2d690496b7509a7856532048"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_44.webp",
+      "bytes": 50306,
+      "sha256": "e93c5ad0d36723014742744b04a957ae777276bcc9550f836787b4a9ce1d4203"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_45.webp",
+      "bytes": 71248,
+      "sha256": "ab1611d4cb15e7d2c372a2f9eff5871a51ebc1dda02ecf1bc2c207a087f821d0"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_46.webp",
+      "bytes": 68512,
+      "sha256": "5880867e21b2a01fe0ac17ff73f9ef444a78f182a6e1d700b9fb95a90706117a"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_48.webp",
+      "bytes": 89340,
+      "sha256": "8ce940bc3d424b361d4c7adda19e372b771082a7a5c81a3ddd071da5462f62b9"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_49.webp",
+      "bytes": 9418,
+      "sha256": "a753cd079e54e9768df313d5c79be3edf69919f49ff0d7ff691c67319c332044"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_50.webp",
+      "bytes": 6170,
+      "sha256": "dbb85f8157bcb3491ca2f9bceab9d26195aa8bd085d93d686db8b4fd1f544115"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_51.webp",
+      "bytes": 9780,
+      "sha256": "05f0c549a7e2e6a30c96411f8dae544b89b52876d65ad720973481d958f137b4"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_6.webp",
+      "bytes": 11722,
+      "sha256": "a49e8d42c2024be72292cf7cba4f7a02ce0385fd7fd530f60ffeac70c01c7bbb"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_68.jpg",
+      "bytes": 116001,
+      "sha256": "810ceddb3333953691fd1cb6bfc936044b3eeeb33ff80096673916418b32a7f0"
+    },
+    {
+      "path": "images/atmzab/portre/بريان_بورتري.webp",
+      "bytes": 69466,
+      "sha256": "b50cb29b347c77b1caada2425f573a57c280c0cd697dfbee952823c2ea23ceb5"
+    },
+    {
+      "path": "images/atmzab/portre/بمئذنتين.webp",
+      "bytes": 9614,
+      "sha256": "a24c537f98785d0eddcdaabab86f238b12e2a01e0568b6bd7a56cd639fa4250e"
+    },
+    {
+      "path": "images/atmzab/portre/بمئذنتين_02.webp",
+      "bytes": 11722,
+      "sha256": "a49e8d42c2024be72292cf7cba4f7a02ce0385fd7fd530f60ffeac70c01c7bbb"
+    },
+    {
+      "path": "images/atmzab/portre/ثلج_02.webp",
+      "bytes": 17326,
+      "sha256": "008615d9235739a53d6703ca5826702c33e798f7102719772f12dc80b83280ef"
+    },
+    {
+      "path": "images/atmzab/souk/03_SOUK_BERRIANE.webp",
+      "bytes": 16816,
+      "sha256": "55d19d11f20a03bac5af1b9683630f545416554d6278608a6de28d1c2e728265"
+    },
+    {
+      "path": "images/atmzab/souk/03_SOUK_BERRIANE_.webp",
+      "bytes": 13778,
+      "sha256": "61503c5a863cbca3ccc36fc1dc200a8bc86e9fc00107a56bd03fcaf635f51cf7"
+    },
+    {
+      "path": "images/atmzab/souk/03_SOUK_BERRIANE_02.webp",
+      "bytes": 10840,
+      "sha256": "c77bcb6646055d0820a593b77ee1dcaf83832311a3c079f1c2f3fa2a468e324c"
+    },
+    {
+      "path": "images/atmzab/souk/03_SOUK_BERRIANE_3617.webp",
+      "bytes": 87214,
+      "sha256": "ab497e700be52cb445fb7c67a83be153fa9cffb2446f92bea11a5efa448130e4"
+    },
+    {
+      "path": "images/atmzab/system_saqy/بريان_سد_لملاقا.jpg",
+      "bytes": 78066,
+      "sha256": "ec811cb09337b17b332254385ea0fca394ed0ac1e974d1add29452d68437cc67"
+    },
+    {
+      "path": "images/atmzab/tamejjida_Kaf_hammouda/كاف_حموده_برڤان.webp",
+      "bytes": 31018,
+      "sha256": "1ba10c89dfc1a7fd5806f27676dc3c76bfc5216c64565b53ac3889c61f600dc4"
+    },
+    {
+      "path": "images/atmzab/tamejjida_Kaf_hammouda/مسجد_كاف_حموده.webp",
+      "bytes": 14594,
+      "sha256": "e10306bdc2b2ba7fa358cebbd5558d38eef80f6a896647e75fb56f9b30127d52"
+    },
+    {
+      "path": "images/atmzab/tamejjida_Kaf_hammouda/مسجد_كاف_حموده_02.webp",
+      "bytes": 27700,
+      "sha256": "0d1399772a53995694d4f023d968026bbf83b7b4ae232564bcda37300b636ea5"
+    },
+    {
+      "path": "images/atmzab/tamejjida_Kaf_hammouda/مسجد_كاف_حموده_04.webp",
+      "bytes": 79370,
+      "sha256": "8b96f82f537070b251132907d519b5501ae79fbc0e03cd4c467cbf108f63b59c"
+    },
+    {
+      "path": "images/atmzab/tamejjida_Kaf_hammouda/مسجد_كاف_حموده_05.webp",
+      "bytes": 9150,
+      "sha256": "4c27374b85bb476656414f270bbb0c5b6a33a0c0354c93a3caf067378e26eb4f"
+    },
+    {
+      "path": "images/atmzab/tamejjida_Kaf_hammouda/مسجد_كاف_حموده_06.webp",
+      "bytes": 3782,
+      "sha256": "47fbcd5378619b8d561426f9491418dbfabc0ccd005dcdb356370b3ec2dfa884"
+    },
+    {
+      "path": "images/atmzab/tamejjida_Kaf_hammouda/مسجد_كاف_حموده_07.webp",
+      "bytes": 3584,
+      "sha256": "fd676f3344aebd7f3df0e046480d27ea0c93be62c1d4c2a756e44e1be6c98d4f"
+    },
+    {
+      "path": "images/atmzab/tamejjida_Kaf_hammouda/مسجد_كاف_حموده_3.webp",
+      "bytes": 35554,
+      "sha256": "bc43f8e32eddfbd6c1a45c1924be639090122c249df33bb3fc596cd2a486c3d1"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/25.webp",
+      "bytes": 2440,
+      "sha256": "ca26148c833786260a0520b22dde71f0115700d230aafd379daa6da5c3e4cb37"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان_20.jpg",
+      "bytes": 19998,
+      "sha256": "49345963127dbe8f361d6f8ce2bbf1a20480b1ac3cc3ecc3bf8245a38f294b59"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__1956.webp",
+      "bytes": 37454,
+      "sha256": "8d1c41d640ec4d4794a4551684ce00bb1b9a0adfe7fe03cd66d7d0d2ab563265"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__21.jpg",
+      "bytes": 22701,
+      "sha256": "bd0db3e92cba4589851cb39f7940379316e446b5f528f8b36ef231651e3f6797"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__23.webp",
+      "bytes": 18456,
+      "sha256": "8a0153893698d72c88870be45d3d5acaf3cd8e63699ccb0167aaa449785cb0a8"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__24.webp",
+      "bytes": 16782,
+      "sha256": "5db98c2f1d6f629d29c71d1c53cf2a47b7b6ba6284724ccdb0e350fed9da402c"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__25.webp",
+      "bytes": 12596,
+      "sha256": "ab6e1137e22919681cc0386d561f24588bedcb07815f99db320704b97365f895"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__26.webp",
+      "bytes": 10552,
+      "sha256": "62fdb07bb99de0219aa46435e54616c9ba580816b16cf354867022666f5747a1"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__27.webp",
+      "bytes": 11198,
+      "sha256": "a5c4fa2f5fe39ba48738504ba656afbc4ca5f9af9fa00b75544452062fb7ea68"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__28.webp",
+      "bytes": 9874,
+      "sha256": "15f88304dc8648b6ff09bb8d2c575600ff8f6ea659a0a61f28422bd13c9d6d33"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__30.webp",
+      "bytes": 28786,
+      "sha256": "994b22c64156902d9d8c4cb7c15f5b71821188cfa0bd4ce7f1e6999a93a03d6d"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__40.webp",
+      "bytes": 18970,
+      "sha256": "a418e9d6a8dcc34c356d46148d92fe6c0d8b0326133c30f0d08a8b4dbd676d22"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان_أعساس_55.webp",
+      "bytes": 19542,
+      "sha256": "45e471ac034b8e202092c60fd6f94466d5d7d86797bc60de7388ed5b4c30dc02"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان.webp",
+      "bytes": 20584,
+      "sha256": "9037e4d538f3816b9cde4dd00cec6f3e66de59c249bce8728c3f6074038e1477"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_02.webp",
+      "bytes": 13440,
+      "sha256": "027a5481c2219bd3e3067058ce2e10093df0483dc4192e321f04065a24fb7dee"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_03.webp",
+      "bytes": 32392,
+      "sha256": "5ae6a761ba8d873e25cf777b1da39f64699413ac71ae1e319626bd0b9589dbb6"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_04.webp",
+      "bytes": 19496,
+      "sha256": "500a9bc7cb24dfc81491706d58db58ac2f4b540fa7e07e58410a088967e94c86"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_09.webp",
+      "bytes": 48854,
+      "sha256": "43507dfa4bee0e017d74602f1301d90ef7de7013a2582bebb8ff802ee7ef7b4b"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_10.webp",
+      "bytes": 40178,
+      "sha256": "d5610389033726a585cd4c38cc955110a0448eb6f0ef8641edf6e482ffc356a4"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_11.webp",
+      "bytes": 38322,
+      "sha256": "893697b1ca582469540c902d72ae0beaba3d585d71cfe149a7107615eaae3c12"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_12.webp",
+      "bytes": 17784,
+      "sha256": "b8ec94ff937595d2c23b10d97dd7692b701e39c1279606d5536e81f66044e9de"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_جاج_ن_وعساس.webp",
+      "bytes": 41562,
+      "sha256": "bb8b7aae129142662a889ed3a9394bc145ed5b04293304d14493c0b0285068d5"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_جاج_ن_وعساس_02.webp",
+      "bytes": 59500,
+      "sha256": "794447e5ea1c1f587eb8684b9a243a0b2daf8029103eb1046c6c1b117f72b66f"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/مسجد_بريان_الأول_01.webp",
+      "bytes": 35044,
+      "sha256": "c28d30678993c7d3e2799311c65c84e4490e9a7bfb2906e5ddb1b1948982f99d"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/مسجد_بريان_الأول_02.webp",
+      "bytes": 27966,
+      "sha256": "1e0aced92187a7e1f7728b0858aeaebf38dd91d0b989847651211813a0ea97fb"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/مسجد_بريان_الأول_03.webp",
+      "bytes": 26774,
+      "sha256": "0588398be3ee40b32ddf1aea5dd3f3afe0bd10686e2ea87463e583ea3f660ebb"
+    },
+    {
+      "path": "images/atmzab/tamejjida_n_wamane/نوامان_1954.webp",
+      "bytes": 41382,
+      "sha256": "ffc69cc7c225fd6c021f040114313928bb0a256dcc835339ded720e9efe85906"
+    },
+    {
+      "path": "images/atmzab/top_kasr/berriane.webp",
+      "bytes": 84386,
+      "sha256": "7487b2ae6ea7de3cbafa081adee5487341a1a2ea1655b09d6d6ccb60396760f8"
+    },
+    {
+      "path": "images/atmzab/top_kasr/berriane_2.webp",
+      "bytes": 151556,
+      "sha256": "56f11ceae798b302c8b2c09497b63a83b537e61c6db9ff36a15fef27ef7a3f15"
+    },
+    {
+      "path": "images/atmzab/top_kasr/mzab_top_berriane.jpg",
+      "bytes": 54110,
+      "sha256": "1f752ce693413328a560bfff35d20d2d7219ddc56752ee6850f10518a35b5899"
+    },
+    {
+      "path": "images/atmzab/wad_n_sa/01_ئغزر_ن_سا_بريان_3.webp",
+      "bytes": 115216,
+      "sha256": "be43fba541c187292c985b51ef8178a142dd6ce07851eabf70d32a546f5e0225"
+    },
+    {
+      "path": "images/atmzab/wad_n_sa/3.jpg",
+      "bytes": 82132,
+      "sha256": "e2ca6c39455fb38db98fbaaf6f39451f9d0a7a9101353236192c0ed2d5ce820a"
+    },
+    {
+      "path": "images/atmzab/wad_n_sa/ن_سا_20.webp",
+      "bytes": 115066,
+      "sha256": "d8211ea16bbb2c9bc5d3118df0cb1a675280038fd7da0d8456015a1b8ef45375"
+    },
+    {
+      "path": "images/atmzab/wad_n_sa/ن_سا__لجب_بريان_3.webp",
+      "bytes": 42112,
+      "sha256": "1ac3f7953ce607a57923d4f9c8dac8dc628e1a3c1a50e4786443446ed73ea8e4"
+    },
+    {
+      "path": "images/atmzab/wad_n_sa/ن_سا_بريان.jpg",
+      "bytes": 114371,
+      "sha256": "d0a23603be6d323b5d0e624e9c9b52586a91962a1a59ecfa8275c3a82d7fdc9f"
+    },
+    {
+      "path": "images/atmzab/wad_n_sa/ن_سا_بريان2.webp",
+      "bytes": 20620,
+      "sha256": "a6f7bc50e106cbbadf08a0867e1b99f1c6efb45b749bce8ee31f5aa2e70e39b1"
+    },
+    {
+      "path": "images/atmzab/wad_n_sa/واد_ن_سا_2.webp",
+      "bytes": 49942,
+      "sha256": "21c66ff64d4df74cc82f0eddd31a8594e7d5ca7595030a87f49b80af352eae98"
+    },
+    {
+      "path": "images/atmzab/wad_n_sa/واد_ن_سا_65.webp",
+      "bytes": 70004,
+      "sha256": "1b07d05654ed1746943b1ef14091b5849fdecfb4317eaf735f8477cf471a8575"
+    },
+    {
+      "path": "images/atmzab/zergui/زرقي.webp",
+      "bytes": 80064,
+      "sha256": "e2b7e39519fab1ffdf3086f72e424c5abe1f6700be9803eb2e9803ee96158465"
+    },
+    {
+      "path": "images/atmzab/zergui/زرقي_سد_لملاقا_2.webp",
+      "bytes": 7234,
+      "sha256": "0c85571a48a87b639ad3bed8b465022dce01c20c251cc3fc425192c6c2c6c200"
+    },
+    {
+      "path": "images/atmzab/zergui/زرقي_لملاقا.webp",
+      "bytes": 184104,
+      "sha256": "ef92d671f1f5a76e9905d6a8dcc565ac0e2e1bfe6ad82c77e4e7376fd7cb0576"
+    },
+    {
+      "path": "images/historic/postcards/01_mausoleum_lalla_sahla.jpg",
+      "bytes": 52140,
+      "sha256": "6c9c3bf8da26abc59498961ae7ecd8fdf24ac29e22438257fe6d7fef5ed5c869"
+    },
+    {
+      "path": "images/historic/postcards/02_church_caption_unproven.jpg",
+      "bytes": 50329,
+      "sha256": "f2f13d7d18bb756cdf813aa5546bf306e597991603c4d3861ce8053882e3cf29"
+    },
+    {
+      "path": "images/historic/postcards/03_market_minaret_card32.jpg",
+      "bytes": 63382,
+      "sha256": "caaea0655801fbb7a954738d142d3f048e6a777de550025dd5deb753543596ed"
+    },
+    {
+      "path": "images/historic/postcards/04_town_hall_on_market.jpg",
+      "bytes": 39333,
+      "sha256": "07af8342a50501afd7bf077dfe43abb14e3782a320517ff000d26dae23d2e8a0"
+    },
+    {
+      "path": "images/historic/postcards/05_market_town_hall_side_card41.jpg",
+      "bytes": 57220,
+      "sha256": "84c444777b075194f141806c8cf4d540a7cf53f2679a88c3e4822e052d3d6f51"
+    },
+    {
+      "path": "images/historic/postcards/06_mosque_courtyard_card16.jpg",
+      "bytes": 60091,
+      "sha256": "f08a2c767e87a49f7296d0d3b0cd45d136dd1f44969ea94ebbb1d9886257abf2"
+    },
+    {
+      "path": "images/historic/schools/1969_el_feth_class.jpg",
+      "bytes": 80273,
+      "sha256": "48aae2f6f83fc685e8e46da4d3ba44fb9ad6d7cf5bd2b6696fdb3cb1a9f59c68"
+    },
+    {
+      "path": "images/historic/schools/1975_emir_abdelkader_class.jpg",
+      "bytes": 48264,
+      "sha256": "28e89c9e27018f8ce0e8415be2ee6fdd8ecb4197980a23b6195b393d32aa8b6a"
+    },
+    {
+      "path": "images/modern/kaf_hamouda_porch_and_minaret_night.jpg",
+      "bytes": 14654,
+      "sha256": "22fb54f5ba519e813111aa08c216d54f8488d280a1f3dec35afdf514cbabf972"
+    },
+    {
+      "path": "images/modern/mouloud_kacem_courtyard.jpg",
+      "bytes": 34249,
+      "sha256": "dc706b388617fc5cb83c12dad30392f8d171c1bb1c1b936825771bf25f5bef97"
+    },
+    {
+      "path": "images/opvm/brochures/116_heritage_wilaya/13.jpg",
+      "bytes": 191983,
+      "sha256": "bd85749a7029f321e431ad56f8313ede8330044dc149a79b93aa64b3650d6194"
+    },
+    {
+      "path": "images/opvm/brochures/117_guide_monuments/70.jpg",
+      "bytes": 67997,
+      "sha256": "bd3adf7acc75579da9050f47e87bd4058fec1168f6326b6316a55af6dfa8dcce"
+    },
+    {
+      "path": "images/opvm/brochures/117_guide_monuments/71.jpg",
+      "bytes": 83848,
+      "sha256": "69a0b8441ad8633f3f4cc2f21b38580e5a898320bd7337e0376a24a26f49f034"
+    },
+    {
+      "path": "images/opvm/brochures/117_guide_monuments/72.jpg",
+      "bytes": 91995,
+      "sha256": "dad948fce35a3415c592e188de863a95ef4b7b2d1b37f4ea3ed14339cbaed2c6"
+    },
+    {
+      "path": "images/opvm/brochures/117_guide_monuments/73.jpg",
+      "bytes": 117016,
+      "sha256": "37610ea408a90270068034523f181d19c02a9f559e285be633d93b8a5b8da527"
+    },
+    {
+      "path": "images/opvm/brochures/117_guide_monuments/74.jpg",
+      "bytes": 70407,
+      "sha256": "7db79f755b0f594e50f0afe3140df58e12b6d3037f133d396e8d92355feca781"
+    },
+    {
+      "path": "images/opvm/brochures/117_guide_monuments/75.jpg",
+      "bytes": 60756,
+      "sha256": "9d39ede8fe3d19c3dcf4b214ed0d82e413ec9347098d17cb877bf721ed6bae4d"
+    },
+    {
+      "path": "images/opvm/guide2012_p19_berriane_plan_and_panorama.png",
+      "bytes": 1188026,
+      "sha256": "59e344dba80ea6bf05862241f7d2cb7dee0b3bf29f0ae4fe7f70285703b5a6ab"
+    },
+    {
+      "path": "images/opvm/guide2012_p19_panorama.jpeg",
+      "bytes": 165075,
+      "sha256": "f25e0b43b7448dcf29f47e07e69c4e607c4f65c99a1e1a89be98498253d9c895"
+    },
+    {
+      "path": "images/opvm/opvm_berriane04.jpg",
+      "bytes": 80617,
+      "sha256": "1c473893c304b56ca3b90d6d4f475e4a4402778af2777bc6fce6b30386014db8"
+    },
+    {
+      "path": "images/other-towns/1885_ghardaia_campement.jpg",
+      "bytes": 275665,
+      "sha256": "0c4cbae226c5e843b8f9461dc8551e4b1f424cfb28c865f561b4bab061014e61"
+    },
+    {
+      "path": "images/other-towns/1885_ghardaia_vue_de_lest.jpg",
+      "bytes": 294837,
+      "sha256": "d87e661a2954603326b45dd8884bfe5f5ca89766171be8edc38a3312ca6ab866"
+    },
+    {
+      "path": "images/other-towns/1885_laghouat_bureau_arabe.jpg",
+      "bytes": 297801,
+      "sha256": "e523cc4c20565d7733cf6b2b0fe2b52e3fa1dfa40eade3373865a07031ac9a25"
+    },
+    {
+      "path": "images/other-towns/1885_laghouat_fort_morand.jpg",
+      "bytes": 276843,
+      "sha256": "8e2a090139705fcbc585b3b2e4648156877ef6365946e52e1fca66a44c257676"
+    },
+    {
+      "path": "images/other-towns/el_atteuf_tajnint_atmzab.webp",
+      "bytes": 71026,
+      "sha256": "698b526ad4f0c56f9538398ec14ec25439af50faa480a90b468c4d87f61e6a8e"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/01.jpg",
+      "bytes": 192535,
+      "sha256": "54cf356877ddf9c97057488eed7b96bb4c4ac4feedfda7363b18c34197ce20d3"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/02.jpg",
+      "bytes": 272046,
+      "sha256": "f53aa13a8e2a7f74a24c056de000dfa4e677ac58f2248f59297f5718e75ae6b2"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/03.jpg",
+      "bytes": 61191,
+      "sha256": "d16071febd5ed2fefdae091786785834f0a9e749c2f4e10743a863f73718e8a5"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/04.jpg",
+      "bytes": 187429,
+      "sha256": "10cd89104d39ee41350b03272024f25c27303753dd56310e0b05262e6804da72"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/05.jpg",
+      "bytes": 257760,
+      "sha256": "cdfc2e1695a94004d53d51079079bd0c38a930965e774a4805c7119e49b9ad83"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/06.jpg",
+      "bytes": 299831,
+      "sha256": "db5be8fd4a032e40989a2887ae6db87b616929b015e4cb1c3f3f68de17cb6d58"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/07.jpg",
+      "bytes": 264212,
+      "sha256": "d5ebccc4d943cbabad7daf5ddd7f7826b0cf71545c2e4e3bcb327c947adab984"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/08.jpg",
+      "bytes": 269878,
+      "sha256": "371182e318dedc1ec15bb5c9d6b053c3a3e3cce4853a714594a00fb5b5c0b886"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/09.jpg",
+      "bytes": 293373,
+      "sha256": "972142e90a26fb3a768631757db56a4fada0f79ad20f2d0665f4082031d6237b"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/10.jpg",
+      "bytes": 274042,
+      "sha256": "2acd51ed575783d88c9f32c5af99cdb488148d9f7b7d53d2b10ef67deb4d8538"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/11.jpg",
+      "bytes": 290207,
+      "sha256": "6e5aac05a693a5482ef90eafc4cae8767312efeba7cd473ca091bac0a7d612db"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/12.jpg",
+      "bytes": 209563,
+      "sha256": "d2219fa177cd405ed7730862b55327248b8acd366248abead8c70a8e047afb8e"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/13.jpg",
+      "bytes": 192569,
+      "sha256": "ecc342d52a5cf4ed19c8579b63c079ea622b224b761ee0491c8597a0e4d658a1"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/14.jpg",
+      "bytes": 197532,
+      "sha256": "6faa0eaec68a91345040055f40f1e99529b7cdc5bebfc54a3ea8e37e5e97d0ba"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/15.jpg",
+      "bytes": 170388,
+      "sha256": "c31949cfe58e7763b78a605db46d9832f8cc89387d9c6337e1bc28f3686126ef"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/16.jpg",
+      "bytes": 327818,
+      "sha256": "87665e188622a1738168e916b072229d3087945c4939c14aacba2daeb6dc8d73"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/17.jpg",
+      "bytes": 288891,
+      "sha256": "a3bb393e00d101def8716174410976e756c2c98ad2159ca826e7f0dc7d4cfcac"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/18.jpg",
+      "bytes": 264297,
+      "sha256": "28e8739b5f271d951e7d71d8aeffd7d83961ecfaa5d4cdab6f2ed6d2a96dd6aa"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/19.jpg",
+      "bytes": 251827,
+      "sha256": "0dafd9f6f028894ccd8be8594547b0ff657cc6b75e8c288a7e64acfbb4f4c26b"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/20.jpg",
+      "bytes": 319605,
+      "sha256": "fee466120f1366abaa07e6b7dc65707f61d9d2b37742aa6b4cd1396ea6fd81da"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/21.jpg",
+      "bytes": 293077,
+      "sha256": "97a680ce35d9627ad260dc2757fe03d2549dcf1c49804a0fc0654b871bec120b"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/22.jpg",
+      "bytes": 305776,
+      "sha256": "b5205e2585c9f60fcf8b941fc9465c5578b81fb835d7e232f4d0aff96334a80e"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/23.jpg",
+      "bytes": 269767,
+      "sha256": "7d0cd0259aed7b4814b17b03c437481d7e6a3b46177d9a98c72ffd500ff9469d"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/24.jpg",
+      "bytes": 251111,
+      "sha256": "0d792d29d6ed0f997d51ed02469970b97ad6e59b2048b5bb3928a445e5c7cb4b"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/25.jpg",
+      "bytes": 274533,
+      "sha256": "7c535978f709ab59d31b34af9b88ea5d4a3ed9b112c32d466e317769f1bad7d6"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/26.jpg",
+      "bytes": 227876,
+      "sha256": "b519fda509dedc01bc74967f9ce88f79e51cdacebb739b36fa7027d179e39e26"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/27.jpg",
+      "bytes": 194868,
+      "sha256": "4880acadc1c8e06db6b89f198a2ad853145f30ffb318c341a4eabd0e305de6bb"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/102_earthen_construction/28.jpg",
+      "bytes": 164213,
+      "sha256": "99ea71e0d2932bf3d0cbadd4509af6f1ddf53cfd8ff3a30f895a1a2bbf04f50e"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/01.jpg",
+      "bytes": 234296,
+      "sha256": "4fd96e2ec560e3361c2166d56b9efd540f2862e69899efd44d3a5ba8c704f73f"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/02.jpg",
+      "bytes": 294432,
+      "sha256": "73001edeed281f15b8e2a431bfe5edf5cd0c2a184d7ccbf47e567fbb02c250a8"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/03.jpg",
+      "bytes": 371573,
+      "sha256": "1c91b705bdc7946d45163be9d67d36144ad2e0d073ec6bfcef16edac05584e97"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/04.jpg",
+      "bytes": 440137,
+      "sha256": "d6f542ef64abae83fc967864f83209b8e2e6d21b2e0e99f2c8c9ecdffe34db88"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/05.jpg",
+      "bytes": 351990,
+      "sha256": "fad49faedae8bd70633d56008fb08c42b2d2a10b1944dbac44956b00efb1dbbb"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/06.jpg",
+      "bytes": 278604,
+      "sha256": "e2fec193683fe1e2dcc9920b08d8208c5ef1b61521bcbeae4f0cf1f63d477442"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/07.jpg",
+      "bytes": 267750,
+      "sha256": "7438853dc1b68cabf357e77f8075da51e1af8cda6d06dd0af064042fd3dbe287"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/08.jpg",
+      "bytes": 260811,
+      "sha256": "a76046c391ed65eab9b48b65ef8acd350b4bc0771958aaa70aa364dbd154f198"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/09.jpg",
+      "bytes": 272017,
+      "sha256": "4801289093e32ce578de86fe4bdc4f2a46014c78b5796802cd5c42497d5e6357"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/10.jpg",
+      "bytes": 323518,
+      "sha256": "4c83ba48f3fccd1b98c83d0230db1df58d9b4bd8c578ecd2472b04445c4f65bc"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/11.jpg",
+      "bytes": 280025,
+      "sha256": "c84a50e16e628a42e97b595c3ffcae92aa8615d8d3ddd650158a0819b5e9e8cd"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/12.jpg",
+      "bytes": 251102,
+      "sha256": "2c6a6a4610bb0e85b5654cc09d7ca27413a6f57ca6a506e91ad81e8f909c5214"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/13.jpg",
+      "bytes": 232807,
+      "sha256": "9ce4a5fd0f930bb168ffffb5deef9b4da8181e6f4b25ddacad4122a2fb63114d"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/14.jpg",
+      "bytes": 311017,
+      "sha256": "6d5a3dc12f5df54260d2c458c29b85bc124afdbe638f8bb89692067dc264d124"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/15.jpg",
+      "bytes": 284433,
+      "sha256": "59a82aa3fc1276a944e5568a0b094104faab165e9193f46b50bf233148341384"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/16.jpg",
+      "bytes": 276052,
+      "sha256": "4cdd32918038c42357f5a60cd126b5a0ca0226882435f20dda6333639c909af8"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/17.jpg",
+      "bytes": 261735,
+      "sha256": "df1269b974ce22a883aab328adef92ddf01e3813884e7d541f1ff3e833e12fac"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/18.jpg",
+      "bytes": 338732,
+      "sha256": "2a95be3a070094cfede549ef334a34aebb2b270a963daccb4796833686bac7ec"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/19.jpg",
+      "bytes": 221409,
+      "sha256": "cce1364a89caf3f5fc3737836d4cbc877ec19a1ac978b3373c215ae0b0d1e38a"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/20.jpg",
+      "bytes": 246613,
+      "sha256": "4e7cd9d1ce7260dc8b8836e06a2771e3ae167eaba09c488a7b69c216b4a17b50"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/21.jpg",
+      "bytes": 257550,
+      "sha256": "0830fdae3781bbe928b4b6d50a76648281f8fb90f9eceef3e0e95b3669e93d0e"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/22.jpg",
+      "bytes": 274641,
+      "sha256": "37c601315f6e799cc9780f7a3186923028e1f500c4bfc9f2a6856c52ce98c4d0"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/23.jpg",
+      "bytes": 256808,
+      "sha256": "06401a2d997e1f9b6dc8158c4db8f3a06d15e7bc1629fddd521b9db61e978381"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/24.jpg",
+      "bytes": 250990,
+      "sha256": "4eaa8d714e750b8602804da7fe0a14170d74f4ebfed4d414b1e70fc1d0445234"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/25.jpg",
+      "bytes": 224630,
+      "sha256": "f89542fa92c499b95d63b7d50d46789a109aa532bbdf89bd3edddffa8109649a"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/26.jpg",
+      "bytes": 310565,
+      "sha256": "fc8a1b594e1544112125f308f6fd452fd51739d404b01d5b1aad97563c4e0945"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/27.jpg",
+      "bytes": 182368,
+      "sha256": "c5770b68a9729cd52ac83130861d820ad5815fca56effbf89ff0568c57c192fc"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/110_traditional_house/28.jpg",
+      "bytes": 125509,
+      "sha256": "4e09f134fce366666448c9ad88a3562ab96484a00cb3e16a1a53044bc134d334"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/112_facades_maintenance/01.jpg",
+      "bytes": 73515,
+      "sha256": "5508a9cacb4241e8406aed309c77f54bde7983249f0df0900f0518679ed1522e"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/112_facades_maintenance/02.jpg",
+      "bytes": 44367,
+      "sha256": "1226778f9e816e802d1e29742aa5efc93c23ccdf78cf691607f7bb5af5670fa2"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/112_facades_maintenance/03.jpg",
+      "bytes": 56865,
+      "sha256": "7fe88fd8e7f64ae7ee66328f6bf929f5c23cd1b89cc1a93ddfa1c2b193b92801"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/112_facades_maintenance/04.jpg",
+      "bytes": 19474,
+      "sha256": "d84860630987f9ac60724d2f4c1299e6174e8a4589e8e7988830b71e624cbae7"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/114_roofing/01.jpg",
+      "bytes": 110750,
+      "sha256": "37e2d3666e62ec69157e8c66acbb32782d7aec405189d0760f8075ae3621b184"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/114_roofing/02.jpg",
+      "bytes": 116937,
+      "sha256": "7777a0c3a64d3c41d0cff1c1edd8815f7d2526b42d0daab1874fb15ba4a279a6"
+    },
+    {
+      "path": "images/other-towns/opvm_regional/114_roofing/03.jpg",
+      "bytes": 109558,
+      "sha256": "0981658dd723a6a2d34ba60186411c10a30bcefae339982fd050d8f360a24fdf"
+    },
+    {
+      "path": "images/research/frames_Dg8qZ1Q0070.jpg",
+      "bytes": 184200,
+      "sha256": "51ce1cb201ad33997f836787ff4c742c266eb1bf74ce2a3cac5f730d370a475c"
+    },
+    {
+      "path": "images/research/frames_IjBv22_bl5g.jpg",
+      "bytes": 118085,
+      "sha256": "c0ee56f6c51b4786031e0734ecb3102831fc477fb369b1dd0aa3999bd8af7a79"
+    },
+    {
+      "path": "images/research/frames_NzgaZOWIops.jpg",
+      "bytes": 180169,
+      "sha256": "8d7007a6c921beb3ce079514dc44aeb5521cb76d4bf9de6e3d20a0b7b730950a"
+    },
+    {
+      "path": "images/research/frames_TlUvQIt-Twk.jpg",
+      "bytes": 78844,
+      "sha256": "eca09f3bef0443f16d33151ec28e79f43650a90a562a80cc8e5d61dd76348523"
+    },
+    {
+      "path": "images/research/frames_fjkcluBLVkU.jpg",
+      "bytes": 203610,
+      "sha256": "91c25c97355a9bf4156ea1d3425ec954483e62d7ea9808fa95571d7199684db5"
+    },
+    {
+      "path": "images/research/frames_jTxelIrkw0Q.jpg",
+      "bytes": 166960,
+      "sha256": "7e4d5f1b4cbdf86785f6258f7f1ddcdf0cd842dae2985a6046d639994fc08277"
+    },
+    {
+      "path": "images/research/frames_mSvqdFBIHoQ.jpg",
+      "bytes": 118485,
+      "sha256": "33699e7eec46be83fa531768fe48d024ad078cf97dde72c02e5bd77429991356"
+    },
+    {
+      "path": "images/research/imam_malik_hall_RoEdUXoN4Ds.jpg",
+      "bytes": 80247,
+      "sha256": "d8edb3112e1d8a9addfd869ecd3bd770e715b4dad4786cc247051ca428bf594b"
+    },
+    {
+      "path": "images/research/map_ksar_osm_and_ms_footprints.png",
+      "bytes": 548627,
+      "sha256": "17b50f36e443e824f62ae08e99fa39c227f23f993e709da5930d8049ccc0d0c1"
+    },
+    {
+      "path": "images/research/minaret_1934_crop_7x.png",
+      "bytes": 440755,
+      "sha256": "965992ce8828ea1bae349555e6579f27e829d7cdc2edf6be0ebc2f4bec7fada6"
+    },
+    {
+      "path": "images/research/minaret_2018_crop_7x.png",
+      "bytes": 493878,
+      "sha256": "d9a97bb05644aeed5a9895562f411fc537e5b43a95f73bfef2f4e6ba3431263a"
+    },
+    {
+      "path": "images/research/minaret_opvm_closeup_3x.png",
+      "bytes": 241962,
+      "sha256": "3cecff108b91e72296b071be084f5e7b7454f69c4f49802cabfbd4c38aabb983"
+    },
+    {
+      "path": "images/research/minaret_opvm_east_view_5x.png",
+      "bytes": 606794,
+      "sha256": "7639c029d3eb67915f0be3921d4dbf3aa73375381cbaac3b681c716cf964890f"
+    },
+    {
+      "path": "images/research/minaret_roof_view_pixel_grid.png",
+      "bytes": 434788,
+      "sha256": "01d01bdcebe566eeb91119997f65191aadf2a7c368c4d2447d2c5a7a8c7dde93"
+    },
+    {
+      "path": "images/research/official_plan_fitted_to_osm_streets.png",
+      "bytes": 1219767,
+      "sha256": "0ceff7271c3e1b281c0080be674e1782a164c2ec60d88d5b02087e25b47b3ec8"
+    },
+    {
+      "path": "maps/ksar_ring_traced_lonlat.json",
+      "bytes": 1228,
+      "sha256": "d013cc9337cdce6170f25d311715794c5fe8357382155233f117a69c2865aace"
+    },
+    {
+      "path": "satellite/REFERENCE_ONLY_esri_crops_mosque_candidates.png",
+      "bytes": 2310223,
+      "sha256": "45375b62255bfbeb7d2f67e66a86e70192b5164628f8d3dc32c64a8f9914d8fa"
+    },
+    {
+      "path": "satellite/REFERENCE_ONLY_esri_crops_mosques.png",
+      "bytes": 4057488,
+      "sha256": "cbb3c83414b70f26ccda3dea01dbd7c5e33e7bfc1bd932b1b5dd63d71719aa0d"
+    },
+    {
+      "path": "satellite/REFERENCE_ONLY_esri_crops_schools_landmarks.png",
+      "bytes": 4018479,
+      "sha256": "d7a6b36ebb4bf49efa996c4be7073dc20c21ce20075e2857424f7dd167f58d73"
+    },
+    {
+      "path": "satellite/REFERENCE_ONLY_esri_ksar_1m.png",
+      "bytes": 3758107,
+      "sha256": "8bb891b99ea843cf67c623792c431aa9a76de2be656426b4048668c3a64c3d86"
+    },
+    {
+      "path": "satellite/REFERENCE_ONLY_esri_town.jpg",
+      "bytes": 681186,
+      "sha256": "ffabd07eb103bc790af424e2f30596715dff467c62c4505b4381e622ca559349"
+    },
+    {
+      "path": "satellite/REFERENCE_ONLY_esri_two_mosques_6x.png",
+      "bytes": 2080417,
+      "sha256": "b1931a38c73b70ff4435e81a8f037181ae67802bfe7fe4593c4052f14fb88965"
+    },
+    {
+      "path": "videos/4H6b6uBs85I.mp4",
+      "bytes": 241147296,
+      "sha256": "31298519df5eb20f6d4142a1a976d2185c6f6a70c20879a3e7376e7b3490508b"
+    },
+    {
+      "path": "videos/5beQVsTwLXs.mp4",
+      "bytes": 1724641,
+      "sha256": "7a934a322a13ff1152245da15d096f2514fe23f1333032586d9ffae9529f7212"
+    },
+    {
+      "path": "videos/IjBv22_bl5g.mp4",
+      "bytes": 20286744,
+      "sha256": "930ae79b0944def49ec5df0f825db363ad3e26b7351dab8fdefb5035d0875c36"
+    },
+    {
+      "path": "videos/NzgaZOWIops.mp4",
+      "bytes": 373296203,
+      "sha256": "ab75934eb759191d27db46ac938a2ac4ce0972378fb6eefceeaa51af57088640"
+    },
+    {
+      "path": "videos/TlUvQIt-Twk.webm",
+      "bytes": 6708864,
+      "sha256": "b53f679874b7d7d16068e8da4ac969b947cf67bf1b7025494031a95c1137736b"
+    },
+    {
+      "path": "videos/aBxBQ4Q0tdc.mp4",
+      "bytes": 30361145,
+      "sha256": "ceb93a06c99908531047c9e83ec7d543793a39e8da70b6b972e381c69ca6b7d1"
+    },
+    {
+      "path": "videos/eiAaRoZbpnI.mp4",
+      "bytes": 569054,
+      "sha256": "ce14c0855d2bf1f7e4116e6bb7c61c3a5e02ec40d792bb47f31a914cb1342def"
+    },
+    {
+      "path": "videos/fjkcluBLVkU.mp4",
+      "bytes": 132937288,
+      "sha256": "b9fba2b7c868bd5741d3216c54554b2a354eb7113c1f7497b651780526303ed6"
+    },
+    {
+      "path": "videos/jTxelIrkw0Q.mp4",
+      "bytes": 210109367,
+      "sha256": "bf4c61cd814826c425228994ccbf9db6589554da6757c7523a7cf7bbf9d19738"
+    },
+    {
+      "path": "videos/mSvqdFBIHoQ.mp4",
+      "bytes": 3413760,
+      "sha256": "4f7dd6237276a2e294606bfc0ac537d95eea9fe30aeeb7d00454e5e5c225d771"
+    },
+    {
+      "path": "videos/xua2BRt6pRk.mp4",
+      "bytes": 344844019,
+      "sha256": "318a09b7715f4288c1c81b53b28920cf51ad2dd86e4212c75b61b7753d3062f2"
+    }
+  ]
+}

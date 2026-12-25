@@ -1,0 +1,21 @@
+# Downloaded photographs, maps, videos and documents. Many may be looked at, but never published.
+assets/download/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies, builds and test output
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.vite/
+.vitest/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db

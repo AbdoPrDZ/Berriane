@@ -1,0 +1,370 @@
+{
+  "about": "Ground without houses in the ksar, and the beds of the wadis. Metres: x east, z south of 32.8300 N, 3.7650 E. Measured, not traced: the middle, length and width of a place and its direction (degrees from east towards south), or only a point when the whole block between the streets is open. The streets give the edges.",
+  "open": [
+    {
+      "id": "old-cemetery",
+      "kind": "cemetery",
+      "at": [-42, -258],
+      "source": "opvm",
+      "confidence": "sure",
+      "note": "Read on the official plan. Stony ground with shrines"
+    },
+    {
+      "id": "old-souk",
+      "kind": "square",
+      "at": [-58.7, -75.2],
+      "size": [44, 12.4],
+      "turn": 7,
+      "source": "opvm",
+      "confidence": "sure",
+      "note": "Marked S on the official plan. Its edges were measured on the aerial view, put right by the lean of the roofs, and its width in postcard 41"
+    },
+    {
+      "id": "hall-ground",
+      "kind": "yard",
+      "at": [155, -97],
+      "size": [62, 76],
+      "turn": 0,
+      "source": "esri",
+      "confidence": "probable",
+      "note": "Seen on the aerial view. The block of the large ochre house at the inner road. What the house leaves free is a yard or a path. At its northern end stands a small house"
+    },
+    {
+      "id": "east-slope",
+      "kind": "rock",
+      "at": [231, -12],
+      "size": [62, 46],
+      "turn": 10,
+      "source": "opvm",
+      "confidence": "sure",
+      "note": "Read on the official plan as a rocky slope with terraces. The aerial view shows terraces and a small green pitch"
+    },
+    {
+      "id": "north-east-slope",
+      "kind": "rock",
+      "at": [99, -231],
+      "size": [62, 14],
+      "turn": 77,
+      "source": "esri",
+      "confidence": "probable",
+      "note": "Seen on the aerial view, measured by eye. Bare slope between the old El Feth school and the ring road"
+    },
+    {
+      "id": "ring-slope",
+      "kind": "rock",
+      "at": [274, 20],
+      "size": [68, 14],
+      "turn": 62,
+      "source": "esri",
+      "confidence": "probable",
+      "note": "Seen on the aerial view, measured by eye. Bare strip above the ring road"
+    },
+    {
+      "id": "tip-slope",
+      "kind": "rock",
+      "at": [272, 33],
+      "size": [54, 13],
+      "turn": 65,
+      "source": "esri",
+      "confidence": "probable",
+      "note": "Seen on the aerial view, measured by eye. Bare slope between the last houses and the ring road"
+    },
+    {
+      "id": "road-slope",
+      "kind": "rock",
+      "at": [197, -34],
+      "size": [44, 11],
+      "turn": 80,
+      "source": "esri",
+      "confidence": "probable",
+      "note": "Seen on the aerial view, measured by eye. Bank beside the inner road, above the terraces"
+    },
+    {
+      "id": "road-corner",
+      "kind": "square",
+      "at": [213, 9],
+      "size": [27, 15],
+      "turn": -20,
+      "source": "esri",
+      "confidence": "probable",
+      "note": "Seen on the aerial view, measured by eye. Paved ground south of the small green pitch"
+    },
+    {
+      "id": "police-yard-west",
+      "kind": "yard",
+      "at": [-139, 289],
+      "size": [19, 14],
+      "turn": 65,
+      "source": "esri",
+      "confidence": "probable",
+      "note": "Seen on the aerial view, measured by eye. Courtyard with trees in a public building"
+    },
+    {
+      "id": "police-yard-east",
+      "kind": "yard",
+      "at": [-118, 281],
+      "size": [16, 10],
+      "turn": 65,
+      "source": "esri",
+      "confidence": "probable",
+      "note": "Seen on the aerial view, measured by eye. Second courtyard of the same building"
+    },
+    {
+      "id": "garden-centre",
+      "kind": "garden",
+      "at": [-42, 146],
+      "size": [57, 42],
+      "turn": 80,
+      "source": "opvm",
+      "confidence": "sure",
+      "note": "Read on the official plan, drawn with trees"
+    },
+    {
+      "id": "garden-west",
+      "kind": "garden",
+      "at": [-108, 138],
+      "size": [42, 19],
+      "turn": 88,
+      "source": "esri",
+      "confidence": "probable",
+      "note": "Seen on the aerial view, measured by eye. Trees"
+    },
+    {
+      "id": "garden-south",
+      "kind": "garden",
+      "at": [-159, 219],
+      "size": [37, 30],
+      "turn": 4,
+      "source": "opvm",
+      "confidence": "probable",
+      "note": "Read on the official plan, drawn with trees"
+    },
+    {
+      "id": "garden-south-east",
+      "kind": "garden",
+      "at": [-112, 196],
+      "size": [24, 22],
+      "turn": 0,
+      "source": "opvm",
+      "confidence": "probable",
+      "note": "Read on the official plan, drawn with trees"
+    },
+    {
+      "id": "east-pitch",
+      "kind": "pitch",
+      "at": [183, 293],
+      "size": [31, 16],
+      "turn": -17,
+      "source": "esri",
+      "confidence": "sure",
+      "note": "Seen on the aerial view, measured by eye. Green sports pitch"
+    },
+    {
+      "id": "el-feth-yard",
+      "kind": "yard",
+      "at": [285, 150],
+      "source": "opvm",
+      "confidence": "sure",
+      "note": "Read on the official plan. Ground of the new El Feth school"
+    },
+    {
+      "id": "garden-south-strip",
+      "kind": "garden",
+      "at": [-95, 224],
+      "size": [52, 9],
+      "turn": -6,
+      "source": "opvm",
+      "confidence": "probable",
+      "note": "Drawn with trees on the official plan. The aerial view shows a green strip between the houses"
+    },
+    {
+      "id": "sahla-corner",
+      "kind": "yard",
+      "at": [-2.4, 274.6],
+      "size": [19, 9.4],
+      "turn": 82,
+      "source": "esri",
+      "confidence": "sure",
+      "note": "Seen on the aerial view: the open corner of the crossing where the shrine of Lalla Sahla stands"
+    },
+    {
+      "id": "prayer-terrace",
+      "kind": "yard",
+      "at": [-244.5, -169.5],
+      "size": [38, 13],
+      "turn": -37,
+      "level": true,
+      "source": "esri",
+      "confidence": "sure",
+      "note": "Measured on the aerial view: the flat ground with a low wall in the Ben Zeaker cemetery"
+    },
+    {
+      "id": "taqeblit-pavement",
+      "kind": "yard",
+      "at": [211.8, 151],
+      "size": [74, 4.9],
+      "turn": 100,
+      "source": "esri",
+      "confidence": "sure",
+      "note": "Measured on the aerial view: the pale pavement between the Taqeblit mosque and the road. The photograph of the mosque shows it too"
+    },
+    {
+      "id": "taqeblit-pavement-south",
+      "kind": "yard",
+      "at": [203.3, 202],
+      "size": [28, 4.4],
+      "turn": 103.7,
+      "source": "esri",
+      "confidence": "sure",
+      "note": "The same pavement beside the southern part of the mosque"
+    },
+    {
+      "id": "town-hall-pavement",
+      "kind": "yard",
+      "at": [-122.9, 344.6],
+      "size": [42, 6.5],
+      "turn": 60.5,
+      "source": "esri",
+      "confidence": "sure",
+      "note": "Seen on the aerial view: only a pavement lies between the main building of the town hall and the avenue"
+    },
+    {
+      "id": "town-hall-front",
+      "kind": "yard",
+      "at": [-91, 309.5],
+      "size": [80, 12],
+      "turn": -26,
+      "source": "esri",
+      "confidence": "sure",
+      "note": "Seen on the aerial view: no house stands between the town hall and the street in the north"
+    },
+    {
+      "id": "town-hall-side",
+      "kind": "yard",
+      "at": [-60, 325],
+      "size": [44, 10],
+      "turn": 66,
+      "source": "esri",
+      "confidence": "sure",
+      "note": "Seen on the aerial view: the ground before the eastern side of the town hall is open"
+    },
+    {
+      "id": "boukhari-strip",
+      "kind": "yard",
+      "at": [73.5, 391.5],
+      "size": [52, 11],
+      "turn": -19,
+      "source": "esri",
+      "confidence": "sure",
+      "note": "Seen on the aerial view: a strip with small trees between the El Boukhari mosque and the main road"
+    },
+    {
+      "id": "boukhari-front",
+      "kind": "yard",
+      "at": [37, 374],
+      "size": [62, 7],
+      "turn": 66,
+      "source": "esri",
+      "confidence": "sure",
+      "note": "Seen on the aerial view: the fronts of the El Boukhari mosque stand directly at the street"
+    },
+    {
+      "id": "boukhari-lane",
+      "kind": "yard",
+      "at": [45, 342.5],
+      "size": [42, 6],
+      "turn": -14,
+      "source": "esri",
+      "confidence": "sure",
+      "note": "Seen on the aerial view: open ground between the lane and the El Boukhari mosque"
+    }
+  ],
+  "wadis": [
+    {
+      "id": "main",
+      "line": [
+        [-1345, -640],
+        [-1200, -652],
+        [-1030, -682],
+        [-800, -692],
+        [-700, -720],
+        [-590, -758],
+        [-540, -745],
+        [-460, -700],
+        [-400, -640],
+        [-340, -588],
+        [-240, -600],
+        [-120, -606],
+        [0, -612],
+        [85, -608],
+        [150, -560],
+        [210, -490],
+        [268, -410],
+        [310, -328],
+        [350, -240],
+        [392, -140],
+        [402, -45],
+        [384, 50],
+        [374, 140],
+        [372, 205],
+        [390, 290],
+        [440, 388],
+        [530, 470],
+        [580, 550],
+        [608, 640],
+        [630, 740],
+        [641, 850],
+        [660, 920],
+        [700, 1000],
+        [720, 1080],
+        [726, 1150],
+        [750, 1240],
+        [800, 1310],
+        [870, 1390],
+        [960, 1460],
+        [1100, 1560],
+        [1230, 1640],
+        [1347, 1696]
+      ],
+      "width": 14,
+      "source": "sentinel",
+      "confidence": "probable",
+      "note": "From the dam in the west, around the north of the ksar and down the eastern grove to the Oued N'sa. Which of the four names belongs to this bed is not known"
+    },
+    {
+      "id": "north",
+      "line": [
+        [-4, -612],
+        [0, -680],
+        [20, -760],
+        [70, -840],
+        [130, -900],
+        [190, -960],
+        [290, -992]
+      ],
+      "width": 9,
+      "source": "sentinel",
+      "confidence": "probable",
+      "note": "Side valley from the north-east. Which of the four names belongs to this bed is not known"
+    },
+    {
+      "id": "west",
+      "line": [
+        [-1750, -112],
+        [-1600, 30],
+        [-1400, 168],
+        [-1250, 164],
+        [-1100, 130],
+        [-950, 70],
+        [-872, -30],
+        [-805, -200],
+        [-762, -320],
+        [-737, -405]
+      ],
+      "width": 11,
+      "source": "sentinel",
+      "confidence": "probable",
+      "note": "Through the western grove. Which of the four names belongs to this bed is not known"
+    }
+  ]
+}

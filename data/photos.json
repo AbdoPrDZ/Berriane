@@ -1,0 +1,477 @@
+{
+  "about": "Photographs that serve as measuring tools. A mark is a thing whose place in the town is known (metres east and south of the origin of the project) and that is seen in the picture (points of the full picture, from its upper left corner). A mark without a second number is used only from left to right. `npm run photos` works out the camera. A thing that is a mark of a photograph is never measured with that photograph. `sizes` are points of upright things, as rows: left edge, right edge, row. `outline` is the shape of a tower seen from far away: only the relation of widths to height is taken from it, and `corner` says how it is turned. `off` says how far a mark may be wrong; the hills come from a height model with cells of 30 m.",
+  "limit": 0.015,
+  "photos": [
+    {
+      "id": "panorama-2018",
+      "file": "images/modern/2018_panorama_ksar_minaret_palms.jpg",
+      "size": [1280, 960],
+      "shows": "View from the hill east of the main road, over the palm grove, to the west: new El Feth school at the left, the southern half of the ksar, and behind it the minaret of the Kaf Hamouda mosque. The old minaret stands outside the picture, to the right. This was found out with the marks: three hills, a second minaret, the school and its street fit only this way. The camera stood on the hillside: a place nearer to the ksar fits the marks almost as well, but would hang 29 m above the ground.",
+      "state": "3 May 2018",
+      "use": "measure",
+      "from": {
+        "at": [890, -55],
+        "within": 40,
+        "above": [4, 3]
+      },
+      "marks": [
+        {
+          "what": "Minaret in the middle, the one of Kaf Hamouda, at the south-west corner of its hall",
+          "at": [-640.6, 254.4],
+          "above": 12,
+          "seen": [763],
+          "source": "esri",
+          "thing": "kaf-hamouda-minaret",
+          "off": [5, 5]
+        },
+        {
+          "what": "South end of the arcade of the new El Feth school",
+          "at": [224.7, 201.9],
+          "above": 3,
+          "seen": [50],
+          "source": "esri",
+          "off": [8, 8]
+        },
+        {
+          "what": "South-east corner of the pink-brown school building, at its foot",
+          "at": [270.7, 150.6],
+          "above": 0,
+          "seen": [258, 640],
+          "source": "esri",
+          "off": [5, 5]
+        },
+        {
+          "what": "Its north-east corner",
+          "at": [275.7, 128.1],
+          "above": 3,
+          "seen": [382],
+          "source": "esri",
+          "off": [5, 5]
+        },
+        {
+          "what": "South-east corner of the wing behind it",
+          "at": [278.2, 117.4],
+          "above": 3,
+          "seen": [440],
+          "source": "esri",
+          "off": [5, 5]
+        },
+        {
+          "what": "North-east corner of the wing, beside the street",
+          "at": [280.8, 92.1],
+          "above": 3,
+          "seen": [619],
+          "source": "esri",
+          "off": [5, 5]
+        },
+        {
+          "what": "South-east corner of the first house on the other side of that street",
+          "at": [305, 79],
+          "above": 3,
+          "seen": [644],
+          "source": "esri",
+          "off": [5, 5]
+        },
+        {
+          "what": "Left hill",
+          "hill": [2300, 7000],
+          "seen": [145, 424],
+          "source": "dem",
+          "off": [35, 6]
+        },
+        {
+          "what": "Middle hill",
+          "hill": [2300, 7000],
+          "seen": [397, 419],
+          "source": "dem",
+          "off": [35, 6]
+        },
+        {
+          "what": "Right hill, beside the minaret",
+          "hill": [2300, 7000],
+          "seen": [720, 406],
+          "source": "dem",
+          "off": [35, 6]
+        }
+      ],
+      "sizes": [
+        {
+          "thing": "kaf-hamouda-minaret",
+          "what": "Minaret of Kaf Hamouda: tips, openings, two places between, and where the roofs hide it",
+          "at": [-640.6, 254.4],
+          "rows": [
+            [760, 767, 353],
+            [759.5, 766.5, 360.5],
+            [757.3, 769.2, 386.7],
+            [755.8, 771.7, 411.7],
+            [755, 772.5, 422.5]
+          ]
+        },
+        {
+          "thing": "pink-school",
+          "what": "Pink-brown school building: its roof and its foot at the south-east corner",
+          "at": [270.7, 150.6],
+          "rows": [
+            [258, 382, 525],
+            [258, 382, 640]
+          ]
+        }
+      ],
+      "grove": [
+        [47, 670],
+        [120, 660],
+        [163, 647],
+        [213, 647],
+        [287, 660],
+        [373, 641],
+        [460, 661],
+        [520, 680],
+        [567, 670],
+        [657, 663],
+        [720, 680],
+        [777, 632],
+        [823, 617],
+        [893, 623],
+        [947, 613],
+        [987, 620],
+        [1097, 667]
+      ]
+    },
+    {
+      "id": "barbora-roof",
+      "file": "images/atmzab/tamejjida_n_wamane/تامجيدا_ن_وامان__30.webp",
+      "size": [720, 540],
+      "shows": "Roof terrace of the Barbora mosque with the old minaret, from a roof south of it. Heights are counted from the terrace, 549.9 m above the sea. The aerial view was taken at an angle, so roofs of this height lie 4 m too far north and 1.2 m too far west on it. The marks are put right by that.",
+      "state": "Between about 2005 and 2015",
+      "use": "measure",
+      "from": {
+        "at": [89, -104],
+        "within": 25,
+        "above": [6, 3]
+      },
+      "level": 549.9,
+      "marks": [
+        {
+          "what": "Old minaret, its middle",
+          "at": [69, -135.5],
+          "above": 6,
+          "seen": [232],
+          "source": "esri",
+          "thing": "old-minaret"
+        },
+        {
+          "what": "Low box with slats at the north end, south corner",
+          "at": [73.2, -160.5],
+          "above": 0,
+          "seen": [487, 393],
+          "source": "esri"
+        },
+        {
+          "what": "Its west corner",
+          "at": [69.4, -164],
+          "above": 0,
+          "seen": [428, 391.5],
+          "source": "esri"
+        },
+        {
+          "what": "Its east corner",
+          "at": [76.2, -164],
+          "above": 0,
+          "seen": [534, 386.5],
+          "source": "esri"
+        },
+        {
+          "what": "North-west corner of the terrace",
+          "at": [63.7, -168],
+          "above": 0,
+          "seen": [398, 380],
+          "source": "esri"
+        },
+        {
+          "what": "Eight-sided skylight, middle of its foot",
+          "at": [87.2, -137],
+          "above": 0,
+          "seen": [641, 466],
+          "source": "esri"
+        }
+      ],
+      "sizes": [
+        {
+          "thing": "old-minaret",
+          "what": "Old minaret: tips, notch between the horns, openings, three places between, foot of the ochre part",
+          "at": [69, -135.5],
+          "rows": [
+            [219, 240, 135.5],
+            [214, 243, 158],
+            [210, 247, 175],
+            [199, 260, 250],
+            [193, 270, 300],
+            [189, 274, 350],
+            [187, 278, 387]
+          ]
+        }
+      ],
+      "outline": {
+        "thing": "old-minaret",
+        "corner": [189, 217, 274],
+        "tips": 135.5,
+        "foot": 387,
+        "rows": [
+          [210, 247, 175],
+          [199, 260, 250],
+          [193, 270, 300],
+          [189, 274, 350],
+          [187, 278, 387]
+        ]
+      }
+    },
+    {
+      "id": "from-the-grove",
+      "file": "images/atmzab/top_kasr/berriane.webp",
+      "size": [640, 426],
+      "shows": "The ksar over the palm grove, from the north-east. Its maker added the bird and probably the flag on the slope, and enlarged the old minaret with its terrace about two and a half times: the other marks fit together, and the minaret would stand at the same place, but much smaller. So the minaret is never a mark here.",
+      "state": "About 2005 to 2012",
+      "use": "measure",
+      "from": {
+        "at": [450, -350],
+        "within": 250,
+        "above": [8, 6]
+      },
+      "marks": [
+        {
+          "what": "Far hills at the left",
+          "hill": [1500, 9000],
+          "seen": [35, 57],
+          "source": "dem",
+          "off": [30, 4]
+        },
+        {
+          "what": "North-east corner of the large ochre house at the inner road, at its foot",
+          "thing": "wedding-hall",
+          "at": [172.5, -134.5],
+          "above": 0,
+          "seen": [380, 107],
+          "source": "esri",
+          "off": [3, 6]
+        },
+        {
+          "what": "Its north-west corner",
+          "thing": "wedding-hall",
+          "at": [144, -125],
+          "above": 5,
+          "seen": [404],
+          "source": "esri",
+          "off": [4, 4]
+        },
+        {
+          "what": "Its south-east corner",
+          "thing": "wedding-hall",
+          "at": [182.5, -104.5],
+          "above": 5,
+          "seen": [309.7],
+          "source": "esri",
+          "off": [4, 4]
+        },
+        {
+          "what": "South end of the old El Feth school",
+          "at": [95, -207],
+          "above": 3,
+          "seen": [585],
+          "source": "esri",
+          "off": [6, 6]
+        },
+        {
+          "what": "North corner of the houses south of the slope",
+          "at": [263, 15],
+          "above": 5,
+          "seen": [98],
+          "source": "esri",
+          "off": [8, 8]
+        },
+        {
+          "what": "South corner of the tall house north of the slope",
+          "at": [225, -39],
+          "above": 3,
+          "seen": [190],
+          "source": "esri",
+          "off": [8, 8]
+        }
+      ],
+      "sizes": [
+        {
+          "thing": "large-ochre-house",
+          "what": "Large ochre house at the inner road: its roof and its foot at the south-east corner",
+          "at": [182.5, -104.5],
+          "rows": [
+            [309, 310, 86],
+            [309, 310, 104]
+          ]
+        },
+        {
+          "thing": "old-el-feth",
+          "what": "Old El Feth school: top and foot of its wall",
+          "at": [93, -212],
+          "rows": [
+            [590, 591, 96],
+            [590, 591, 108]
+          ]
+        },
+        {
+          "thing": "tall-house",
+          "what": "Tall house north of the slope: its roof and its foot",
+          "at": [225, -39],
+          "rows": [
+            [190, 191, 70],
+            [190, 191, 100]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "both-minarets",
+      "file": "images/atmzab/portre/بمئذنتين.webp",
+      "size": [720, 288],
+      "shows": "Old minaret and, far behind it, the minaret of Kaf Hamouda while it was still bare blocks. Seen from the east.",
+      "state": "About 2010 to 2016",
+      "use": "look",
+      "why": "Only the two minarets have a known place. A telephoto picture needs more marks. Its outline of the old minaret is used, because far away the shape is seen without distortion.",
+      "outline": {
+        "thing": "old-minaret",
+        "corner": [195, 224, 276],
+        "tips": 10,
+        "foot": 232,
+        "rows": [
+          [226, 261, 46],
+          [214, 268, 100],
+          [204.5, 272, 150],
+          [195, 276, 200],
+          [190, 279, 232]
+        ]
+      }
+    },
+    {
+      "id": "minaret-far",
+      "file": "images/atmzab/tamejjida_n_wamane/تمجيدا_ن_وامان_03.webp",
+      "size": [960, 720],
+      "shows": "Old minaret over the roofs, seen exactly on a corner, evening light.",
+      "state": "About 2010",
+      "use": "look",
+      "why": "Single houses around it are not identified yet. Its outline of the old minaret is used.",
+      "outline": {
+        "thing": "old-minaret",
+        "corner": [438, 550, 630],
+        "tips": 36,
+        "foot": 540,
+        "rows": [
+          [512, 591, 118],
+          [491, 600, 200],
+          [472, 611, 300],
+          [458, 621, 400],
+          [443, 628, 500],
+          [438, 630, 540]
+        ]
+      }
+    },
+    {
+      "id": "opvm-panorama",
+      "file": "images/opvm/brochures/117_guide_monuments/71.jpg",
+      "size": [787, 787],
+      "shows": "The ksar with the old minaret over the grove, from the east. Right half of a double page.",
+      "state": "Before 2012",
+      "use": "look",
+      "why": "Small and soft. The left half does not join it exactly, so they are not one picture."
+    },
+    {
+      "id": "opvm-minaret",
+      "file": "images/opvm/brochures/117_guide_monuments/75.jpg",
+      "size": [787, 787],
+      "shows": "Old minaret from the street below, and the west end of the old souk.",
+      "state": "Before 2012",
+      "use": "look",
+      "why": "Taken steeply upwards and cut out by its maker."
+    },
+    {
+      "id": "from-ben-zeaker",
+      "file": "images/atmzab/portre/بريان_42.webp",
+      "size": [960, 641],
+      "shows": "The ksar from the cemetery in the west, with the old minaret at the left.",
+      "state": "About 2015 to 2020",
+      "use": "look",
+      "why": "Besides the minaret there is only the edge of the cemetery. Corners of houses are to be added in phase 5."
+    },
+    {
+      "id": "from-the-shrine",
+      "file": "images/research/frames_mSvqdFBIHoQ.jpg",
+      "size": [2400, 904],
+      "shows": "Sheet of pictures out of a video: prayer terrace of Sheikh Ammi Amer and the view of the town.",
+      "state": "About 2020",
+      "use": "look",
+      "why": "The pictures are too small to mark a point well enough."
+    },
+    {
+      "id": "souk-2011",
+      "file": "images/modern/2011_market_square.jpg",
+      "size": [480, 640],
+      "shows": "Old souk, from its middle to the west end.",
+      "state": "2011",
+      "use": "look",
+      "why": "The measured rectangle of the square is not exact enough to be a mark. The picture serves for the look of the arcades."
+    },
+    {
+      "id": "panorama-1934",
+      "file": "images/historic/1934_panorama_ORIGINAL.jpg",
+      "size": [3508, 2641],
+      "shows": "The ksar with the old minaret over the grove.",
+      "state": "1934",
+      "use": "look",
+      "why": "Its houses are not those of today. It serves only for the hill and the old minaret."
+    },
+    {
+      "id": "panorama-1885",
+      "file": "images/historic/1885_berrian_vue_du_sud.jpg",
+      "size": [1280, 854],
+      "shows": "The ksar on its hill, called a view from the south.",
+      "state": "1885",
+      "use": "look",
+      "why": "Its houses are not those of today. It serves only for the hill and the old minaret."
+    },
+    {
+      "id": "main-road-2016",
+      "file": "images/modern/2016_main_street_rn1.jpg",
+      "size": [1280, 720],
+      "shows": "The main road and the seat of the daïra, from the junction before it.",
+      "state": "2016",
+      "use": "look",
+      "from": {
+        "at": [-126, 475.5],
+        "within": 6,
+        "above": [1.7, 0.3]
+      },
+      "marks": [
+        {
+          "what": "Northern corner of the building, on the road",
+          "at": [-59.2, 510.8],
+          "seen": [612],
+          "off": [4, 4],
+          "source": "esri"
+        },
+        {
+          "what": "Eastern corner of its end wall",
+          "at": [-40.9, 502.3],
+          "seen": [433],
+          "off": [4, 4],
+          "source": "esri"
+        },
+        {
+          "what": "Southern end of its front, where it meets the ground",
+          "at": [-22.8, 551.3],
+          "above": 0,
+          "seen": [760, 451],
+          "off": [4, 3],
+          "source": "esri"
+        }
+      ],
+      "why": "Only three edges of the building have a known place. With the usual lens of a telephone they give the camera, but nothing that would prove it. The island with the direction signs is long here and round on the newer aerial view, so it is no mark."
+    }
+  ]
+}
