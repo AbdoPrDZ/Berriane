@@ -173,7 +173,8 @@ IP addresses are not stored in the database.
 
 ### Settings
 
-`.env` on the server, never in Git: password of the database, address of the site, id and web key of the Firebase project. `.env.example` names them. The
+`.env.local` for work on this computer and `.env.docker` for Docker, both never in Git: the parts of the connection to the database, address of the
+site, id and web key of the Firebase project. `.env.local.example` and `.env.docker.example` name them. There is no `.env`: docker compose would read it by itself. The
 web key is public by design. The server gives it to the page, so the same build works on every computer.
 
 ### The pages
@@ -198,7 +199,7 @@ All are free and open source. Passwords need none: scrypt is part of Node.
 
 ### Running it
 
-- `docker compose up` starts nginx, the server and PostgreSQL. The data is in a volume.
+- `docker compose --env-file .env.docker up -d --build` starts nginx, the server, PostgreSQL and the daily copies. The data is in a volume.
 - Changes of the tables are numbered SQL files in `server/migrations/`. The server applies them when it starts.
 - A script saves the database every night and keeps the last 14 copies. Bringing back a copy is tried once before publishing.
 

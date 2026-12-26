@@ -8,7 +8,7 @@ import { googleReader } from "./google.ts";
 import { readSettings } from "./settings.ts";
 
 const settings = readSettings(process.env);
-const sql = connect(settings.DATABASE_URL);
+const sql = connect(settings);
 const app = buildApp({
   sql,
   readGoogle: googleReader(settings.FIREBASE_PROJECT),

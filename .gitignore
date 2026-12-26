@@ -4,7 +4,11 @@ assets/download/
 # Environment
 .env
 .env.*
-!.env.example
+!.env.local.example
+!.env.docker.example
+
+# Copies of the database. They hold personal data.
+backups/
 
 # Dependencies, builds and test output
 node_modules/

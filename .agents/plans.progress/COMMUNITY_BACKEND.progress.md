@@ -15,7 +15,7 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 3 | Google accounts on the server | done | 2026-12-26 | 2026-12-26 |
 | 4 | People and roles | done | 2026-12-26 | 2026-12-26 |
 | 5 | The pages | in progress (waiting on the user) | 2026-12-26 | |
-| 6 | Docker and the VPS | not started | | |
+| 6 | Docker and the VPS | in progress (waiting on the user) | 2026-12-26 | |
 | 7 | Docs and context | not started | | |
 
 ## Phase 1: Server and database
@@ -110,13 +110,22 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 
 ## Phase 6: Docker and the VPS
 
-- [ ] 6.1 An image for the server, without administrator rights. The database has no open port.
-- [ ] 6.2 nginx passes on `/api/` and limits requests.
-- [ ] 6.3 Copies of the database every night, 14 kept, and the way to bring one back.
+- [x] 6.1 An image for the server, without administrator rights. The database has no open port.
+- [x] 6.2 nginx passes on `/api/` and limits requests.
+- [x] 6.3 Copies of the database every night, 14 kept, and the way to bring one back.
 - [ ] 6.4 Steps for the VPS: address, HTTPS, settings, first administrator. Putting it there needs the word of the owner.
 - [ ] Tests of the plan
 - [ ] Done when: the whole site runs in Docker on the owner's computer, and the steps for the VPS are written.
 - [ ] Checks of "Every phase"
+
+### Phase 6 notes
+
+- 2026-12-26: tried in Docker with the password `p@ss/w:rd#%20x?&`: pages, first administrator, session, a false proof (the keys of Google are loaded), the
+  address of the visitor behind a second web server, 400 requests at once (42 answered, the others told to wait), the town with the other three stopped.
+- 2026-12-26: all accounts removed and brought back from a copy. Of 19 old copies and a new one, 14 stay.
+- Found in the trial: the first copy was made before the tables and was empty. It waits for them now.
+- The image of the server has 392 MB instead of 728, since what only the pages need is in `devDependencies`.
+- Open: HTTPS and the steps for the VPS (6.4), and a trial on a clean copy.
 
 ## Phase 7: Docs and context
 
@@ -133,6 +142,8 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 2026-12-26 | 2 | `server/refusal.ts` and `server/link.ts` added | One form for all refusals, and one place for the address of a link |
 | 2026-12-26 | 5 | `FIREBASE_KEY` and `GET /api/session` added | The page gets the settings of Firebase from the server, so the VPS needs no build of its own |
 | 2026-12-26 | 5 | `/account/` and `/dashboard/` instead of a panel in the town | Asked for by the owner |
+| 2026-12-26 | 6 | Settings in `.env.docker` with `--env-file`, and `DB_*` instead of `DATABASE_URL` | The owner gave the compose file of another project as the example |
+| 2026-12-26 | 6 | `.env` is now `.env.local` | docker compose reads `.env` by itself, and took the password for development without a word |
 
 ## Waiting on the user
 

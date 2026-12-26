@@ -44,7 +44,13 @@ describe("server and database", () => {
 
   test("health tells the truth", async () => {
     expect(await town.call("GET", "/health")).toMatchObject({ status: 200, body: { ok: true } });
-    const sql = connect("postgres://nobody:nothing@127.0.0.1:1/none");
+    const sql = connect({
+      DB_HOST: "127.0.0.1",
+      DB_PORT: 1,
+      DB_NAME: "none",
+      DB_USER: "nobody",
+      DB_PASSWORD: "x",
+    });
     const app = buildApp({
       sql,
       readGoogle: googleReader(""),
@@ -75,8 +81,14 @@ describe("server and database", () => {
   });
 
   test("wrong settings are named without their values", () => {
-    const wrong = { DATABASE_URL: "mysql://me:hidden@host", SITE: "berriane" };
-    expect(() => readSettings(wrong)).toThrow("DATABASE_URL, SITE");
+    const wrong = {
+      DB_NAME: "x",
+      DB_USER: "me",
+      DB_PASSWORD: "hidden",
+      DB_PORT: "hidden",
+      SITE: "no",
+    };
+    expect(() => readSettings(wrong)).toThrow("DB_PORT, SITE");
     expect(() => readSettings(wrong)).not.toThrow("hidden");
   });
 });

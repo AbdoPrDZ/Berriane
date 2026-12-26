@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import postgres from "postgres";
+import type { Settings } from "./settings.ts";
 
 export type Database = postgres.Sql;
 export type Transaction = postgres.TransactionSql;
@@ -8,8 +9,20 @@ export type Transaction = postgres.TransactionSql;
 /** Numbers of the locks, so two servers or two administrators do not get in each other's way. */
 export const LOCKS = { migrations: 1, admins: 2 } as const;
 
-export const connect = (url: string): Database =>
-  postgres(url, { max: 10, connect_timeout: 5, onnotice: () => {} });
+export type Place = Pick<Settings, "DB_HOST" | "DB_PORT" | "DB_NAME" | "DB_USER" | "DB_PASSWORD">;
+
+/** In parts and not as one address, so a password may hold any sign. */
+export const connect = (at: Place): Database =>
+  postgres({
+    host: at.DB_HOST,
+    port: at.DB_PORT,
+    database: at.DB_NAME,
+    user: at.DB_USER,
+    password: at.DB_PASSWORD,
+    max: 10,
+    connect_timeout: 5,
+    onnotice: () => {},
+  });
 
 const FOLDER = join(import.meta.dirname, "migrations");
 

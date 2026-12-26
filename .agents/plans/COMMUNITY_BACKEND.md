@@ -21,7 +21,7 @@ Progress: [`../plans.progress/COMMUNITY_BACKEND.progress.md`](../plans.progress/
 | Database for development | `docker/dev.yml`, started with `npm run db` |
 | Server tests | `tests/server/`, run with `npm run test:server` |
 | First administrator | `npm run invite -- --admin` |
-| Settings | `DATABASE_URL`, `SITE`, `FIREBASE_PROJECT`, `FIREBASE_KEY`, `HOST`, `PORT`, `PROXIES` |
+| Settings | `.env.local`, `.env.docker`: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `SITE`, `FIREBASE_PROJECT`, `FIREBASE_KEY`, `HOST`, `PORT`, `PROXIES` |
 
 ## Phase 1: Server and database
 
@@ -98,7 +98,7 @@ Done when: the owner has signed in both ways, and `npm run measure` keeps its li
 
 ## Phase 6: Docker and the VPS
 
-Files: `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `docker/nginx.conf`, `docker/backup.sh` (new).
+Files: `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `docker/nginx.conf`, `docker/backup.sh`, `.env.docker.example` (new).
 
 - 6.1 An image for the server, without administrator rights. The database has no open port.
 - 6.2 nginx passes on `/api/` and limits requests.

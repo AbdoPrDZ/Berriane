@@ -6,8 +6,14 @@ import { buildApp } from "../../server/app.ts";
 import { connect, migrate } from "../../server/database.ts";
 import { googleReader } from "../../server/google.ts";
 
-const SERVER =
-  process.env.TEST_DATABASE_URL ?? "postgres://berriane:berriane@127.0.0.1:5434/berriane";
+/** The one of `npm run db`. */
+const SERVER = {
+  DB_HOST: "127.0.0.1",
+  DB_PORT: 5434,
+  DB_NAME: "berriane",
+  DB_USER: "berriane",
+  DB_PASSWORD: "berriane",
+};
 export const SITE = "http://localhost:5173";
 export const PROJECT = "berriane-test";
 export const PASSWORD = "seven palms by the wadi";
@@ -17,12 +23,9 @@ export async function emptyDatabase() {
   const name = `test_${randomBytes(6).toString("hex")}`;
   const outside = connect(SERVER);
   await outside.unsafe(`create database ${name}`);
-  const address = new URL(SERVER);
-  address.pathname = name;
-  const sql = connect(address.href);
+  const sql = connect({ ...SERVER, DB_NAME: name });
   return {
     sql,
-    address: address.href,
     end: async () => {
       await sql.end({ timeout: 1 });
       await outside.unsafe(`drop database ${name} with (force)`);

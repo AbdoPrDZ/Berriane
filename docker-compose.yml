@@ -1,8 +1,126 @@
+# =============================================================================
+# The whole site of Berriane
+#
+#   cp .env.docker.example .env.docker    # then write DB_PASSWORD
+#   docker compose --env-file .env.docker up -d --build
+#   docker compose --env-file .env.docker exec server node server/invite.ts --admin
+#
+# The last command prints the link that makes the first administrator.
+#
+# `--env-file .env.docker` belongs to every command here. `${...}` below is read
+# from the shell or from that file. Without it compose says that DB_PASSWORD is
+# missing. For the same reason `npm run server` has its settings in .env.local and
+# not in .env: compose would read that one by itself, and take the wrong password.
+#
+# The server gets the parts of the connection (DB_HOST, DB_USER, ...) and not one
+# DATABASE_URL. It puts them together itself, so a password may contain `@`, `/`
+# or `:`.
+#
+# Four containers:
+#   web        nginx with the finished pages. The only one with a port
+#   server     accounts
+#   postgres   the database
+#   backup     a copy of the database every day, in backups/
+# =============================================================================
+
+name: berriane
+
+# What all four have in common.
+x-common: &common
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  # Otherwise the logs grow until the disk is full.
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
 services:
-  berriane:
-    build: .
-    image: berriane:0.1.0
-    # Only this computer reaches it. Another port: BERRIANE_PORT=9000 docker compose up -d
+  # It does not wait for the others: the town also works while they are down.
+  web:
+    <<: *common
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web
+    image: berriane-web:latest
     ports:
-      - "127.0.0.1:${BERRIANE_PORT:-8090}:8080"
-    restart: unless-stopped
+      # Only this machine reaches it by default. On the VPS a web server with HTTPS stands before it.
+      - "${WEB_PUBLISHED_HOST:-127.0.0.1}:${WEB_PUBLISHED_PORT:-8090}:8080"
+    networks: [outside, inside]
+    cap_drop: [ALL]
+
+  server:
+    <<: *common
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: server
+    image: berriane-server:latest
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:-berriane}
+      DB_USER: ${DB_USER:-berriane}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env.docker, and pass --env-file .env.docker so compose can read it}
+      SITE: ${SITE:-http://localhost:8090}
+      FIREBASE_PROJECT: ${FIREBASE_PROJECT:-}
+      FIREBASE_KEY: ${FIREBASE_KEY:-}
+      # nginx stands before it, in the network of Docker. Only addresses from there are believed
+      # when they say who the visitor is.
+      PROXIES: uniquelocal
+    depends_on:
+      postgres:
+        # Ready, not merely started. Otherwise the server would stop and start again until it is.
+        condition: service_healthy
+    # `outside` because it loads the public keys of Google. Nobody gets in that way: it has no port.
+    networks: [outside, inside]
+    read_only: true
+    cap_drop: [ALL]
+
+  postgres:
+    <<: *common
+    image: postgres:17-alpine
+    # The image wants the names POSTGRES_*. The password is still written only once, in .env.docker.
+    environment:
+      POSTGRES_DB: ${DB_NAME:-berriane}
+      POSTGRES_USER: ${DB_USER:-berriane}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env.docker, and pass --env-file .env.docker so compose can read it}
+      # The database notices when the disk damages its files.
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    networks: [inside]
+    healthcheck:
+      # By address: at its first start the image runs a server for itself, which only listens to a socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ${DB_USER:-berriane} -d ${DB_NAME:-berriane}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  backup:
+    <<: *common
+    image: postgres:17-alpine
+    entrypoint: ["sh", "/backup.sh"]
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${DB_NAME:-berriane}
+      PGUSER: ${DB_USER:-berriane}
+      PGPASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env.docker, and pass --env-file .env.docker so compose can read it}
+    volumes:
+      - ./docker/backup.sh:/backup.sh:ro
+      # A folder and not a volume, so the copies are easy to take to another computer.
+      - ./backups:/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [inside]
+
+networks:
+  outside:
+  # Without a way to the internet. The database is only here.
+  inside:
+    internal: true
+
+volumes:
+  postgres:

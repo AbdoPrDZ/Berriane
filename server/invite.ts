@@ -13,13 +13,13 @@ if (!values.admin) {
   process.exit(1);
 }
 
-const { DATABASE_URL, SITE } = readSettings(process.env);
-const sql = connect(DATABASE_URL);
+const settings = readSettings(process.env);
+const sql = connect(settings);
 await migrate(sql);
 const link = await createLink(sql, null, { kind: "invitation", name: "Admin", role: "admin" });
 await sql.end();
 
 console.log(`This link makes one administrator. It works once, for ${LINK_DAYS} days. Keep it secret:
 
-  ${linkAddress(SITE, link.secret)}
+  ${linkAddress(settings.SITE, link.secret)}
 `);

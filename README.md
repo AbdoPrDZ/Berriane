@@ -24,18 +24,53 @@ subfolder. It has to be served: opened as a file, a browser does not load it.
 The first visit begins with a flight over the town. Any key ends it, and "Places" plays it again. An address can name a view, for example
 `#orbit=70,-137,135,13,60` (place, direction, tilt and distance) or `#walk=-85,-76,97,-3`, and a light: `?light=sunset`.
 
+## Work on the accounts
+
+Signing in (`/account/`) and the dashboard (`/dashboard/`) need the server and its database. The town does not. With Docker for the
+database, and `.env.local` made from `.env.local.example`:
+
+```sh
+npm run db
+npm run server
+npm run invite -- --admin
+```
+
+The last one prints the link for the first administrator. `npm run dev` leads `/api/` to this server. `npm run test:server` and the tests of
+the accounts in `npm run test:e2e` need `npm run db` too.
+
 ## Run it with Docker
 
 Needs only Docker, not Node.js.
 
 ```sh
-docker compose up -d --build
+cp .env.docker.example .env.docker    # then write DB_PASSWORD
+docker compose --env-file .env.docker up -d --build
+docker compose --env-file .env.docker exec server node server/invite.ts --admin
 ```
 
-The page is then at http://localhost:8090, only on this computer. `BERRIANE_PORT=9000 docker compose up -d` takes another port (in
-PowerShell: `$env:BERRIANE_PORT=9000; docker compose up -d`). `docker compose down` stops it. After a change in the project, run the first command again.
+`--env-file .env.docker` belongs to every command. The last one is only needed once: it prints the link that makes the first administrator.
 
-The image builds the page and checks its sources, then holds only the finished files and a small web server (`docker/nginx.conf`). `.dockerignore`
+The page is then at http://localhost:8090, only on this computer. Another port: `WEB_PUBLISHED_PORT` and `SITE` in `.env.docker`.
+`docker compose --env-file .env.docker down` stops it. After a change in the project, run the `up` command again.
+
+| Part       | Does                                                                                                       |
+| ---------- | ---------------------------------------------------------------------------------------------------------- |
+| `web`      | nginx with the finished pages (`docker/nginx.conf`). Leads `/api/` to the server. The only one with a port |
+| `server`   | Accounts (`server/`)                                                                                       |
+| `postgres` | The database. Its data is in a volume and survives `down`, but not `down -v`                               |
+| `backup`   | A copy of the database every day in `backups/`, the last 14 are kept. Keep some on another computer, too   |
+
+The town also works while the other three are stopped. To bring back a copy, which replaces all accounts there are now:
+
+```sh
+docker compose --env-file .env.docker stop server
+docker compose --env-file .env.docker exec -T postgres pg_restore -U berriane -d berriane --clean --if-exists --single-transaction < backups/berriane-2026-12-26.dump
+docker compose --env-file .env.docker start server
+```
+
+(PowerShell has no `<` for this. Use Git Bash there.)
+
+The image of `web` builds the pages and checks their sources, then holds only the finished files and a small web server. `.dockerignore`
 names what may go into the build, so nothing from `assets/download/` can get in.
 
 ## Move around
