@@ -1,0 +1,21 @@
+# The database for work on the server: npm run db
+# Only this computer reaches it, so its password is no secret.
+name: berriane-dev
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: berriane
+      POSTGRES_PASSWORD: berriane
+      POSTGRES_DB: berriane
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "berriane"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  database:

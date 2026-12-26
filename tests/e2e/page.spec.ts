@@ -111,7 +111,16 @@ test("reaches every button with the Tab key, and gives the keyboard back", async
       }),
     );
   }
-  for (const name of ["Overview", "Places", "Map", "How sure?", "Settings", "About", "Old minaret"])
+  for (const name of [
+    "Overview",
+    "Places",
+    "Map",
+    "How sure?",
+    "Settings",
+    "About",
+    "Account",
+    "Old minaret",
+  ])
     expect([...names], name).toContain(name);
   const settings = page.getByRole("button", { name: "Settings" });
   await settings.focus();

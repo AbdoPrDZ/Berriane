@@ -19,6 +19,9 @@ function versions() {
   );
 }
 
+/** The town, signing in, and the dashboard. Each loads only what it needs. */
+const PAGES = ["index.html", "account/index.html", "dashboard/index.html"];
+
 export default defineConfig(({ command, isPreview }) => ({
   // The build also works in a folder of a web server.
   base: "./",
@@ -27,7 +30,7 @@ export default defineConfig(({ command, isPreview }) => ({
   plugins: [react()],
   // Otherwise Vite looks for programs in every web page under assets/download/.
   optimizeDeps: {
-    entries: ["index.html"],
+    entries: PAGES,
     // Known from the start, so nothing is bundled again while a page loads.
     include: [
       "react",
@@ -39,8 +42,13 @@ export default defineConfig(({ command, isPreview }) => ({
       "zustand",
     ],
   },
-  server: { watch: { ignored: ["**/assets/download/**"] } },
+  server: {
+    watch: { ignored: ["**/assets/download/**"] },
+    // The accounts: npm run server
+    proxy: { "/api": "http://127.0.0.1:8787" },
+  },
   build: {
+    rolldownOptions: { input: PAGES },
     // "assets" is taken by the files of public/assets/.
     assetsDir: "app",
     // A picture inside a program could not be seen by check:sources.

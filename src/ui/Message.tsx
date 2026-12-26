@@ -10,6 +10,11 @@ const TEXTS = {
     fr: "La ville n’a pas pu être chargée. Vérifiez la connexion, puis rechargez la page.",
     en: "The town could not be loaded. Check the connection, then load the page again.",
   },
+  page: {
+    ar: "تعذر تحميل الصفحة. تحقق من الاتصال ثم أعد تحميلها.",
+    fr: "La page n’a pas pu être chargée. Vérifiez la connexion, puis rechargez-la.",
+    en: "The page could not be loaded. Check the connection, then load it again.",
+  },
 };
 
 export function Message({ about }: { about: keyof typeof TEXTS }) {
@@ -25,7 +30,7 @@ export function Message({ about }: { about: keyof typeof TEXTS }) {
       <p lang="en" dir="ltr">
         {texts.en}
       </p>
-      {about === "failed" && (
+      {about !== "no-webgl" && (
         <button type="button" onClick={() => location.reload()}>
           <span lang="ar">إعادة التحميل</span> · <span lang="fr">Recharger</span> · Reload
         </button>

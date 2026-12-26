@@ -2,8 +2,12 @@ import { create } from "zustand";
 import type { TextFile } from "../data/schemas.ts";
 import type { Language } from "./languages.ts";
 
-type Words = Record<keyof (typeof import("../../data/texts/en.json"))["ui"], string>;
-export type Texts = Omit<TextFile, "ui"> & { ui: Words };
+type English = typeof import("../../data/texts/en.json");
+type Words<Part extends "ui" | "account"> = Record<keyof English[Part], string>;
+export type Texts = Omit<TextFile, "ui" | "account"> & {
+  ui: Words<"ui">;
+  account: Words<"account">;
+};
 
 /** Each language is a file of its own, so nobody loads all three. */
 const FILES: Record<Language, () => Promise<{ default: unknown }>> = {

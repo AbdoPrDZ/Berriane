@@ -27,6 +27,11 @@ export function Tools() {
       {opens("evidence")}
       {opens("settings")}
       {opens("about")}
+      {/* A page of its own. Nothing of it is loaded here. */}
+      <a href="account/">
+        <Icon name="account" />
+        <span>{words.account}</span>
+      </a>
     </div>
   );
 }

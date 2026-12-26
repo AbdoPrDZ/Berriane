@@ -151,6 +151,7 @@ export function checkData(root: string) {
     if (!all) return;
     const file = `data/texts/${LANGUAGES[i]}.json`;
     same(file, Object.keys(all.ui), Object.keys(texts[0]?.ui ?? {}));
+    same(`${file}, account`, Object.keys(all.account), Object.keys(texts[0]?.account ?? {}));
     same(
       `${file}, categories`,
       Object.keys(all.categories),

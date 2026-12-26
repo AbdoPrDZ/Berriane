@@ -9,6 +9,7 @@ const PATHS = {
   evidence: "M12 3a9 9 0 1 0 .01 0M9.2 9.3a2.9 2.9 0 1 1 4 2.7c-.8.4-1.2.9-1.2 1.9M12 17v.2",
   settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 4.8a2.2 2.2 0 1 0 .01 0M8 14.8a2.2 2.2 0 1 0 .01 0",
   about: "M12 3a9 9 0 1 0 .01 0M12 11v6M12 7.5v.2",
+  account: "M12 4.5a3.7 3.7 0 1 0 .01 0M4.5 20c.6-4 3.4-6 7.5-6s6.900 2 7.5 6",
   close: "M5 5l14 14M19 5L5 19",
 } as const;
 export type IconName = keyof typeof PATHS;

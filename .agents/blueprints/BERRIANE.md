@@ -109,7 +109,8 @@ Choices made while designing (changeable without asking):
 - **Confidence has two parts**, position and look, because many buildings have a sure place and an unknown face. See "Evidence".
 - **A place that is not known is not guessed.** The landmark appears in the search as "place not yet known", without a point on the map.
 - **Vite, React and React Three Fiber with TypeScript**, as the brief recommends. Libraries that Pr's Land also uses get its versions.
-  No server is needed.
+  No server is needed. **Superseded 2026-12-26 (user decision):** accounts get a backend, see [`COMMUNITY_BACKEND.md`](COMMUNITY_BACKEND.md).
+  The town itself still works without it.
 - **Three languages**: Arabic from right to left, French and English. The database needs all three names anyway.
 - **The owner's computer has to run it well**, so the picture has quality levels. See "Quality levels".
 - **Light is worked out in advance.** The town never moves and there are only four presets. Large shadows and the shade between houses
@@ -434,7 +435,7 @@ licence or its author allows it. A credits page is generated from the records.
 - Interiors of mosques, schools and houses, in the first version.
 - The Imam Malik mosque and the house of the Harazliya as landmarks (decisions 21 and 23).
 - Traffic, animals and people that move, apart from the visitor (decision 27).
-- Sound, accounts, saved visits.
+- Sound, saved visits. Accounts were out of scope too, until 2026-12-26: see [`COMMUNITY_BACKEND.md`](COMMUNITY_BACKEND.md).
 - Models of lost buildings, gates, towers and the wall.
 - The church of the old postcard, until a second source confirms it.
 - The dam of Ballouh and the rock engravings, unless they are located later.

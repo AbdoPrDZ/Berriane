@@ -1,0 +1,27 @@
+import { z } from "zod";
+
+const form = z.object({
+  DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\//),
+  SITE: z.url({ protocol: /^https?$/ }).transform((address) => new URL(address).origin),
+  FIREBASE_PROJECT: z
+    .string()
+    .regex(/^[a-z0-9-]*$/)
+    .default(""),
+  FIREBASE_KEY: z
+    .string()
+    .regex(/^[\w-]*$/)
+    .default(""),
+  HOST: z.string().default("127.0.0.1"),
+  PORT: z.coerce.number().int().min(1).max(65535).default(8787),
+  PROXIES: z.string().trim().default(""),
+});
+
+export type Settings = z.infer<typeof form>;
+
+export function readSettings(from: NodeJS.ProcessEnv): Settings {
+  const { data, error } = form.safeParse(from);
+  if (data) return data;
+  // Only the names: a value may hold the password of the database.
+  const names = [...new Set(error.issues.map((issue) => String(issue.path[0])))].join(", ");
+  throw new Error(`These settings are missing or wrong: ${names}. See .env.example`);
+}

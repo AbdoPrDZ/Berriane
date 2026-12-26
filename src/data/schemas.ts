@@ -182,6 +182,7 @@ export type LandmarkDatabase = z.infer<typeof landmarkDatabase>;
 /** `data/texts/<language>.json`: everything a visitor reads. All languages have the same parts in the same order. */
 export const textFile = z.strictObject({
   ui: z.record(z.string(), text),
+  account: z.record(z.string(), text),
   categories: z.record(z.string(), text),
   views: z.record(z.string(), text),
   sources: z.record(z.string(), text),

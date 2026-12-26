@@ -11,8 +11,9 @@ const withEnding = {
   message: "Write the ending of the file, such as ./place.ts.",
 };
 const onlyScripts = {
-  regex: "^(node:|(sharp|clipper2-ts|vite|vitest|@playwright/test|axe-core)(/|$))",
-  message: "This belongs to scripts/ and tests/. It does not run in the browser.",
+  regex:
+    "^(node:|(fastify|postgres|jose|sharp|clipper2-ts|vite|vitest|@playwright/test|axe-core)(/|$))",
+  message: "This belongs to server/, scripts/ and tests/. It does not run in the browser.",
 };
 const imports = (...patterns) => ({
   "@typescript-eslint/no-restricted-imports": ["error", { patterns }],
