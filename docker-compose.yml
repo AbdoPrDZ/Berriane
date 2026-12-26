@@ -1,0 +1,8 @@
+services:
+  berriane:
+    build: .
+    image: berriane:0.1.0
+    # Only this computer reaches it. Another port: BERRIANE_PORT=9000 docker compose up -d
+    ports:
+      - "127.0.0.1:${BERRIANE_PORT:-8090}:8080"
+    restart: unless-stopped

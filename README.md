@@ -24,6 +24,20 @@ subfolder. It has to be served: opened as a file, a browser does not load it.
 The first visit begins with a flight over the town. Any key ends it, and "Places" plays it again. An address can name a view, for example
 `#orbit=70,-137,135,13,60` (place, direction, tilt and distance) or `#walk=-85,-76,97,-3`, and a light: `?light=sunset`.
 
+## Run it with Docker
+
+Needs only Docker, not Node.js.
+
+```sh
+docker compose up -d --build
+```
+
+The page is then at http://localhost:8090, only on this computer. `BERRIANE_PORT=9000 docker compose up -d` takes another port (in
+PowerShell: `$env:BERRIANE_PORT=9000; docker compose up -d`). `docker compose down` stops it. After a change in the project, run the first command again.
+
+The image builds the page and checks its sources, then holds only the finished files and a small web server (`docker/nginx.conf`). `.dockerignore`
+names what may go into the build, so nothing from `assets/download/` can get in.
+
 ## Move around
 
 | Keys                  | Does                                                                        |
