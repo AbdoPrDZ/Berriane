@@ -18,6 +18,9 @@ const form = z.object({
   HOST: z.string().default("127.0.0.1"),
   PORT: z.coerce.number().int().min(1).max(65535).default(8787),
   PROXIES: z.string().trim().default(""),
+  /** Where the photographs and models of people lie, and how many gigabytes they may have. */
+  FILES: z.string().trim().min(1).default("files"),
+  FILES_LIMIT_GB: z.coerce.number().positive().default(5),
   // Only needed while there is no super administrator, so they are looked at then.
   SUPER_ADMIN_USERNAME: z.string().default(""),
   SUPER_ADMIN_PASSWORD: z.string().default(""),

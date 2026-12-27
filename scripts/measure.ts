@@ -87,7 +87,7 @@ async function open(flown: boolean): Promise<Page> {
     preset: "golden",
     flown,
   });
-  await page.goto(server.url);
+  await page.goto(`${server.url}town/`);
   await page.locator("#cover").waitFor({ state: "hidden", timeout: 60_000 });
   return page;
 }

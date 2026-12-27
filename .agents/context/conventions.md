@@ -6,7 +6,7 @@
   constructor properties.
 - Small functions with plain names, `Point` as `[x, z]`, angles in radians inside the code and in degrees in addresses and data.
 - Comments say why, in short plain sentences.
-- Modules that unit tests import must not import `src/data/load.ts` or a store: they need the browser and the build.
+- Modules that unit tests import must not import `ui/src/data/load.ts` or a store: they need the browser and the build.
 - No new package without asking the owner. What the page needs is small enough to write.
 - Random looks come from `core/chance.ts` with a seed from the place, so everything looks the same on every visit.
 

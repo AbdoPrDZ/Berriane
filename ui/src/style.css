@@ -1,0 +1,1205 @@
+#root {
+  position: fixed;
+  inset: 0;
+}
+
+main {
+  height: 100%;
+}
+
+.cover {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  display: grid;
+  place-content: safe center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--earth);
+}
+
+.cover p {
+  margin: 0;
+  max-width: 34rem;
+  line-height: 1.6;
+}
+
+.cover button {
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: 0.4rem;
+  font: inherit;
+  color: #fff;
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.cover button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The bars at the top. They leave the mouse to the picture where nothing is written. */
+
+.top {
+  position: fixed;
+  z-index: 3;
+  inset-block-start: max(0.9rem, env(safe-area-inset-top));
+  inset-inline: var(--edge);
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.top > * > *,
+.top > .bar {
+  pointer-events: auto;
+}
+
+.bar {
+  display: flex;
+  gap: 0.15rem;
+  width: max-content;
+  padding: 0.25rem;
+  border-radius: var(--round);
+  background: rgb(255 252 245 / 0.94);
+  box-shadow: var(--shade);
+}
+
+.bar :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 0;
+  border-radius: calc(var(--round) - 0.25rem);
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bar :is(button, a):hover:not(:disabled, [aria-pressed="true"], [aria-expanded="true"]) {
+  background: rgb(36 28 26 / 0.09);
+}
+
+.bar :is(button, a)[aria-pressed="true"],
+.bar :is(button, a)[aria-expanded="true"] {
+  color: #fff;
+  background: var(--ink);
+}
+
+.bar :is(button, a):disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.bar .eyes {
+  margin-inline-start: 0.35rem;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.hint {
+  width: fit-content;
+  max-width: 34rem;
+  margin: 0.5rem 0 0;
+  padding: 0.3rem 0.7rem;
+  border-radius: calc(var(--round) - 0.25rem);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  background: rgb(255 252 245 / 0.86);
+}
+
+.hint button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* On a touch screen, on the way through the streets: only the street, and one button that brings the others back. */
+
+.show-buttons {
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-inline-start: auto;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 252 245 / 0.94);
+  box-shadow: var(--shade);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.top[data-quiet="true"] .show-buttons {
+  color: #fff;
+  background: rgb(36 28 26 / 0.62);
+}
+
+.top[data-quiet="true"] :is(.modes .bar, .tools) {
+  display: none;
+}
+
+.top[data-quiet="true"] .hint {
+  margin-block-start: 0;
+}
+
+/* Whoever asks for the buttons has read it. */
+.top:has(.show-buttons[aria-expanded="true"]) .hint:not([role="alert"]) {
+  display: none;
+}
+
+:root:has(.top[data-quiet="true"]) {
+  --bar: 0rem;
+}
+
+/* The corner with the map and the light. */
+
+.low {
+  position: fixed;
+  z-index: 2;
+  inset-block-end: max(0.9rem, env(safe-area-inset-bottom));
+  inset-inline-start: var(--edge);
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.low > * {
+  pointer-events: auto;
+}
+
+.map {
+  position: relative;
+  width: 13rem;
+  height: 13rem;
+  overflow: hidden;
+  border: 3px solid var(--paper);
+  border-radius: var(--round);
+  box-shadow: var(--shade);
+}
+
+.map canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* North is up in every language, so its letter does not change sides. */
+.map b {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.5rem;
+  font-size: 0.8rem;
+  text-shadow: 0 0 3px var(--paper);
+}
+
+.map b::before {
+  content: "";
+  display: block;
+  width: 0;
+  margin: 0 auto 1px;
+  border: 0.24rem solid transparent;
+  border-block-start: 0;
+  border-block-end: 0.5rem solid var(--ink);
+}
+
+.lights {
+  display: flex;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: var(--round);
+  background: rgb(255 252 245 / 0.94);
+  box-shadow: var(--shade);
+}
+
+.lights legend {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.lights label,
+.choice label {
+  position: relative;
+  cursor: pointer;
+}
+
+.lights input,
+.choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lights span,
+.choice span {
+  display: block;
+  padding: 0.35rem 0.7rem;
+  border-radius: calc(var(--round) - 0.25rem);
+}
+
+.lights label:hover span,
+.choice label:hover span {
+  background: rgb(36 28 26 / 0.09);
+}
+
+.lights input:checked + span,
+.choice input:checked + span {
+  color: #fff;
+  background: var(--ink);
+}
+
+.lights input:focus-visible + span,
+.choice input:focus-visible + span {
+  outline: 3px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+/* The panel at the side. */
+
+.panel {
+  position: fixed;
+  z-index: 4;
+  inset-block: 4.6rem max(0.9rem, env(safe-area-inset-bottom));
+  inset-inline-end: var(--edge);
+  width: min(25rem, calc(100% - 2 * var(--edge)));
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--paper);
+  box-shadow: var(--shade);
+}
+
+/* A woven border, 31 knots high. */
+.panel::before {
+  content: "";
+  display: block;
+  height: 16px;
+  background: url("/assets/zarbiya-border.svg") center / auto 100% repeat-x;
+}
+
+.panel-text {
+  height: calc(100% - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.2rem 1.3rem 1.6rem;
+  line-height: 1.6;
+}
+
+:lang(ar) .panel-text,
+.panel-text:lang(ar) {
+  line-height: 1.8;
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(0.6rem + 16px);
+  inset-inline-end: 0.6rem;
+  display: grid;
+  place-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: #eee3cf;
+}
+
+.panel h2 {
+  margin: 0 0 0.3rem;
+  padding-inline-end: 2.2rem;
+  font: 600 1.6rem/1.25 var(--names);
+}
+
+.panel h2:lang(ar) {
+  line-height: 1.5;
+}
+
+.panel h2:focus-visible {
+  outline: 0;
+}
+
+.panel h3 {
+  margin: 1.5rem 0 0.35rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+  font: 600 1.02rem/1.4 var(--names);
+  color: var(--brick);
+}
+
+.panel p {
+  margin: 0 0 0.7rem;
+}
+
+.panel a {
+  color: var(--indigo);
+}
+
+.panel ul,
+.panel ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The spaces of this script are narrow. */
+.panel h2,
+.panel h3,
+.name-pin,
+.nearby b {
+  word-spacing: 0.16em;
+}
+
+.kind {
+  color: var(--soft-ink);
+  font-size: 0.86rem;
+}
+
+.panel .kind {
+  margin: 0;
+}
+
+.other-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.9rem;
+  color: var(--soft-ink);
+}
+
+.badges {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.9rem 0;
+}
+
+.badges div {
+  display: grid;
+  grid-template-columns: 6.4rem 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-size: 0.92rem;
+}
+
+.badges dt {
+  font-weight: 600;
+}
+
+.badges dd {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  margin: 0;
+}
+
+/* Three dots say at a glance how sure it is. The words beside them say the same. */
+.badges dd::before {
+  content: "";
+  width: 2.1rem;
+  height: 0.55rem;
+  margin-block-start: 0.5rem;
+  background: radial-gradient(circle at center, var(--brick) 0 0.24rem, transparent 0.27rem) 0 0 /
+    0.7rem 100% repeat-x;
+}
+
+.badges dd[data-level="2"]::before {
+  width: 1.4rem;
+}
+
+.badges dd[data-level="1"]::before {
+  width: 0.7rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.actions button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: calc(var(--round) - 0.25rem);
+  color: #fff;
+  background: var(--brick);
+  cursor: pointer;
+}
+
+.actions button:hover:not(:disabled) {
+  background: #7f361c;
+}
+
+.actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.panel figure {
+  margin: 0 0 1rem;
+}
+
+.panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--round) - 0.25rem);
+}
+
+.panel figcaption {
+  margin-block-start: 0.35rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--soft-ink);
+}
+
+.history li {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 0.6rem;
+  margin-block-end: 0.6rem;
+}
+
+.history b {
+  color: var(--soft-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.panel .doubts {
+  padding-inline-start: 1.5rem;
+  list-style: decimal;
+}
+
+.doubts li {
+  margin-block-end: 0.45rem;
+  padding-inline-start: 0.2rem;
+}
+
+.doubts li[aria-current="true"] {
+  border-radius: 0.3rem;
+  background: #f6dcae;
+  box-shadow: 0 0 0 0.3rem #f6dcae;
+}
+
+.sources li,
+.credits li {
+  margin-block-end: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.credits li > * {
+  display: block;
+  /* Latin names stay on the side of this language. */
+  text-align: match-parent;
+}
+
+.credits a {
+  overflow-wrap: anywhere;
+}
+
+.panel [type="search"] {
+  width: 100%;
+  margin-block-start: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--soft-ink);
+  border-radius: calc(var(--round) - 0.25rem);
+  background: #fff;
+}
+
+.panel .found {
+  margin: 0.6rem 0 0.3rem;
+  font-size: 0.86rem;
+  color: var(--soft-ink);
+}
+
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.views button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: none;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.views button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.views button:hover:not(:disabled) {
+  background: #f1e6d2;
+}
+
+.places button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 0.8rem;
+  width: calc(100% + 1.2rem);
+  margin-inline: -0.6rem;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: calc(var(--round) - 0.25rem);
+  background: none;
+  text-align: start;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.places button:hover {
+  background: #f1e6d2;
+}
+
+.places .name {
+  font-weight: 600;
+}
+
+.places .second {
+  max-width: 11rem;
+  color: var(--soft-ink);
+  text-align: end;
+}
+
+.places .kind {
+  grid-column: 1 / -1;
+}
+
+.legend li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: 0.7rem;
+  align-items: start;
+  margin-block-end: 0.7rem;
+}
+
+.legend i {
+  height: 1.3rem;
+  margin-block-start: 0.15rem;
+  border: 1px solid rgb(36 28 26 / 0.45);
+  border-radius: 0.3rem;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-block: 0.8rem;
+  cursor: pointer;
+}
+
+.switch input {
+  flex: none;
+  appearance: none;
+  width: 2.6rem;
+  height: 1.5rem;
+  margin: 0;
+  border-radius: 1rem;
+  background: radial-gradient(circle, #fff 0 0.52rem, transparent 0.56rem) 0 / 1.5rem 100% no-repeat
+    #8a7867;
+  cursor: pointer;
+}
+
+.switch input:checked {
+  background-color: var(--brick);
+  background-position-x: 100%;
+}
+
+:dir(rtl) .switch input {
+  background-position-x: 100%;
+}
+
+:dir(rtl) .switch input:checked {
+  background-position-x: 0;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice legend {
+  margin-block-end: 0.3rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.choice span {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.panel .note {
+  margin-inline-start: 3.3rem;
+  font-size: 0.86rem;
+  color: var(--soft-ink);
+}
+
+.slider {
+  display: grid;
+  gap: 0.3rem;
+  margin-block: 1rem;
+}
+
+.slider input {
+  width: 100%;
+  accent-color: var(--brick);
+}
+
+/* Names and marks over the town. src/world/Pins.tsx moves them. */
+
+.names {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.name-pin,
+.mark-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.name-pin {
+  width: max-content;
+  max-width: 11.5rem;
+  margin-top: -0.5rem;
+  padding: 0.16rem 0.55rem 0.2rem;
+  border-radius: 0.4rem;
+  font: 500 0.86rem/1.3 var(--names);
+  color: var(--ink);
+  background: rgb(255 252 245 / 0.88);
+}
+
+/* Kufic letters are hard to read when they are small. */
+.name-pin:lang(ar) {
+  font:
+    600 0.9rem/1.5 "Plex",
+    system-ui,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+}
+
+.name-pin::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 0.3rem);
+  border: 0.3rem solid transparent;
+  border-top-color: rgb(255 252 245 / 0.88);
+  border-bottom: 0;
+}
+
+.name-pin:hover,
+.name-pin:focus-visible {
+  background: #fff;
+}
+
+.name-pin[aria-current="true"] {
+  z-index: 1;
+  color: #fff;
+  background: var(--brick);
+}
+
+.name-pin[aria-current="true"]::after {
+  border-top-color: var(--brick);
+}
+
+.mark-pin {
+  position: fixed;
+  z-index: 1;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+  background: #f3b94d;
+}
+
+.mark-pin[aria-pressed="true"] {
+  color: #fff;
+  background: var(--brick);
+}
+
+/* Over the opening flight. */
+
+.skip {
+  position: fixed;
+  z-index: 3;
+  inset-block-end: max(1.4rem, env(safe-area-inset-bottom));
+  inset-inline-end: max(1.4rem, env(safe-area-inset-right));
+  min-height: 2.75rem;
+  padding: 0.5rem 1.4rem;
+  border: 0;
+  border-radius: var(--round);
+  background: rgb(255 252 245 / 0.94);
+  box-shadow: var(--shade);
+  cursor: pointer;
+}
+
+.passing {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 6rem 1.5rem max(5rem, 12vh);
+  color: #fff;
+  /* Light roofs would swallow the white letters. */
+  background: linear-gradient(transparent, rgb(36 28 26 / 0.5));
+  font: 600 clamp(1.5rem, 3.4vw, 2.6rem) / 1.4 var(--names);
+  word-spacing: 0.16em;
+  text-align: center;
+  text-shadow:
+    0 0 1.2rem rgb(36 28 26 / 0.75),
+    0 1px 3px rgb(36 28 26 / 0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s;
+}
+
+.passing[data-shown="true"] {
+  opacity: 1;
+}
+
+.nearby {
+  position: fixed;
+  z-index: 2;
+  inset-block-end: max(1.2rem, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: calc(100% - 2 * var(--edge));
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: var(--round);
+  text-align: start;
+  font-size: 0.9rem;
+  background: rgb(255 252 245 / 0.94);
+  box-shadow: var(--shade);
+  cursor: pointer;
+}
+
+.nearby b {
+  display: block;
+  font: 600 1.05rem/1.3 var(--names);
+}
+
+.nearby kbd {
+  padding: 0 0.4rem;
+  border: 1px solid var(--soft-ink);
+  border-radius: 0.25rem;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+canvas {
+  touch-action: none;
+  outline: none;
+}
+
+.stick {
+  position: fixed;
+  width: 8rem;
+  height: 8rem;
+  translate: -50% -50%;
+  border: 2px solid rgb(255 255 255 / 0.5);
+  border-radius: 50%;
+  background: rgb(36 28 26 / 0.25);
+  pointer-events: none;
+}
+
+.stick div {
+  position: absolute;
+  inset: calc(50% - 1.75rem);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.85);
+}
+
+.stick div[data-runs="true"] {
+  background: #ffd9a0;
+}
+
+.leaps {
+  position: fixed;
+  /* Under the right thumb, in every language. */
+  bottom: 5rem;
+  right: 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.leaps button {
+  width: 5rem;
+  height: 5rem;
+  border: 2px solid rgb(255 255 255 / 0.5);
+  border-radius: 50%;
+  font: inherit;
+  color: #fff;
+  background: rgb(36 28 26 / 0.7);
+  touch-action: none;
+  user-select: none;
+}
+
+.leaps button:active {
+  background: var(--ink);
+}
+
+/* Only a telephone hides some of the buttons behind another one. */
+.more-button {
+  display: none !important;
+}
+
+.more {
+  display: contents;
+}
+
+/* Where there is little room, the words of the buttons are left out. Screen readers still have them. */
+
+/* A longer bar would hide the name of the old minaret, right in the middle of the first view. */
+@media (max-width: 86rem) {
+  .tools :is(button, a) {
+    gap: 0.3rem;
+    padding-inline: 0.5rem;
+  }
+
+  .tools a span,
+  .more button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 76rem) {
+  .tools span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tools :is(button, a) {
+    padding-inline: 0.65rem;
+  }
+}
+
+/* On a telephone: how to move stands at the top, everything else in one bar at the lower edge, under the thumb. */
+@media (max-width: 46rem), (max-width: 60rem) and (max-height: 34rem) {
+  :root {
+    --bar: calc(4rem + env(safe-area-inset-bottom));
+  }
+
+  .top {
+    inset-block-start: max(0.6rem, env(safe-area-inset-top));
+    inset-inline: 0.6rem;
+    display: block;
+  }
+
+  /* Only the chosen way of moving says its name. */
+  .modes .bar button {
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .modes .bar button:not([aria-pressed="true"]) span,
+  .modes .eyes span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* It says how to move, and leaves the picture free again. */
+  .hint {
+    position: fixed;
+    inset-inline: 0.6rem;
+    inset-block-end: calc(var(--bar) + 0.9rem);
+    width: fit-content;
+    max-width: 21rem;
+    margin: 0 auto;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+    text-align: center;
+    color: #fff;
+    background: rgb(36 28 26 / 0.82);
+  }
+
+  .top[data-quiet="true"] .hint {
+    inset-block: max(0.75rem, env(safe-area-inset-top)) auto;
+    inset-inline: 0.6rem 4.2rem;
+  }
+
+  .show-buttons {
+    position: absolute;
+    inset-block-start: 0.1rem;
+    inset-inline-end: 0;
+  }
+
+  .hint:not([role="alert"]) {
+    animation: hint-away 0.6s 5s forwards;
+  }
+
+  .top:has(~ .panel) .hint {
+    display: none;
+  }
+
+  .top > .tools {
+    position: fixed;
+    inset: auto 0 0;
+    display: flex;
+    gap: 0;
+    width: auto;
+    height: var(--bar);
+    padding: 0.25rem 0.4rem env(safe-area-inset-bottom);
+    border-radius: 0;
+    background: var(--paper);
+    box-shadow: 0 -2px 14px rgb(36 28 26 / 0.22);
+  }
+
+  .tools::before {
+    content: "";
+    position: absolute;
+    inset: -6px 0 auto;
+    height: 6px;
+    background: linear-gradient(var(--brick) 2px, #47681f 2px 4px, #c6861f 4px);
+  }
+
+  .tools > :is(button, a) {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .tools .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .tools span,
+  .tools a span,
+  .more button span {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .more-button {
+    display: flex !important;
+  }
+
+  .more-button .icon {
+    stroke-width: 3.4;
+  }
+
+  .more {
+    position: absolute;
+    inset-block-end: calc(100% + 0.9rem);
+    inset-inline-end: 0.6rem;
+    display: none;
+    gap: 0.15rem;
+    min-width: 14rem;
+    padding: 0.4rem;
+    border-radius: var(--round);
+    background: var(--paper);
+    box-shadow: var(--shade);
+  }
+
+  .more[data-open="true"] {
+    display: grid;
+    animation: more 0.2s ease-out;
+  }
+
+  .more :is(button, a) {
+    gap: 0.8rem;
+    min-height: 3rem;
+    padding-inline: 0.9rem;
+    font-size: 1.02rem;
+  }
+
+  .low {
+    inset-block-end: calc(var(--bar) + 0.9rem);
+    inset-inline-start: 0.6rem;
+  }
+
+  /* The settings have them too. */
+  .low .lights {
+    display: none;
+  }
+
+  .map {
+    width: 10rem;
+    height: 10rem;
+  }
+
+  .panel {
+    inset-block: auto 0;
+    inset-inline: 0;
+    width: auto;
+    height: min(56%, 34rem);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    animation: sheet 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .panel-text {
+    padding: 1.1rem 1.1rem max(1.6rem, env(safe-area-inset-bottom));
+    font-size: 1.03rem;
+    line-height: 1.7;
+  }
+
+  .name-pin {
+    max-width: 9rem;
+    font-size: 0.86rem;
+  }
+
+  .nearby {
+    inset-block-end: calc(var(--bar) + 0.9rem);
+    width: max-content;
+    font-size: 1rem;
+  }
+
+  .nearby kbd {
+    display: none;
+  }
+
+  .leaps {
+    bottom: calc(var(--bar) + 5.5rem);
+  }
+}
+
+@keyframes hint-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes sheet {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
+@keyframes more {
+  from {
+    transform: translateY(0.6rem);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .more[data-open="true"] {
+    animation: none;
+  }
+}
+
+@media (max-height: 34rem) {
+  /* A telephone on its side. */
+  .leaps {
+    bottom: calc(var(--bar, 0rem) + 1rem);
+    grid-auto-flow: column;
+  }
+
+  .leaps button {
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 0.9rem;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .panel {
+    inset-block-start: 0.9rem;
+    inset-inline-start: auto;
+    width: min(25rem, 100%);
+    height: auto;
+  }
+}

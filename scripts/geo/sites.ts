@@ -1,8 +1,8 @@
 // The ground of the landmarks, from the database.
 
-import type { LandmarkDatabase } from "../../src/data/schemas.ts";
-import type { Point } from "../../src/core/shapes.ts";
-import type { Street } from "../../src/core/streets.ts";
+import type { LandmarkDatabase } from "../../ui/src/data/schemas.ts";
+import type { Point } from "../../ui/src/core/shapes.ts";
+import type { Street } from "../../ui/src/core/streets.ts";
 import { isIn, rectangle, streetGround, type Shape } from "./blocks.ts";
 
 export interface Site {

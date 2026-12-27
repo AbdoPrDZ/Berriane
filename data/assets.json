@@ -41,21 +41,6 @@
       "from": []
     },
     {
-      "file": "figure.glb",
-      "title": "Movements of the visitor",
-      "credits": [
-        {
-          "author": "Quaternius",
-          "source": "https://opengameart.org/content/universal-animation-library",
-          "licence": "CC0 1.0"
-        }
-      ],
-      "from": [
-        "models/visitor_movements.glb"
-      ],
-      "changes": "Only the skeleton and 7 movements. The body is made by the project"
-    },
-    {
       "file": "fonts/kufi-arabic.woff2",
       "title": "Letters kufi-arabic",
       "credits": [
@@ -95,6 +80,20 @@
       ],
       "from": [
         "fonts/Reem_Kufi_LICENSE.txt"
+      ]
+    },
+    {
+      "file": "fonts/noto-licence.txt",
+      "title": "Licence of the letters noto-licence",
+      "credits": [
+        {
+          "author": "Noto Sans Tifinagh, © 2022 The Noto Project Authors",
+          "source": "https://github.com/notofonts/tifinagh",
+          "licence": "SIL Open Font License 1.1"
+        }
+      ],
+      "from": [
+        "fonts/noto-licence.txt"
       ]
     },
     {
@@ -166,6 +165,46 @@
       "from": [
         "fonts/IBM_Plex_Sans_Arabic_LICENSE.txt"
       ]
+    },
+    {
+      "file": "fonts/tamazight-latin.woff2",
+      "title": "Letters tamazight-latin",
+      "credits": [
+        {
+          "author": "Noto Sans Tifinagh, © 2022 The Noto Project Authors",
+          "source": "https://github.com/notofonts/tifinagh",
+          "licence": "SIL Open Font License 1.1"
+        }
+      ],
+      "from": [
+        "fonts/tamazight-latin.woff2"
+      ]
+    },
+    {
+      "file": "fonts/tifinagh.woff2",
+      "title": "Letters tifinagh",
+      "credits": [
+        {
+          "author": "Noto Sans Tifinagh, © 2022 The Noto Project Authors",
+          "source": "https://github.com/notofonts/tifinagh",
+          "licence": "SIL Open Font License 1.1"
+        }
+      ],
+      "from": [
+        "fonts/tifinagh.woff2"
+      ]
+    },
+    {
+      "file": "hero.webp",
+      "title": "The town, for the home page",
+      "credits": [
+        {
+          "author": "This project",
+          "source": "This project",
+          "licence": "As the project"
+        }
+      ],
+      "from": []
     },
     {
       "file": "landmarks.json",
@@ -839,6 +878,30 @@
     {
       "file": "views.json",
       "title": "Opening flight and best views",
+      "credits": [
+        {
+          "author": "This project",
+          "source": "This project",
+          "licence": "As the project"
+        }
+      ],
+      "from": []
+    },
+    {
+      "file": "zarbiya-border.svg",
+      "title": "Border after white carpets of the M'zab",
+      "credits": [
+        {
+          "author": "This project",
+          "source": "This project",
+          "licence": "As the project"
+        }
+      ],
+      "from": []
+    },
+    {
+      "file": "zarbiya.svg",
+      "title": "Pattern after white carpets of the M'zab",
       "credits": [
         {
           "author": "This project",

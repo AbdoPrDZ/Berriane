@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { createSharpness, usualTime } from "../../src/world/sharpness.ts";
+import { createSharpness, usualTime } from "../../ui/src/world/sharpness.ts";
 
 /** A computer that needs `fixed` milliseconds for every picture and `points` more for all points. */
 const settle = (fixed: number, points: number, screen: number, sharpness = createSharpness()) => {

@@ -95,8 +95,8 @@ User decisions, 2026-12-24, given while the town is being built:
 
 26. **After one click the view follows the mouse**, without holding a button, as in Pr's Land. Escape gives the mouse back. Turning to the right
     turns the view to the right.
-27. **The visitor is the character of Pr's Land**, seen from behind, with its speeds, jumps and effects. The owner will change it later, so it
-    has its own folders and the town does not depend on it.
+27. **The visitor is a drone**, seen from behind: the one of the owner's Pr's Land, chosen on 2026-12-27 in place of its robot. The speeds, jumps and
+    effects stayed. It has its own folders, and the town does not depend on it.
 
 Choices made while designing (changeable without asking):
 
@@ -288,10 +288,10 @@ data/reference-only.json    made: content of all reference-only files, as a list
    |  npm run facts         landmarks, views and credits for the page
    |  npm run assets        shrink surfaces and photographs, letters, movements
    v
-public/assets/              what the browser loads
+ui/public/assets/              what the browser loads
 ```
 
-| File in `public/assets/` | Holds |
+| File in `ui/public/assets/` | Holds |
 |---|---|
 | `terrain.bin` | Ground heights and material weights, finer around the ksar and its grove, with the wadi beds cut in |
 | `buildings.bin` | Houses of the ksar: plot, neighbours, heights, evidence |
@@ -302,7 +302,6 @@ public/assets/              what the browser loads
 | `landmarks.json` | Made from the database: names, positions in metres, confidence, sources, the views from above and from the street. The texts are part of the page, one file for each language |
 | `views.json` | The opening flight and the best views, made from `data/views.json` |
 | `textures/`, `photos/`, `fonts/` | Surfaces, photographs beside the landmarks, letters with their licences |
-| `figure.glb` | Skeleton and movements of the visitor. The body is made by the page |
 | `credits.json` | Credits of everything that needs one |
 
 A record of the database, shortened:
@@ -320,18 +319,18 @@ The database is in English. What visitors read is in `data/texts/`, in three lan
 
 | Folder | Responsibility |
 |---|---|
-| `src/core/` | Calculations without React and Three.js: coordinates, ground, shapes, walking, sun. Used by the scripts, the application and the tests |
-| `src/data/` | Loads and checks the files above |
-| `src/world/terrain/`, `architecture/`, `vegetation/` | Shapes and materials. They know nothing about the interface |
-| `src/world/landmarks/` | One module per landmark, chosen by its id |
-| `src/world/signs/` | Boards: signs for lost places, direction boards, names on buildings |
-| `src/lighting/` | Sun, sky, light of the surroundings, haze, presets, shadows |
-| `src/player/` | How the visitor moves: speeds, jumps, slides, the camera behind them. Calculations, without React and Three.js |
-| `src/world/visitor/` | The body of the visitor, how it moves its limbs, and the light around it. Loaded when somebody walks |
-| `src/camera/` | Orbit, flight, keys, mouse and fingers, transitions, the opening flight |
-| `src/store/` | What is open, the settings, the language, the way of moving |
-| `src/ui/` | Panels, search, small map, settings, evidence view |
-| `src/dev/` | Comparison with photographs, measurements. Not part of the published build |
+| `ui/src/core/` | Calculations without React and Three.js: coordinates, ground, shapes, walking, sun. Used by the scripts, the application and the tests |
+| `ui/src/data/` | Loads and checks the files above |
+| `ui/src/world/terrain/`, `architecture/`, `vegetation/` | Shapes and materials. They know nothing about the interface |
+| `ui/src/world/landmarks/` | One module per landmark, chosen by its id |
+| `ui/src/world/signs/` | Boards: signs for lost places, direction boards, names on buildings |
+| `ui/src/lighting/` | Sun, sky, light of the surroundings, haze, presets, shadows |
+| `ui/src/player/` | How the visitor moves: speeds, jumps, slides, the camera behind them. Calculations, without React and Three.js |
+| `ui/src/world/visitor/` | The drone, made in code: its shape, how it hangs and leans in the air, and the light around it. Loaded when somebody walks |
+| `ui/src/camera/` | Orbit, flight, keys, mouse and fingers, transitions, the opening flight |
+| `ui/src/store/` | What is open, the settings, the language, the way of moving |
+| `ui/src/ui/` | Panels, search, small map, settings, evidence view |
+| `ui/src/dev/` | Comparison with photographs, measurements. Not part of the published build |
 | `scripts/` | Prepare the data, check and measure. Never run in the browser |
 
 ### Moving around
@@ -340,6 +339,8 @@ The database is in English. What visitors read is in `data/texts/`, in three lan
   that always works.
 - **Walking** is seen from behind the visitor, or through their own eyes at 1.7 m (key V). Addresses that begin with `#walk=` open through
   the own eyes, because they are used to compare with photographs.
+- **The drone** hangs 1.18 m over the place where a visitor would have their feet (`flight.ts`). What it can pass is decided for those feet, not for its shape.
+- **On a touch screen only the street is seen while walking**, with one button that brings the bars back.
 - **Speeds are those of Pr's Land**: 6.2, 8.6, 21 and 30 metres a second. They are faster than people, because the town is large. Up to three jumps
   follow each other.
 - **Walls block however high somebody jumps.** Nobody gets onto the houses, into courtyards or among graves: the old cemetery

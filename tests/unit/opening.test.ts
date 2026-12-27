@@ -1,23 +1,23 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { NOTHING } from "../../src/camera/keys.ts";
-import { Mover } from "../../src/camera/move.ts";
-import { endingIn, Flight } from "../../src/camera/opening.ts";
-import { lowered, WIDE, type Vec } from "../../src/camera/orbit.ts";
-import { poseOf, type Pose } from "../../src/camera/pose.ts";
-import { build, groundHeights, shadeTrees, type Heights } from "../../src/core/shade.ts";
-import { PALMS } from "../../src/core/plants.ts";
-import { landmarkFile, viewFile, viewList } from "../../src/data/schemas.ts";
+import { NOTHING } from "../../ui/src/camera/keys.ts";
+import { Mover } from "../../ui/src/camera/move.ts";
+import { endingIn, Flight } from "../../ui/src/camera/opening.ts";
+import { lowered, WIDE, type Vec } from "../../ui/src/camera/orbit.ts";
+import { poseOf, type Pose } from "../../ui/src/camera/pose.ts";
+import { build, groundHeights, shadeTrees, type Heights } from "../../ui/src/core/shade.ts";
+import { PALMS } from "../../ui/src/core/plants.ts";
+import { landmarkFile, viewFile, viewList } from "../../ui/src/data/schemas.ts";
 import { makeViews } from "../../scripts/geo/views.ts";
-import { drawHouses } from "../../src/world/architecture/ksar/draw.ts";
-import { drawSimple } from "../../src/world/architecture/town/simple.ts";
-import { drawLandmarks } from "../../src/world/landmarks/draw.ts";
-import { drawGardens } from "../../src/world/vegetation/gardens.ts";
+import { drawHouses } from "../../ui/src/world/architecture/ksar/draw.ts";
+import { drawSimple } from "../../ui/src/world/architecture/town/simple.ts";
+import { drawLandmarks } from "../../ui/src/world/landmarks/draw.ts";
+import { drawGardens } from "../../ui/src/world/vegetation/gardens.ts";
 import { ground, grove, houses, outside, town } from "../support/town.ts";
 
 const json = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"));
-const views = viewFile.parse(json("public/assets/views.json"));
-const { landmarks } = landmarkFile.parse(json("public/assets/landmarks.json"));
+const views = viewFile.parse(json("ui/public/assets/views.json"));
+const { landmarks } = landmarkFile.parse(json("ui/public/assets/landmarks.json"));
 const land = (x: number, z: number) => ground.at(x, z);
 
 /** The highest thing at each square metre of the whole valley: ground, houses, landmarks, garden walls and crowns. */

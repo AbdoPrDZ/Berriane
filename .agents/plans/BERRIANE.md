@@ -48,12 +48,12 @@ There is no physics engine and no style framework. Walking needs only walls and 
 
 | Thing | Name |
 |---|---|
-| Calculations without React and Three.js, used by scripts, application and tests | `src/core/` |
+| Calculations without React and Three.js, used by scripts, application and tests | `ui/src/core/` |
 | The rest of the application | The folders of the [blueprint](../blueprints/BERRIANE.md#parts-of-the-application) |
-| A landmark | `src/world/landmarks/<id>.ts`, or a folder with this name. The id is the one in the database |
+| A landmark | `ui/src/world/landmarks/<id>.ts`, or a folder with this name. The id is the one in the database |
 | Hand-written data | `data/landmarks.json`, `data/corrections.json`, `data/open-land.json`, `data/photos.json`, `data/assets.json`, `data/texts/<language>.json` |
 | List of the content of all reference-only files | `data/reference-only.json`, made by `check:sources -- --update` |
-| Made data, kept in Git so a clean copy runs without the downloads | `public/assets/`, the files of the [blueprint](../blueprints/BERRIANE.md#from-the-sources-to-the-application) |
+| Made data, kept in Git so a clean copy runs without the downloads | `ui/public/assets/`, the files of the [blueprint](../blueprints/BERRIANE.md#from-the-sources-to-the-application) |
 | Commands | `npm run dev`, `build`, `preview`, `typecheck`, `lint`, `format:check`, `test`, `test:e2e`, `test:firefox`, `geo`, `facts`, `assets`, `photos`, `check:data`, `check:sources`, `measure` |
 | Developer pages | `/dev/map`, `/dev/compare`, `/dev/landmark?id=<id>` |
 | Quality levels | `base`, `high` |
@@ -95,16 +95,16 @@ How the base level spends its budget at first:
 
 Needs: the owner's approval of the four packages.
 
-Files: `.gitignore`, `package.json`, `vite.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `.prettierrc.json`, `vitest.config.ts`, `playwright.config.ts`, `index.html`, `src/main.tsx`, `src/App.tsx`, `src/ui/`, `src/world/World.tsx`, `src/data/schemas.ts`, `data/assets.json`, `data/reference-only.json`, `scripts/check-sources.ts`, `scripts/measure.ts`, `scripts/lib/browser.ts`, `scripts/lib/listen.ts`, `scripts/lib/sources.ts`, `.gitattributes`, `README.md`.
+Files: `.gitignore`, `package.json`, `ui/vite.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `.prettierrc.json`, `vitest.config.ts`, `playwright.config.ts`, `ui/index.html`, `ui/src/main.tsx`, `ui/src/App.tsx`, `ui/src/ui/`, `ui/src/world/World.tsx`, `ui/src/data/schemas.ts`, `data/assets.json`, `data/reference-only.json`, `scripts/check-sources.ts`, `scripts/measure.ts`, `scripts/lib/browser.ts`, `scripts/lib/listen.ts`, `scripts/lib/sources.ts`, `.gitattributes`, `README.md`.
 
 - 1.1 Write `.gitignore` before anything else: `assets/download/`, `node_modules/`, builds, test output, environment files. Then run `git init`, without a commit.
 - 1.2 Install the pinned versions, and prove the set with a build.
-- 1.3 Set up strict TypeScript, formatting and linting. A lint rule keeps React and Three.js out of `src/core/`.
+- 1.3 Set up strict TypeScript, formatting and linting. A lint rule keeps React and Three.js out of `ui/src/core/`.
 - 1.4 Show an empty 3D scene, with a loading state, and a clear message where the browser has no WebGL 2.
-- 1.5 Write `check:sources`. It fails when a download whose line in the index does not say "May ship" is in `public/` or in the build, compared by content, and when a file in `public/assets/` has no record with source and licence in `data/assets.json`, or when the record says it was made from such a download. It compares with the list in `data/reference-only.json`, so it also works in a copy without the downloads.
+- 1.5 Write `check:sources`. It fails when a download whose line in the index does not say "May ship" is in `ui/public/` or in the build, compared by content, and when a file in `ui/public/assets/` has no record with source and licence in `data/assets.json`, or when the record says it was made from such a download. It compares with the list in `data/reference-only.json`, so it also works in a copy without the downloads.
 - 1.6 Write `measure`. It opens the build in a real browser and records the time of the graphics card, draw calls, triangles and download. The idea and the browser part come from Pr's Land.
 
-Tests: a first unit test passes; the page opens without an error in the console; `check:sources` finds a reference picture that was put into `public/` on purpose; `check:sources` finds a file without a record; both checks work without `assets/download/`.
+Tests: a first unit test passes; the page opens without an error in the console; `check:sources` finds a reference picture that was put into `ui/public/` on purpose; `check:sources` finds a file without a record; both checks work without `assets/download/`.
 
 Done when: every command of the naming table that exists so far passes on a clean copy, and `measure` prints the numbers of the empty scene.
 
@@ -112,7 +112,7 @@ Done when: every command of the naming table that exists so far passes on a clea
 
 Needs: 1.
 
-Files: `src/core/place.ts`, `src/core/ground.ts`, `src/core/streets.ts`, `scripts/geo.ts`, `scripts/geo/terrain.ts`, `scripts/geo/streets.ts`, `scripts/check-data.ts`, `src/data/schemas.ts`, `data/corrections.json`, `src/dev/map/`, `public/assets/terrain.bin`, `public/assets/streets.json`.
+Files: `ui/src/core/place.ts`, `ui/src/core/ground.ts`, `ui/src/core/streets.ts`, `scripts/geo.ts`, `scripts/geo/terrain.ts`, `scripts/geo/streets.ts`, `scripts/check-data.ts`, `ui/src/data/schemas.ts`, `data/corrections.json`, `ui/src/dev/map/`, `ui/public/assets/terrain.bin`, `ui/public/assets/streets.json`.
 
 - 2.1 Convert degrees to metres and back in one place, with the origin of the blueprint.
 - 2.2 Write the schemas of all data files, and `check:data`: every file fits its schema, ids are unique, sources exist, places lie inside the study area. Missing reference pictures are an error where `assets/download/` exists, and only a note where it does not.
@@ -131,7 +131,7 @@ Done when: on `/dev/map` the streets lie on those of the official plan within th
 
 Needs: 2.
 
-Files: `src/world/terrain/`, `src/world/materials/`, `src/lighting/`, `src/core/sun.ts`, `src/camera/orbit.ts`, `src/data/load.ts`, `src/store/`, `scripts/assets.ts`, `scripts/lib/textures.ts`.
+Files: `ui/src/world/terrain/`, `ui/src/world/materials/`, `ui/src/lighting/`, `ui/src/core/sun.ts`, `ui/src/camera/orbit.ts`, `ui/src/data/load.ts`, `ui/src/store/`, `scripts/assets.ts`, `scripts/lib/textures.ts`.
 
 - 3.1 Collect free textures (CC0): stony soil, gravel, rock, sand, earth render, lime render, rubble stone, paving, wood, metal. Save them in `assets/download/` with their index lines. Pr's Land already has some.
 - 3.2 Pack them into one small set for the browser, with their records in `data/assets.json`.
@@ -149,7 +149,7 @@ Done when: the hill, the valleys around it and the plateau are recognisable from
 
 Needs: 3.
 
-Files: `data/photos.json`, `src/core/camera-fit.ts`, `scripts/photos.ts`, `src/dev/compare/`.
+Files: `data/photos.json`, `ui/src/core/camera-fit.ts`, `scripts/photos.ts`, `ui/src/dev/compare/`.
 
 - 4.1 Choose the photographs: the panoramas of 2018, 1934 and 1885, the roof of the Barbora mosque, the view with both minarets, the OPVM panorama and close picture, the view from the Ben Zeaker cemetery, the view from the prayer terrace of Sheikh Ammi Amer, and the market square of 2011. The panoramas of 1934 and 1885 serve only for the hill and the old minaret.
 - 4.2 Mark known points in each one: corners, minarets, hills, edges that exist in the data.
@@ -170,7 +170,7 @@ Done when: every chosen photograph has a result, fitted or "for looking only", a
 
 Needs: 2, 4.
 
-Files: `scripts/geo/blocks.ts`, `scripts/geo/plots.ts`, `scripts/geo/heights.ts`, `src/core/shapes.ts`, `data/open-land.json`, `src/world/architecture/`, `public/assets/buildings.bin`.
+Files: `scripts/geo/blocks.ts`, `scripts/geo/plots.ts`, `scripts/geo/heights.ts`, `ui/src/core/shapes.ts`, `data/open-land.json`, `ui/src/world/architecture/`, `ui/public/assets/buildings.bin`.
 
 - 5.1 Shift the outlines to fit the streets, measured again and separately for the ksar and the town.
 - 5.2 Record the open land of the ksar: cemeteries, gardens, squares, rock, school grounds. Each with its source and confidence.
@@ -190,7 +190,7 @@ Done when: the roofs of the front row and the slope at the eastern edge are with
 
 Needs: 4, 5. **The look of the whole project is proved here, before it is repeated a thousand times.**
 
-Files: `src/world/landmarks/old-minaret.ts`, `src/world/landmarks/barbora-mosque.ts`, `src/world/landmarks/registry.ts`, `src/world/materials/`, `src/core/shade.ts`, `src/lighting/`, `src/dev/landmark/`.
+Files: `ui/src/world/landmarks/old-minaret.ts`, `ui/src/world/landmarks/barbora-mosque.ts`, `ui/src/world/landmarks/registry.ts`, `ui/src/world/materials/`, `ui/src/core/shade.ts`, `ui/src/lighting/`, `ui/src/dev/landmark/`.
 
 - 6.1 Make the surface of rendered walls: hand-made unevenness, fine cracks, stains, a darker foot, stone showing through, and no pattern that repeats visibly.
 - 6.2 Define what a landmark module gives: shape in up to three levels of detail, walls for walking, its marks for uncertain parts, its views. `/dev/landmark` shows one alone.
@@ -208,7 +208,7 @@ Done when: the outline of the minaret is within the limit over every fitted phot
 
 Needs: 6.
 
-Files: `src/world/landmarks/old-souk.ts`, `market-street.ts`, `el-feth-old.ts`, `lalla-sahla.ts`, `rampart-houses.ts`, `old-cemetery.ts`, `ben-zeaker-cemetery.ts`, `sidi-smahi-mosque.ts`, `sheikh-amer-shrine.ts`, all in `src/world/landmarks/`.
+Files: `ui/src/world/landmarks/old-souk.ts`, `market-street.ts`, `el-feth-old.ts`, `lalla-sahla.ts`, `rampart-houses.ts`, `old-cemetery.ts`, `ben-zeaker-cemetery.ts`, `sidi-smahi-mosque.ts`, `sheikh-amer-shrine.ts`, all in `ui/src/world/landmarks/`.
 
 - 7.1 Old souk and market street: the paved square with arcades on both long sides, the four arches and four windows in the west, the narrow street with coloured shutters. The eastern end is known from old pictures only, so it stays plain and marked until a present-day picture is found.
 - 7.2 Old El Feth school: bare stone on the slope, the deep dark entrance, small white windows, buttresses, retaining wall. Its measured rectangle goes into the database first.
@@ -227,7 +227,7 @@ Done when: each landmark with a photograph is recognised next to it on `/dev/lan
 
 Needs: 5, 7.
 
-Files: `src/world/streets/`, `src/core/walk.ts`, `src/core/walls.ts`, `src/camera/`, `src/player/`, `src/world/visitor/`.
+Files: `ui/src/world/streets/`, `ui/src/core/walk.ts`, `ui/src/core/walls.ts`, `ui/src/camera/`, `ui/src/player/`, `ui/src/world/visitor/`.
 
 - 8.1 Pave the streets: squared stone with a middle gutter in the market street, simpler paving and earth elsewhere, as the photographs show.
 - 8.2 Put steps where an alley is too steep to walk, and mark them as an approximation.
@@ -245,7 +245,7 @@ Done when: somebody can walk from the souk to the Barbora mosque, to the old El 
 
 Needs: 6, 8.
 
-Files: `src/world/architecture/ksar/`, `src/data/worker.ts`, `src/core/shade.ts` and `src/lighting/` (from phase 6).
+Files: `ui/src/world/architecture/ksar/`, `ui/src/data/worker.ts`, `ui/src/core/shade.ts` and `ui/src/lighting/` (from phase 6).
 
 - 9.1 Write the rules of a ksar house as a calculation that can be tested: levels, door, openings, parapet, terrace, opening to the sky, spouts, colour, weathering. The rules and their sources are in the [blueprint](../blueprints/BERRIANE.md#houses).
 - 9.2 Keep to the look of decision 20: earth render, doors and shutters as in the photographs, no bare block, cables or air conditioners.
@@ -266,7 +266,7 @@ Done when: the view from the old souk, one alley and the panorama of 2018 hold b
 
 Needs: 9.
 
-Files: `scripts/geo/grove.ts`, `src/world/vegetation/`, `public/assets/plants.bin`.
+Files: `scripts/geo/grove.ts`, `ui/src/world/vegetation/`, `ui/public/assets/plants.bin`.
 
 - 10.1 Take the band of the groves and its density from the free satellite picture, and check it by eye against the aerial view.
 - 10.2 Make about six date palms of our own with different heights and crowns, simpler ones for the middle distance, and flat pictures for far away.
@@ -282,7 +282,7 @@ Done when: the edge between grove and ksar lies within the limit of the skyline 
 
 Needs: 9.
 
-Files: `src/world/architecture/town/`, `src/world/architecture/Quarters.tsx`, `src/world/streets/road.ts`, `src/world/landmarks/daira.ts`, `src/core/horizon.ts`, `scripts/geo/quarters.ts`, `data/quarters.json`.
+Files: `ui/src/world/architecture/town/`, `ui/src/world/architecture/Quarters.tsx`, `ui/src/world/streets/road.ts`, `ui/src/world/landmarks/daira.ts`, `ui/src/core/horizon.ts`, `scripts/geo/quarters.ts`, `data/quarters.json`.
 
 - 11.1 Clean the outlines outside the ksar: shift, double ones, those on a street. Everything left out is listed with its reason.
 - 11.2 Set the zones: street fronts about 1 km around the ksar and 150 m around every landmark further out, simple houses in the rest. The zone is part of the data of each house, so it can be raised later.
@@ -300,7 +300,7 @@ Done when: the main road is recognised beside the picture of 2016, and the overv
 
 Needs: 7, 11.
 
-Files: `taqeblit-mosque.ts`, `kaf-hamouda-mosque.ts`, `boukhari-mosque.ts`, `sheikh-amer-central-mosque.ts`, `el-feth-new.ts`, `mouloud-kacem-school.ts`, `emir-abdelkader-school.ts`, `town-hall.ts`, `wedding-hall.ts` and their parts (`kaf-hamouda-minaret.ts`, `kaf-hamouda-porch.ts`, `taqeblit-porch.ts`, `taqeblit-paints.ts`, `el-feth-arcade.ts`, `ben-zeaker-basin.ts`), all in `src/world/landmarks/`. Shared parts in `src/world/shapes/`: `mass.ts`, `rooms.ts`, `panes.ts`, `climber.ts`. `terraces` in `data/corrections.json`.
+Files: `taqeblit-mosque.ts`, `kaf-hamouda-mosque.ts`, `boukhari-mosque.ts`, `sheikh-amer-central-mosque.ts`, `el-feth-new.ts`, `mouloud-kacem-school.ts`, `emir-abdelkader-school.ts`, `town-hall.ts`, `wedding-hall.ts` and their parts (`kaf-hamouda-minaret.ts`, `kaf-hamouda-porch.ts`, `taqeblit-porch.ts`, `taqeblit-paints.ts`, `el-feth-arcade.ts`, `ben-zeaker-basin.ts`), all in `ui/src/world/landmarks/`. Shared parts in `ui/src/world/shapes/`: `mass.ts`, `rooms.ts`, `panes.ts`, `climber.ts`. `terraces` in `data/corrections.json`.
 
 - 12.1 Write the measured rectangles of the buildings without a good outline into the database.
 - 12.2 Kaf Hamouda mosque: slim, sharp-edged minaret with many small openings, porch with twisted columns, long front, court with arcades.
@@ -324,7 +324,7 @@ Done when: every landmark of the database with a place has its model or its sign
 
 Needs: 8, 12. 13.1 to 13.3 may start after phase 7.
 
-Files: `src/ui/`, `src/world/signs/`, `data/texts/en.json`, `data/texts/fr.json`, `data/texts/ar.json`, `scripts/geo/landmarks.ts`, `public/assets/landmarks.json`, `public/assets/credits.json`.
+Files: `ui/src/ui/`, `ui/src/world/signs/`, `data/texts/en.json`, `data/texts/fr.json`, `data/texts/ar.json`, `scripts/geo/landmarks.ts`, `ui/public/assets/landmarks.json`, `ui/public/assets/credits.json`.
 
 - 13.1 Write the texts of the interface and the landmarks in Arabic, French and English. Short, neutral, each fact with its source, no labels for communities. Free fonts that carry Arabic well are saved with their licence.
 - 13.2 Make `landmarks.json` for the browser from the database, without the paths of reference pictures. Photographs appear only where the licence allows it.
@@ -345,7 +345,7 @@ Done when: a visitor can find, reach and read every landmark in each language wi
 
 Needs: 10, 13.
 
-Files: `src/camera/opening.ts`, `public/assets/views.json`, `src/lighting/`, `src/world/finish/`, `src/data/load.ts`.
+Files: `ui/src/camera/opening.ts`, `ui/public/assets/views.json`, `ui/src/lighting/`, `ui/src/world/finish/`, `ui/src/data/load.ts`.
 
 - 14.1 Set the camera views: one for each landmark, and the views that show the town best.
 - 14.2 Make the opening flight: plateau, palm band, ksar, old minaret in golden light. Any key skips it, and with less movement there is a still view.
@@ -361,7 +361,7 @@ Done when: the opening flight runs on the owner's computer within the limits of 
 
 Needs: 14.
 
-Files: `tests/e2e/`, `scripts/measure.ts`, `src/dev/compare/`, whatever needs correction.
+Files: `tests/e2e/`, `scripts/measure.ts`, `ui/src/dev/compare/`, whatever needs correction.
 
 - 15.1 Lay all fitted photographs over the finished town, and correct what misses its limit.
 - 15.2 Lay the official plan over the finished ksar once more.
@@ -396,7 +396,7 @@ Done when: the documents describe what exists, and the owner has the list for th
 
 - `npm run typecheck`, `lint`, `format:check`, `test`, `build`, `check:data` (from phase 2) and `check:sources` pass. `test:e2e` passes when the page changed.
 - From phase 3 on, `npm run measure` runs at the end, with nothing else running beside it, and its numbers go into the notes.
-- Houses, palms and landmarks of every phase are added to the zones in `src/lighting/zones.ts`, so nothing new stands without its shade.
+- Houses, palms and landmarks of every phase are added to the zones in `ui/src/lighting/zones.ts`, so nothing new stands without its shade.
 - From phase 5 on, the panorama of 2018 is compared with the model, and the picture is looked at. It shows the southern half of the ksar and, behind it, Kaf Hamouda. The views with the old minaret (`from-the-grove`, `opvm-panorama`, `from-ben-zeaker`) are compared by eye.
 - Every new download has its line in `assets/download/INDEX.md`, and every published file its record in `data/assets.json`.
 - No confidence level went up without a new source.

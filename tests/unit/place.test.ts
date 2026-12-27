@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { pack, unpack, fromSteps, toSteps } from "../../src/core/pack.ts";
-import { toDegrees, toPlace } from "../../src/core/place.ts";
+import { pack, unpack, fromSteps, toSteps } from "../../ui/src/core/pack.ts";
+import { toDegrees, toPlace } from "../../ui/src/core/place.ts";
 import {
   areaOf,
   centreOf,
@@ -10,7 +10,7 @@ import {
   pointsOn,
   simplifyRing,
   type Point,
-} from "../../src/core/shapes.ts";
+} from "../../ui/src/core/shapes.ts";
 
 it("converts a place to metres and back within a centimetre", () => {
   for (const [lat, lon] of [

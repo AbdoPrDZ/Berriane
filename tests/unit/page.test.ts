@@ -5,14 +5,14 @@ import { basename, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { makeLandmarks } from "../../scripts/geo/landmarks.ts";
 import { makeCredits } from "../../scripts/lib/credits.ts";
-import { aside, besidePanel, eyeOf, LIMITS, WIDE, type Orbit } from "../../src/camera/orbit.ts";
-import { poseOf, rayOf } from "../../src/camera/pose.ts";
-import { groundAt, pick } from "../../src/core/pick.ts";
-import { PROOFS, proofNumber, proofOfLook } from "../../src/core/proof.ts";
-import { entryOf, plain, search } from "../../src/core/search.ts";
-import { centreOf, inside } from "../../src/core/shapes.ts";
-import { Paths } from "../../src/core/walk.ts";
-import { Walls } from "../../src/core/walls.ts";
+import { aside, besidePanel, eyeOf, LIMITS, WIDE, type Orbit } from "../../ui/src/camera/orbit.ts";
+import { poseOf, rayOf } from "../../ui/src/camera/pose.ts";
+import { groundAt, pick } from "../../ui/src/core/pick.ts";
+import { PROOFS, proofNumber, proofOfLook } from "../../ui/src/core/proof.ts";
+import { entryOf, plain, search } from "../../ui/src/core/search.ts";
+import { centreOf, inside } from "../../ui/src/core/shapes.ts";
+import { Paths } from "../../ui/src/core/walk.ts";
+import { Walls } from "../../ui/src/core/walls.ts";
 import {
   assetRecords,
   creditFile,
@@ -21,16 +21,16 @@ import {
   pictureList,
   referenceOnly,
   textFile,
-} from "../../src/data/schemas.ts";
-import { drawLandmarks } from "../../src/world/landmarks/draw.ts";
-import { obstaclesOf } from "../../src/world/obstacles.ts";
-import { pointOn, sizeOf } from "../../src/world/signs/board.ts";
-import { drawStands, standsOf } from "../../src/world/signs/stands.ts";
+} from "../../ui/src/data/schemas.ts";
+import { drawLandmarks } from "../../ui/src/world/landmarks/draw.ts";
+import { obstaclesOf } from "../../ui/src/world/obstacles.ts";
+import { pointOn, sizeOf } from "../../ui/src/world/signs/board.ts";
+import { drawStands, standsOf } from "../../ui/src/world/signs/stands.ts";
 import { ground, islands, ksar, outside, root, streets, town } from "../support/town.ts";
 
 const written = (path: string) => readFileSync(join(root, path), "utf8");
 const read = (path: string) => JSON.parse(written(path)) as unknown;
-const facts = landmarkFile.parse(read("public/assets/landmarks.json"));
+const facts = landmarkFile.parse(read("ui/public/assets/landmarks.json"));
 const { landmarks } = facts;
 const by = (id: string) => landmarks.find((one) => one.id === id)!;
 const land = (x: number, z: number) => ground.at(x, z);
@@ -245,25 +245,25 @@ describe("the facts for the page", () => {
       town,
       (at) => paths.isFree(at),
     );
-    expect(JSON.stringify(made)).toBe(written("public/assets/landmarks.json").trim());
+    expect(JSON.stringify(made)).toBe(written("ui/public/assets/landmarks.json").trim());
     const credits = makeCredits(assetRecords.parse(read("data/assets.json")));
-    expect(JSON.stringify(credits)).toBe(written("public/assets/credits.json").trim());
+    expect(JSON.stringify(credits)).toBe(written("ui/public/assets/credits.json").trim());
   });
 
   it("name no picture that only serves to compare", () => {
     const all =
-      written("public/assets/landmarks.json") +
+      written("ui/public/assets/landmarks.json") +
       LANGUAGES.map((language) => written(`data/texts/${language}.json`)).join("");
     const { files } = referenceOnly.parse(read("data/reference-only.json"));
     const words = ["assets/download", ...files.map(({ path }) => basename(path))];
     expect(words.filter((word) => all.includes(word))).toEqual([]);
     for (const { id } of facts.pictures)
-      expect(existsSync(join(root, `public/assets/photos/${id}.webp`)), id).toBe(true);
+      expect(existsSync(join(root, `ui/public/assets/photos/${id}.webp`)), id).toBe(true);
   });
 
   it("say who made each photograph, and each file from the works of others", () => {
     const { files } = assetRecords.parse(read("data/assets.json"));
-    const credits = creditFile.parse(read("public/assets/credits.json"));
+    const credits = creditFile.parse(read("ui/public/assets/credits.json"));
     for (const { credits: from } of files)
       for (const { author, licence, source } of from)
         if (author !== "This project") {

@@ -12,10 +12,10 @@ import {
   simplifyRing,
   type Box,
   type Point,
-} from "../../src/core/shapes.ts";
-import type { Quarter } from "../../src/core/houses.ts";
-import type { Street, StreetMap } from "../../src/core/streets.ts";
-import type { QuarterRules } from "../../src/data/schemas.ts";
+} from "../../ui/src/core/shapes.ts";
+import type { Quarter } from "../../ui/src/core/houses.ts";
+import type { Street, StreetMap } from "../../ui/src/core/streets.ts";
+import type { QuarterRules } from "../../ui/src/data/schemas.ts";
 import { areaOfShapes, common, cut, grow, join, streetGround, type Shape } from "./blocks.ts";
 import {
   boxAround,

@@ -1,10 +1,10 @@
 // The opening flight and the best views of the town, for the page. They are written by hand in data/views.json.
 
-import { WIDE, type Vec } from "../../src/camera/orbit.ts";
-import { poseOf } from "../../src/camera/pose.ts";
-import type { Ground } from "../../src/core/ground.ts";
-import { turnBetween } from "../../src/core/space.ts";
-import type { ViewList, Views } from "../../src/data/schemas.ts";
+import { WIDE, type Vec } from "../../ui/src/camera/orbit.ts";
+import { poseOf } from "../../ui/src/camera/pose.ts";
+import type { Ground } from "../../ui/src/core/ground.ts";
+import { turnBetween } from "../../ui/src/core/space.ts";
+import type { ViewList, Views } from "../../ui/src/data/schemas.ts";
 
 const RAD = Math.PI / 180;
 const round = (value: number, step = 100) => Math.round(value * step) / step;

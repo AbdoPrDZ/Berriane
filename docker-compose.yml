@@ -19,7 +19,7 @@
 #
 # Four containers:
 #   web        nginx with the finished pages. The only one with a port
-#   server     accounts
+#   server     accounts, and what people contribute
 #   postgres   the database
 #   backup     a copy of the database every day, in backups/
 # =============================================================================
@@ -69,6 +69,8 @@ services:
       # Not required here, because they may be removed once the account is there. The server checks it.
       SUPER_ADMIN_USERNAME: ${SUPER_ADMIN_USERNAME:-}
       SUPER_ADMIN_PASSWORD: ${SUPER_ADMIN_PASSWORD:-}
+      # Gigabytes for the photographs and models that people send.
+      FILES_LIMIT_GB: ${FILES_LIMIT_GB:-5}
       # nginx stands before it, in the network of Docker. Only addresses from there are believed
       # when they say who the visitor is.
       PROXIES: uniquelocal
@@ -76,6 +78,8 @@ services:
       postgres:
         # Ready, not merely started. Otherwise the server would stop and start again until it is.
         condition: service_healthy
+    volumes:
+      - files:/files
     # `outside` because it loads the public keys of Google. Nobody gets in that way: it has no port.
     networks: [outside, inside]
     read_only: true
@@ -127,4 +131,6 @@ networks:
     internal: true
 
 volumes:
+  # Photographs and models from people. The daily copy does not hold them: see "On a server" in README.md.
+  files:
   postgres:

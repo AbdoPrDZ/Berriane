@@ -34,7 +34,7 @@ test("changing the light and the quality leaves nothing behind", async ({ page, 
   test.setTimeout(240_000);
   await page.addInitScript(countDrawingThings);
   const errors = complaints(page);
-  await page.goto("/#orbit=-20,48,-20,17,17");
+  await page.goto("/town/#orbit=-20,48,-20,17,17");
   await uncovered(page);
   await page.getByRole("button", { name: "Settings" }).click();
   const panel = page.getByRole("region", { name: "Settings" });

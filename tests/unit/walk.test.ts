@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { centreOf, distance, inside, pointsOn, type Point } from "../../src/core/shapes.ts";
-import { flightsOf } from "../../src/core/stairs.ts";
-import { Paths, RADIUS, type Walker } from "../../src/core/walk.ts";
-import { Walls } from "../../src/core/walls.ts";
-import { obstaclesOf } from "../../src/world/obstacles.ts";
+import { centreOf, distance, inside, pointsOn, type Point } from "../../ui/src/core/shapes.ts";
+import { flightsOf } from "../../ui/src/core/stairs.ts";
+import { Paths, RADIUS, type Walker } from "../../ui/src/core/walk.ts";
+import { Walls } from "../../ui/src/core/walls.ts";
+import { obstaclesOf } from "../../ui/src/world/obstacles.ts";
 import { ground, ksar, open, outside, streetMap, streets, town, islands } from "../support/town.ts";
 
 const { barriers, floors } = obstaclesOf(town, outside, { streets, ring: ksar, islands });

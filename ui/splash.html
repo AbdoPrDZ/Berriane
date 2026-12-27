@@ -1,0 +1,179 @@
+<!--
+  The first thing that is seen, on the site and before the town: the sign is woven, the minaret grows, and the sun comes up behind it.
+  vite.config.ts puts it into both pages, so nothing has to be loaded for it. The drawing is that of public/icon.svg.
+-->
+<style>
+  html {
+    background: #241c1a;
+  }
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.1rem;
+    overflow: hidden;
+    text-align: center;
+    color: #f8f2e4;
+    background: radial-gradient(circle at 50% 42%, #4a2a22, #241c1a 62%);
+    transition:
+      clip-path 0.75s cubic-bezier(0.76, 0, 0.24, 1),
+      visibility 0s 0.75s;
+    clip-path: inset(0);
+  }
+  /* It goes up like a curtain. */
+  .splash[hidden] {
+    display: grid;
+    visibility: hidden;
+    pointer-events: none;
+    clip-path: inset(0 0 100% 0);
+  }
+  .splash svg {
+    width: clamp(8.5rem, 30vmin, 13rem);
+    overflow: visible;
+    filter: drop-shadow(0 1.2rem 2rem rgb(0 0 0 / 0.45));
+  }
+  .splash p {
+    margin: 0;
+    font:
+      600 clamp(1.7rem, 6vmin, 2.8rem) / 1.35 "Kufi",
+      "Plex",
+      system-ui,
+      sans-serif;
+    animation: splash-word 0.9s 1.05s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .splash p + p {
+    font:
+      600 clamp(1rem, 3.2vmin, 1.3rem) / 1.4 "Plex",
+      "Tifinagh",
+      "Ebrima",
+      system-ui,
+      sans-serif;
+    letter-spacing: 0.12em;
+    color: #f0b453;
+    animation-delay: 1.2s;
+  }
+  .splash .weave {
+    width: min(17rem, 62vw);
+    height: 16px;
+    margin-top: 0.8rem;
+    background: linear-gradient(
+      #a3182b 0 3px,
+      #47681f 3px 5px,
+      #c6861f 5px 7px,
+      #f8f2e4 7px 9px,
+      #c6861f 9px 11px,
+      #47681f 11px 13px,
+      #a3182b 13px
+    );
+    animation: splash-weave 1.7s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  }
+  .splash .ground {
+    transform-origin: 32px 32px;
+    animation: splash-ground 0.8s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+  .splash .sun {
+    animation: splash-sun 1.3s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .splash .tower {
+    animation: splash-tower 0.9s 0.35s cubic-bezier(0.2, 1.1, 0.3, 1) both;
+  }
+  .splash .thread {
+    animation: splash-thread 0.6s 0.75s cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+  .splash .thread:nth-of-type(even) {
+    animation-delay: 0.9s;
+  }
+  @keyframes splash-ground {
+    from {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.2);
+    }
+  }
+  @keyframes splash-sun {
+    from {
+      transform: translateY(34px);
+    }
+  }
+  @keyframes splash-tower {
+    from {
+      transform: translateY(44px);
+    }
+  }
+  @keyframes splash-thread {
+    from {
+      transform: translateX(-64px);
+    }
+  }
+  @keyframes splash-word {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(1.2rem);
+    }
+  }
+  @keyframes splash-weave {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    50% {
+      clip-path: inset(0);
+    }
+    100% {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+  /* For whoever wants little movement it only stands there. The page can say otherwise: see useCalm. */
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-calm="no"]) .splash,
+    html:not([data-calm="no"]) .splash * {
+      animation: none !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+    }
+  }
+</style>
+<script>
+  // What was chosen before, already now. The programs come later.
+  try {
+    var kept = JSON.parse(localStorage.getItem("berriane") || "{}");
+    if (typeof kept.calm === "boolean")
+      document.documentElement.dataset.calm = kept.calm ? "yes" : "no";
+  } catch (error) {
+    // Then the computer is asked.
+  }
+</script>
+<div
+  id="cover"
+  class="splash"
+  role="status"
+  aria-label="Loading · Chargement · جارٍ التحميل · Asali"
+>
+  <svg viewBox="2 2 60 60" aria-hidden="true">
+    <clipPath id="splash-shape">
+      <rect x="11" y="11" width="42" height="42" rx="7" transform="rotate(45 32 32)" />
+    </clipPath>
+    <g class="ground">
+      <g clip-path="url(#splash-shape)">
+        <path fill="#a3182b" d="M0 0h64v64H0z" />
+        <circle class="sun" cx="32" cy="29" r="14.5" fill="#e3a23a" />
+        <g class="tower">
+          <path
+            fill="#fffcf5"
+            d="M22.8 47 27 20.500V10.200c0-.9 1.100-1.200 1.500-.4.900 1.900 2 2.700 3.500 2.700s2.600-.8 3.500-2.700c.4-.8 1.500-.5 1.500.4v10.300L41.200 47z"
+          />
+          <path fill="#a3182b" d="M30.400 20.600a1.600 1.600 0 0 1 3.200 0v4.200h-3.200z" />
+        </g>
+        <path class="thread" fill="#47681f" d="M0 45.500h64v4H0z" />
+        <path class="thread" fill="#fffcf5" d="M0 49.500h64V51H0z" />
+        <path class="thread" fill="#e3a23a" d="M0 51h64v4H0z" />
+        <path class="thread" fill="#fffcf5" d="M0 55h64v1.500H0z" />
+      </g>
+    </g>
+  </svg>
+  <p><bdi lang="ar">آت إبرڨان</bdi></p>
+  <p><bdi>At Ibergan</bdi> · <bdi lang="ber">ⴰⵜ ⵉⴱⴻⵔⴳⴰⵏ</bdi></p>
+  <div class="weave"></div>
+</div>

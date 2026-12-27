@@ -244,3 +244,18 @@ The owner chose `assets/download/` instead of `/references`.
 - The Imam Malik mosque and the house of the Harazliya: no place found. The owner removed both from the landmarks on 2026-12-24.
 - Social networks were not searched, because they need an account. Google Earth and Google Maps were not used: their terms do not
   allow it for a model.
+
+## The name of the town (looked up 2026-12-27)
+
+| Form | Where it stands |
+|---|---|
+| بريان, Berriane | Official name, on maps and signs |
+| آت اِبرڨان, "At Ibergan" | [atmzab.net, "The correct names of the towns of Oued Mzab"](https://atmzab.net/index.php?option=com_content&view=article&id=1845&catid=30&Itemid=579), also with the remark that the ق has one more dot. [Arabic Wikipedia](https://ar.wikipedia.org/wiki/بريان): آت إبرقان |
+| ⴰⵜ ⵉⴱⴻⵔⴳⴰⵏ | [French Wikipedia](https://fr.wikipedia.org/wiki/Berriane) |
+| At Bergan, آت برڨان | OpenStreetMap, node 1035297677 (`name:kab`). The owner's first proposal |
+| ⴱⴻⵔⵔⵉⵢⴰⵏ, Berriyan | OpenStreetMap (`name:ber`): the Arabic name in other letters |
+
+"At" means "the people of". "Ibergan" are tents or cloth of camel hair, which the first inhabitants are said to have made. Others explain the name with a well,
+Bir Rayan. The sources are local and an encyclopedia. No scholarly work was looked at. "At Bergane" was not found.
+
+The site shows At Ibergan, آت إبرڨان and ⴰⵜ ⵉⴱⴻⵔⴳⴰⵏ as its name. The texts keep Berriane and بريان.

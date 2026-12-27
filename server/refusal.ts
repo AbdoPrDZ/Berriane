@@ -1,4 +1,4 @@
-import type { Refusal, Trouble } from "../src/data/account.ts";
+import type { Refusal, Trouble } from "../ui/src/data/account.ts";
 
 const STATUS: Record<Trouble, number> = {
   invalid: 400,
@@ -12,6 +12,11 @@ const STATUS: Record<Trouble, number> = {
   weak: 400,
   "last-super-admin": 409,
   wait: 429,
+  file: 400,
+  large: 413,
+  position: 422,
+  full: 507,
+  changed: 409,
   google: 503,
   failed: 500,
 };

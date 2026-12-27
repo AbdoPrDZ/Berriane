@@ -1,0 +1,84 @@
+// What everybody may see: numbers, and the names of those who want to be seen. And the messages that people write to the project.
+
+import type { z } from "zod";
+import type { Role } from "../ui/src/data/account.ts";
+import {
+  MESSAGES_AT_ONCE,
+  type findMessages,
+  type Message,
+  type PublicNumbers,
+  type sendMessage,
+} from "../ui/src/data/public.ts";
+import type { Database } from "./database.ts";
+import { Refused } from "./refusal.ts";
+
+export async function countVisit(sql: Database) {
+  await sql`insert into visits (day, count) values (current_date, 1)
+    on conflict (day) do update set count = visits.count + 1`;
+}
+
+export async function publicNumbers(sql: Database): Promise<PublicNumbers> {
+  const [[numbers], people] = await Promise.all([
+    sql<Omit<PublicNumbers, "people">[]>`select
+      (select coalesce(sum(count), 0)::int from visits) as visits,
+      (select count(distinct person)::int from contributions where status <> 'rejected') as contributors,
+      (select count(*)::int from people where role = 'auditor' and archived_at is null) as auditors,
+      (select count(*)::int from people where role = 'developer' and archived_at is null) as developers,
+      (select count(*)::int from contributions where status <> 'rejected') as received,
+      (select count(*)::int from contributions where status = 'built') as built`,
+    // Somebody without a task and without an accepted contribution could write anything into their name, so nobody would check it.
+    sql<{ name: string; role: Role; accepted: number }[]>`
+      select people.name, people.role, count(contributions.id)::int as accepted from people
+      left join contributions on contributions.person = people.id and contributions.status in ('accepted', 'built')
+      where people.public and people.archived_at is null group by people.id
+      having people.role <> 'contributor' or count(contributions.id) > 0
+      order by count(contributions.id) desc, people.created_at limit 500`,
+  ]);
+  return { ...numbers!, people: [...people] };
+}
+
+interface Row {
+  id: string;
+  words: string;
+  reach: string;
+  person_name: string | null;
+  created_at: Date;
+  done_at: Date | null;
+}
+
+export async function takeMessage(
+  sql: Database,
+  person: string | null,
+  { words, reach }: z.infer<typeof sendMessage>,
+) {
+  await sql`insert into messages (words, reach, person) values (${words}, ${reach}, ${person})`;
+}
+
+export async function listMessages(
+  sql: Database,
+  { done, page }: z.infer<typeof findMessages>,
+): Promise<{ messages: Message[]; total: number }> {
+  const rows = await sql<(Row & { total: number })[]>`
+    select messages.*, people.name as person_name, count(*) over ()::int as total from messages
+    left join people on people.id = messages.person
+    where (messages.done_at is not null) = ${done === "yes"}
+    order by messages.created_at desc, messages.id
+    limit ${MESSAGES_AT_ONCE} offset ${page * MESSAGES_AT_ONCE}`;
+  return {
+    messages: rows.map((row) => ({
+      id: row.id,
+      words: row.words,
+      reach: row.reach,
+      person: row.person_name,
+      created: row.created_at.toISOString(),
+      done: row.done_at !== null,
+    })),
+    total: rows[0]?.total ?? 0,
+  };
+}
+
+export async function markMessage(sql: Database, id: string, done: boolean) {
+  const [row] = await sql`update messages set done_at = case when ${done} then now() end
+    where id = ${id} returning id`;
+  if (!row) throw new Refused("missing");
+}

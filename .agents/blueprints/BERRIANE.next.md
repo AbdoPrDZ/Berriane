@@ -58,7 +58,7 @@ arcades that are already there; and the stair of the old minaret, because its me
 
 ## 6. The page itself
 
-- **The visitor**: the owner wants another character and other effects. Everything about it is in `src/player/` and `src/world/visitor/`.
+- **The visitor**: the owner wants another character and other effects. Everything about it is in `ui/src/player/` and `ui/src/world/visitor/`.
 - **Computers**: Safari and telephones were not tried on real devices. The level "high" was not measured on a graphics card of its own.
 - **Sound**: wind, doves, the market. Left out so far.
 - **Old times**: the ksar of 1934 or the mosque before 1958 as a second state. The photographs would allow a careful try for the mosque.

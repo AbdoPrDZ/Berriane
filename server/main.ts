@@ -4,13 +4,16 @@
 import { clean, ensureSuperAdmin } from "./accounts.ts";
 import { buildApp } from "./app.ts";
 import { connect, migrate } from "./database.ts";
+import { forgetFiles, prepare } from "./files.ts";
 import { googleReader } from "./google.ts";
 import { readSettings } from "./settings.ts";
 
 const settings = readSettings(process.env);
 const sql = connect(settings);
+const store = { folder: settings.FILES, limitGB: settings.FILES_LIMIT_GB };
 const app = buildApp({
   sql,
+  store,
   readGoogle: googleReader(settings.FIREBASE_PROJECT),
   settings,
   logger: true,
@@ -21,7 +24,11 @@ if (made.length > 0) app.log.info({ made }, "tables changed");
 // Without one nobody could give roles, so the server does not start.
 if (await ensureSuperAdmin(sql, settings)) app.log.info("the first super administrator was made");
 
-const tidy = () => clean(sql).catch(() => app.log.error("old sessions could not be removed"));
+await prepare(store);
+const tidy = () =>
+  Promise.all([clean(sql), forgetFiles(sql, store)]).catch(() =>
+    app.log.error("old sessions, links or files could not be removed"),
+  );
 await tidy();
 setInterval(() => void tidy(), 24 * 60 * 60 * 1000).unref();
 

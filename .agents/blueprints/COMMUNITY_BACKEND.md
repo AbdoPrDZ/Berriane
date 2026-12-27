@@ -21,7 +21,7 @@ account. An account adds one thing: its owner sees the status and the progress o
 ## What exists today
 
 - One page made of files, built by Vite. `docker/nginx.conf` serves it, and `docker-compose.yml` opens it only to this computer.
-- No server program, no database, no accounts. `src/store/settings.ts` keeps settings in the browser.
+- No server program, no database, no accounts. `ui/src/store/settings.ts` keeps settings in the browser.
 - Node runs the TypeScript files in `scripts/` without a compiler. Zod checks all data files.
 - The page also works in a subfolder of a web server, because its addresses are relative.
 

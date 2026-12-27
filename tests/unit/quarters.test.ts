@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { zoneRule } from "../../scripts/geo/quarters.ts";
 import { readOutlines } from "../../scripts/geo/sources.ts";
-import { packQuarters, readQuarters, type Quarter } from "../../src/core/houses.ts";
-import { toPlace } from "../../src/core/place.ts";
+import { packQuarters, readQuarters, type Quarter } from "../../ui/src/core/houses.ts";
+import { toPlace } from "../../ui/src/core/place.ts";
 import {
   areaOf,
   boxOf,
@@ -15,15 +15,15 @@ import {
   pointsOn,
   signedArea,
   type Point,
-} from "../../src/core/shapes.ts";
-import { outlineList, quarterRules } from "../../src/data/schemas.ts";
-import { ZONES } from "../../src/lighting/frames.ts";
-import { BAYS, lotsOf, VARIANTS } from "../../src/world/architecture/town/bays.ts";
-import { drawPart, GONE, tilesOf } from "../../src/world/architecture/town/tiles.ts";
-import { drawFronts } from "../../src/world/architecture/town/fronts.ts";
-import { drawSimple } from "../../src/world/architecture/town/simple.ts";
-import type { Solid } from "../../src/world/shapes/builder.ts";
-import { drawRoad, lampsOf } from "../../src/world/streets/road.ts";
+} from "../../ui/src/core/shapes.ts";
+import { outlineList, quarterRules } from "../../ui/src/data/schemas.ts";
+import { ZONES } from "../../ui/src/lighting/frames.ts";
+import { BAYS, lotsOf, VARIANTS } from "../../ui/src/world/architecture/town/bays.ts";
+import { drawPart, GONE, tilesOf } from "../../ui/src/world/architecture/town/tiles.ts";
+import { drawFronts } from "../../ui/src/world/architecture/town/fronts.ts";
+import { drawSimple } from "../../ui/src/world/architecture/town/simple.ts";
+import type { Solid } from "../../ui/src/world/shapes/builder.ts";
+import { drawRoad, lampsOf } from "../../ui/src/world/streets/road.ts";
 import {
   ground,
   grove,

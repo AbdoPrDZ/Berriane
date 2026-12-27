@@ -11,7 +11,7 @@ const bar = (page: Page) => page.getByRole("group", { name: "Ways to move" });
 
 test("flies on the first visit, until any key is pressed", async ({ page }) => {
   const errors = complaints(page);
-  await page.goto("/");
+  await page.goto("/town/");
   await uncovered(page);
   await expect(skip(page)).toBeVisible();
   await expect(bar(page)).toBeHidden();
@@ -41,7 +41,7 @@ test("flies on the first visit, until any key is pressed", async ({ page }) => {
 });
 
 test("ends with a click, which opens nothing", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/town/");
   await uncovered(page);
   await expect(skip(page)).toBeVisible();
   await page.mouse.click(640, 300);
@@ -50,7 +50,7 @@ test("ends with a click, which opens nothing", async ({ page }) => {
 });
 
 test("ends with the key of the search, which opens it", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/town/");
   await uncovered(page);
   await expect(skip(page)).toBeVisible();
   await page.keyboard.press("/");
@@ -61,11 +61,11 @@ test("does not fly for visitors who want less movement, or who ask for a place",
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/town/");
   await uncovered(page);
   await expect(bar(page)).toBeVisible();
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/#orbit=20,20,28,24,780");
+  await page.goto("/town/#orbit=20,20,28,24,780");
   await page.reload();
   await uncovered(page);
   await expect(bar(page)).toBeVisible();
@@ -83,7 +83,7 @@ for (const level of ["base", "high"])
       if (!request.url().includes("/assets/")) return;
       void request.sizes().then(({ responseBodySize }) => (sent += responseBodySize / 1024 / 1024));
     });
-    await page.goto("/");
+    await page.goto("/town/");
     await uncovered(page);
     await expect(page.locator("html[data-quiet=yes]")).toBeAttached({ timeout: 40_000 });
     const first = sent;

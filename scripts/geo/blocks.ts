@@ -12,9 +12,9 @@ import {
   unionD,
   type PathsD,
 } from "clipper2-ts";
-import { inside, type Point } from "../../src/core/shapes.ts";
-import type { Street } from "../../src/core/streets.ts";
-import type { OpenLand } from "../../src/data/schemas.ts";
+import { inside, type Point } from "../../ui/src/core/shapes.ts";
+import type { Street } from "../../ui/src/core/streets.ts";
+import type { OpenLand } from "../../ui/src/data/schemas.ts";
 
 /** Shapes may have holes. The first ring is the outside. */
 export type Shape = Point[][];

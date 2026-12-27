@@ -12,6 +12,7 @@ must be honest about what is documented and what is an approximation.
 | [`PROMPT.md`](PROMPT.md) | The owner's brief | Once, before the first work |
 | [`.agents/blueprints/BERRIANE.md`](.agents/blueprints/BERRIANE.md) | The design and the decisions | Before designing or building |
 | [`.agents/blueprints/COMMUNITY_BACKEND.md`](.agents/blueprints/COMMUNITY_BACKEND.md) | The design of accounts, server and database | Before changing them |
+| [`.agents/blueprints/COMMUNITY_CONTRIBUTIONS.md`](.agents/blueprints/COMMUNITY_CONTRIBUTIONS.md) | The design of what people send, and of the public pages | Before changing them |
 | [`.agents/blueprints/BERRIANE.research.md`](.agents/blueprints/BERRIANE.research.md) | What is known about the town, and how sure it is | Before modelling anything |
 | [`.agents/blueprints/BERRIANE.next.md`](.agents/blueprints/BERRIANE.next.md) | What the first version leaves open | Before proposing or choosing new work |
 | [`data/landmarks.json`](data/landmarks.json) | The landmark database: names, coordinates, history, pictures, confidence | Before modelling, moving or describing a landmark |
@@ -39,7 +40,8 @@ three files that share one name:
 - Commands: `/blueprint`, `/plan`, `/plan-continue`, `/plan-status`. Each is
   defined in the skill's `commands/` folder; read that file when one is used.
 
-The main trio is `BERRIANE`. Accounts, the server, the database and Docker have their own: `COMMUNITY_BACKEND`.
+The main trio is `BERRIANE`. Accounts, the server, the database and Docker have their own: `COMMUNITY_BACKEND`. What
+people send, and the home page and its neighbours: `COMMUNITY_CONTRIBUTIONS`.
 
 ## Rules
 

@@ -1,4 +1,4 @@
-import { boxOf, type Point } from "../../src/core/shapes.ts";
+import { boxOf, type Point } from "../../ui/src/core/shapes.ts";
 
 /** A picture of the map with one number for each cell. Rows run from north to south. */
 export class Raster {

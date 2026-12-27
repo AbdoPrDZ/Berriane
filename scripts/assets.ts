@@ -1,12 +1,11 @@
-// Makes the pictures of surfaces and the movements of the visitor for the browser. Needs `assets/download/`:
+// Makes the pictures of surfaces for the browser. Needs `assets/download/`:
 //   npm run assets
-//   npm run assets -- figure     only one of them: surfaces, land, figure, photos or fonts
+//   npm run assets -- photos     only one of them: surfaces, land, photos or fonts
 
 import { readFileSync } from "node:fs";
 import sharp from "sharp";
-import { pictureList } from "../src/data/schemas.ts";
-import { SIDES } from "../src/world/materials/layers.ts";
-import { onlyMovements } from "./lib/figure.ts";
+import { pictureList } from "../ui/src/data/schemas.ts";
+import { SIDES } from "../ui/src/world/materials/layers.ts";
 import { CREDITS, download, FROM, publish, readJson } from "./lib/files.ts";
 import { sizeOf } from "./lib/pictures.ts";
 import { makeSurfaces } from "./lib/textures.ts";
@@ -27,16 +26,6 @@ const PARTS = {
       credits: [CREDITS.sentinel],
       from: [FROM.sentinel],
       changes: "Made smaller and softer",
-    });
-  },
-  figure: () => {
-    const from = "models/visitor_movements.glb";
-    const names = ["idle", "walk", "jog", "sprint", "jump", "fall", "land"];
-    publish("figure.glb", onlyMovements(readFileSync(download(from)), names), {
-      title: "Movements of the visitor",
-      credits: [CREDITS.movements],
-      from: [from],
-      changes: `Only the skeleton and ${names.length} movements. The body is made by the project`,
     });
   },
   // The photographs beside the landmarks. Only those whose licence allows it: npm run check:sources

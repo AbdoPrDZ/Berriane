@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { areaOfShapes, cut, streetGround } from "../../scripts/geo/blocks.ts";
 import { terraceAt } from "../../scripts/geo/terrain.ts";
-import { toPlace } from "../../src/core/place.ts";
-import { areaOf, boxOf, centreOf, distance, inside, pointsOn } from "../../src/core/shapes.ts";
+import { toPlace } from "../../ui/src/core/place.ts";
+import { areaOf, boxOf, centreOf, distance, inside, pointsOn } from "../../ui/src/core/shapes.ts";
 import { ground, ksar, open, streets } from "../support/town.ts";
 
 const at = (lat: number, lon: number) => {

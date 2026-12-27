@@ -1,6 +1,6 @@
 // Divides the blocks into plots, one for each house, and opens passages to those that no street reaches.
 
-import { chanceOf, seedOf } from "../../src/core/chance.ts";
+import { chanceOf, seedOf } from "../../ui/src/core/chance.ts";
 import {
   areaOf,
   boxOf,
@@ -12,7 +12,7 @@ import {
   simplifyRing,
   type Box,
   type Point,
-} from "../../src/core/shapes.ts";
+} from "../../ui/src/core/shapes.ts";
 import { areaOfShapes, common, cut, grow, isIn, join, streetGround, type Shape } from "./blocks.ts";
 import { Raster } from "./raster.ts";
 

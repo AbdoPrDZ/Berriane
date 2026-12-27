@@ -3,13 +3,8 @@
 !package.json
 !package-lock.json
 !tsconfig.json
-!vite.config.ts
-!index.html
-!account
-!dashboard
 !data
 !docker
-!public
 !scripts
 !server
-!src
+!ui

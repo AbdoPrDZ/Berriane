@@ -11,22 +11,26 @@ What exists and what is still open stands in
 
 ## Run it
 
-Needs Node.js 22.18 or newer, and a browser with WebGL 2. Nothing else has to be downloaded: the town is in `public/assets/`.
+Needs Node.js 22.18 or newer, and a browser with WebGL 2. Nothing else has to be downloaded: the town is in `ui/public/assets/`.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-The finished page: `npm run build`, then `npm run preview`. The folder `dist/` works on any web server that serves files, also in a
-subfolder. It has to be served: opened as a file, a browser does not load it.
+The finished page: `npm run build`, then `npm run preview`. The folder `dist/` belongs at the top of a web server that
+gives `ui/index.html` for every address it does not know, like `docker/nginx.conf`: the site is one application, and the town is a second one.
+
+`/` is the home page, and `/town/` the town. Beside them stand `/contribute/`, `/guide/`, `/faq/`, `/about/`, `/contact/`, `/account/` and
+`/dashboard/`. After the look of the town has changed, `node scripts/hero.ts` takes the picture of the home page anew.
+`node scripts/zarbiya.ts` weaves the pattern behind the pages.
 
 The first visit begins with a flight over the town. Any key ends it, and "Places" plays it again. An address can name a view, for example
 `#orbit=70,-137,135,13,60` (place, direction, tilt and distance) or `#walk=-85,-76,97,-3`, and a light: `?light=sunset`.
 
 ## Work on the accounts
 
-Signing in (`/account/`) and the dashboard (`/dashboard/`) need the server and its database. The town does not. With Docker for the
+Signing in, the dashboard, contributing, messages and the numbers on the home page need the server and its database. The town does not. With Docker for the
 database, and `.env.local` made from `.env.local.example`:
 
 ```sh
@@ -59,7 +63,7 @@ The page is then at http://localhost:8090, only on this computer. Another port: 
 | Part       | Does                                                                                                       |
 | ---------- | ---------------------------------------------------------------------------------------------------------- |
 | `web`      | nginx with the finished pages (`docker/nginx.conf`). Leads `/api/` to the server. The only one with a port |
-| `server`   | Accounts (`server/`)                                                                                       |
+| `server`   | Accounts and contributions (`server/`)                                                                     |
 | `postgres` | The database. Its data is in a volume and survives `down`, but not `down -v`                               |
 | `backup`   | A copy of the database every day in `backups/`, the last 14 are kept. Keep some on another computer, too   |
 
@@ -92,6 +96,8 @@ The site runs like this at https://berriane.duckdns.org, on Ubuntu. nginx of the
        proxy_set_header Host $host;
        proxy_set_header X-Forwarded-For $remote_addr;
      }
+     # Photographs and 3D models. Without this line nginx takes no more than 1 MB.
+     client_max_body_size 12m;
    }
    ```
 
@@ -102,8 +108,17 @@ The site runs like this at https://berriane.duckdns.org, on Ubuntu. nginx of the
 4. In Firebase, under Authentication, Settings, Authorized domains: add `berriane.duckdns.org`.
 5. Only the ports 22, 80 and 443 have to be open.
 
-A new version: `git pull`, then the `up` command again. The tables are brought up to date at the start. Copy `backups/` to another computer
-from time to time: it holds personal data, so keep it private.
+A new version: `git pull`, then the `up` command again. The tables are brought up to date at the start.
+
+The daily copy in `backups/` holds the database, but not the photographs and models. This takes them out of their volume, too:
+
+```sh
+docker compose --env-file .env.docker cp server:/files backups/files
+```
+
+Copy `backups/` to another computer from time to time. It holds personal data, so keep it private. To bring the files back:
+`docker compose --env-file .env.docker cp backups/files/. server:/files`, then
+`docker compose --env-file .env.docker exec -u root server chown -R node:node /files`.
 
 ## Move around
 
@@ -130,7 +145,7 @@ from time to time: it holds personal data, so keep it private.
 | `npm run test:firefox`                      | The same in Firefox. Needs once `npx playwright install firefox`                                          |
 | `npm run geo`                               | Makes the ground and the streets from the collected maps. Needs `assets/download/`                        |
 | `npm run facts`                             | Makes only the landmarks and texts of the page from `data/`. Needs no downloads                           |
-| `npm run assets`                            | Makes the pictures of the surfaces and the movements of the visitor. Needs `assets/download/`             |
+| `npm run assets`                            | Makes the pictures of the surfaces, the photographs and the letters. Needs `assets/download/`             |
 | `npm run photos`                            | Finds the camera of the photographs in `data/photos.json` and measures with them                          |
 | `npm run check:data`                        | Checks the hand-written data: form, ids, sources, places                                                  |
 | `npm run check:sources`                     | Finds published files that may not be published, or that have no known source. Every build runs it too    |
@@ -147,7 +162,7 @@ assets/download/   maps, photographs, surfaces          not in Git
 data/              what people wrote and measured       in Git
       |  npm run geo, facts, assets                     on a computer, only after a change
       v
-public/assets/     the finished files, 6 MB             in Git
+ui/public/assets/     the finished files, 6 MB             in Git
       |  loaded by the page
       v
 workers            turn plots, rules and landmark modules into shapes, and work out the light
@@ -168,18 +183,18 @@ stands on: change `data/`, then `npm run geo`.
 | `terrain/Copernicus_DSM_GLO30_N32_E003.tif` | [Copernicus heights](https://registry.opendata.aws/copernicus-dem/), the 30 m tile `N32_00_E003_00`                                                                                                                                                  |
 | `satellite/sentinel2_cloudless_2016.jpg`    | [Sentinel-2 cloudless 2016](https://s2maps.eu), [this part](https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&srs=EPSG:4326&bbox=3.730,32.795,3.805,32.860&width=1400&height=1440&format=image/jpeg&styles=) |
 
-`npm run assets` needs the surfaces, photographs, letters and movements that [`data/assets.json`](data/assets.json) names, each with its source.
+`npm run assets` needs the surfaces, photographs and letters that [`data/assets.json`](data/assets.json) names, each with its source.
 
 ## Where things are
 
 | Folder             | Holds                                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------------------ |
-| `src/`             | The town, and in `src/pages/` signing in and the dashboard                                             |
-| `server/`          | The server for accounts, and its tables in `server/migrations/`                                        |
+| `ui/src/`          | The town, and in `ui/src/site/` all other pages                                                        |
+| `server/`          | The server for accounts and contributions, its tables in `server/migrations/`                          |
 | `docker/`          | nginx, the daily copies, and the database for development                                              |
 | `scripts/`         | Checks, and the preparation of the town's data                                                         |
 | `data/`            | The landmark database, the texts in three languages, and source and licence of every published file    |
-| `public/`          | What the browser loads as it is                                                                        |
+| `ui/public/`       | What the browser loads as it is                                                                        |
 | `assets/download/` | Collected photographs, maps and documents. Not in Git, because many may be looked at but not published |
 
 After a change in `assets/download/` or its `INDEX.md`, run `npm run check:sources -- --update`.
@@ -187,9 +202,10 @@ After a change in `assets/download/` or its `INDEX.md`, run `npm run check:sourc
 ## Whose work is in it
 
 - The town data comes from OpenStreetMap contributors and Microsoft and stays under the
-  [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). This also holds for the files made from it in `public/assets/`.
+  [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). This also holds for the files made from it in `ui/public/assets/`.
 - Heights: Copernicus. Colours of the land: Sentinel-2 cloudless by EOX. Surfaces: ambientCG and Poly Haven. Letters: IBM Plex Sans Arabic
-  and Reem Kufi. Photographs: their makers on Wikimedia Commons. Movements of the visitor: Quaternius.
+  and Reem Kufi. Photographs: their makers on Wikimedia Commons. The drone of the visitor: made by the owner for
+  [Pr's Land](https://github.com/AbdoPrDZ/Portfolio).
 - The complete list, with authors, sources and licences, is [`data/assets.json`](data/assets.json). The page shows it under "About".
 - Many photographs were only looked at and measured, most of all those of OPVM and atmzab.net, and the aerial view of Esri. They are not in
   the page, and `npm run check:sources` makes sure of it.

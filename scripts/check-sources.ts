@@ -22,7 +22,7 @@ if (process.argv.includes("--update")) {
 
 const { problems, notes, checked } = await checkSources({
   downloads,
-  site: join(root, "public"),
+  site: join(root, "ui/public"),
   build: join(root, "dist"),
   data,
 });

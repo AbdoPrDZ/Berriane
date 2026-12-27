@@ -1,0 +1,127 @@
+/* What all pages share: letters, colours, and how the keyboard is shown. */
+
+@font-face {
+  font-family: "Plex";
+  src: url("/assets/fonts/plex-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2212;
+}
+@font-face {
+  font-family: "Plex";
+  src: url("/assets/fonts/plex-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2212;
+}
+@font-face {
+  font-family: "Plex";
+  src: url("/assets/fonts/plex-arabic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Plex";
+  src: url("/assets/fonts/plex-arabic-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Kufi";
+  src: url("/assets/fonts/kufi-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2212;
+}
+@font-face {
+  font-family: "Kufi";
+  src: url("/assets/fonts/kufi-arabic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* Tifinagh, and the letters of Tamazight that the others do not have: ɣ, ɛ, ḍ, ẓ, ṭ, č, ǧ. Each weight is written by itself: a face for a
+   range of weights would take the place of all others. */
+@font-face {
+  font-family: "Tifinagh";
+  src: url("/assets/fonts/tifinagh.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2D30-2D7F;
+}
+@font-face {
+  font-family: "Plex";
+  src: url("/assets/fonts/tamazight-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F;
+}
+@font-face {
+  font-family: "Plex";
+  src: url("/assets/fonts/tifinagh.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2D30-2D7F;
+}
+@font-face {
+  font-family: "Plex";
+  src: url("/assets/fonts/tamazight-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F;
+}
+@font-face {
+  font-family: "Plex";
+  src: url("/assets/fonts/tifinagh.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+2D30-2D7F;
+}
+
+:root {
+  color-scheme: light;
+  --earth: #f8f2e4;
+  --ink: #241c1a;
+  --soft-ink: #65564a;
+  --paper: #fffcf5;
+  --line: rgb(51 38 26 / 0.16);
+  --brick: #a3182b;
+  --indigo: #1f5f8b;
+  --shade: 0 1px 2px rgb(51 38 26 / 0.18), 0 6px 20px rgb(51 38 26 / 0.18);
+  --round: 0.75rem;
+  --edge: max(0.9rem, env(safe-area-inset-left));
+  --names: "Kufi", "Plex", system-ui, "Segoe UI", Tahoma, sans-serif;
+  font-family: "Plex", system-ui, "Segoe UI", Tahoma, sans-serif;
+  color: var(--ink);
+  background: var(--earth);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 2px;
+}

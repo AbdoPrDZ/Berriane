@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { Server } from "node:http";
 import Fastify, {
   type FastifyError,
@@ -20,16 +21,44 @@ import {
   type Me,
   type Refusal,
   type Session,
-} from "../src/data/account.ts";
+} from "../ui/src/data/account.ts";
+import {
+  askPosition,
+  changeContribution,
+  findContributions,
+  isTeam,
+  PHOTO_LIMITS,
+  sendContribution,
+} from "../ui/src/data/contribution.ts";
+import { MODEL_LIMITS } from "../ui/src/data/glb.ts";
+import {
+  changeMessage,
+  findMessages,
+  sendMessage,
+  type PublicNumbers,
+} from "../ui/src/data/public.ts";
 import * as accounts from "./accounts.ts";
+import * as contributions from "./contributions.ts";
 import type { Database } from "./database.ts";
+import { readFile, takeFile, TYPE, type Store } from "./files.ts";
 import type { GoogleReader } from "./google.ts";
+import { Limit } from "./limit.ts";
+import { followLink } from "./position.ts";
+import * as everybody from "./public.ts";
 import { Refused } from "./refusal.ts";
 import type { Settings } from "./settings.ts";
 import { Throttle } from "./throttle.ts";
 
+declare module "fastify" {
+  interface FastifyInstance {
+    /** Counts the public numbers anew the next time. */
+    forget: () => void;
+  }
+}
+
 interface Parts {
   sql: Database;
+  store: Store;
   readGoogle: GoogleReader;
   settings: Pick<Settings, "SITE" | "PROXIES" | "FIREBASE_PROJECT" | "FIREBASE_KEY">;
   logger?: FastifyServerOptions["logger"];
@@ -45,7 +74,7 @@ const fieldsOf = (error: ZodError) => [
   ...new Set(error.issues.map((issue) => issue.path.join(".")).filter(Boolean)),
 ];
 
-export function buildApp({ sql, readGoogle, settings, logger = false }: Parts) {
+export function buildApp({ sql, store, readGoogle, settings, logger = false }: Parts) {
   const app = Fastify<Server>({
     logger,
     bodyLimit: 32 * 1024,
@@ -53,6 +82,9 @@ export function buildApp({ sql, readGoogle, settings, logger = false }: Parts) {
   });
   // Without this a form on a foreign page could send text that looks like JSON.
   app.removeContentTypeParser("text/plain");
+  app.addContentTypeParser("application/octet-stream", { parseAs: "buffer" }, (_, body, done) =>
+    done(null, body),
+  );
 
   const safe = settings.SITE.startsWith("https:");
   const cookie = safe ? "__Host-berriane" : "berriane";
@@ -83,6 +115,25 @@ export function buildApp({ sql, readGoogle, settings, logger = false }: Parts) {
     return me;
   };
 
+  const team = async (request: FastifyRequest): Promise<Me> => {
+    const me = await signedIn(request);
+    if (!isTeam(me.role)) throw new Refused("forbidden");
+    return me;
+  };
+  /** Contributing works without an account, too. */
+  const maybeSignedIn = async (request: FastifyRequest) => {
+    const secret = secretOf(request);
+    return secret ? await accounts.whoIs(sql, secret) : undefined;
+  };
+
+  const sent = new Limit();
+  /** In an hour, without and with an account. Somebody with one may send more: they are known. */
+  const MOST = { file: [40, 120], all: [10, 30], message: [5, 10], position: [30, 60] } as const;
+  const countSent = (request: FastifyRequest, me: Me | undefined, what: keyof typeof MOST) => {
+    const [few, many] = MOST[what];
+    if (me) sent.count(`${what} ${me.id}`, many);
+    else sent.count(`${what} ${request.ip}`, few);
+  };
   const names = new Throttle(5);
   const places = new Throttle(20);
 
@@ -98,6 +149,7 @@ export function buildApp({ sql, readGoogle, settings, logger = false }: Parts) {
   app.setErrorHandler((error: FastifyError, request, reply) => {
     if (error instanceof Refused) return reply.code(error.status).send(error.answer);
     const status = error.statusCode ?? 500;
+    if (status === 413) return reply.code(413).send({ error: "large" } satisfies Refusal);
     // Wrong JSON, a wrong kind of content, or too much of it.
     if (status >= 400 && status < 500)
       return reply.code(status).send({ error: "invalid" } satisfies Refusal);
@@ -156,7 +208,7 @@ export function buildApp({ sql, readGoogle, settings, logger = false }: Parts) {
   app.get("/api/me", async (request) => ({ me: await signedIn(request) }));
   app.patch("/api/me", async (request) => {
     const { id } = await signedIn(request);
-    return { me: await accounts.rename(sql, id, read(changeMe, request.body).name) };
+    return { me: await accounts.changeOwn(sql, id, read(changeMe, request.body)) };
   });
   app.post("/api/me/archive", async (request, reply) => {
     const { id } = await signedIn(request);
@@ -193,6 +245,118 @@ export function buildApp({ sql, readGoogle, settings, logger = false }: Parts) {
   app.delete("/api/links/:id", async (request, reply) => {
     const me = await admin(request);
     await accounts.takeBackLink(sql, me.id, read(byId, request.params).id);
+    return reply.code(204).send();
+  });
+
+  /** Everybody asks for these on the home page, so they are only counted once in a minute. */
+  const told: { numbers?: PublicNumbers; until: number } = { until: 0 };
+  app.decorate("forget", () => void (told.until = 0));
+  app.get("/api/public", async () => {
+    if (!told.numbers || told.until < Date.now()) {
+      told.numbers = await everybody.publicNumbers(sql);
+      told.until = Date.now() + 60_000;
+    }
+    return told.numbers;
+  });
+  app.post("/api/visit", async (request, reply) => {
+    try {
+      // A family or a village can share one address.
+      sent.count(`visit ${request.ip}`, 30);
+      await everybody.countVisit(sql);
+    } catch (error) {
+      // Not worth telling anybody.
+      if (!(error instanceof Refused)) throw error;
+    }
+    return reply.code(204).send();
+  });
+  app.post("/api/messages", async (request, reply) => {
+    const me = await maybeSignedIn(request);
+    const given = read(sendMessage, request.body);
+    if (!given.website) {
+      countSent(request, me, "message");
+      await everybody.takeMessage(sql, me?.id ?? null, given);
+    }
+    return reply.code(201).send({ ok: true });
+  });
+  app.get("/api/messages", async (request) => {
+    await admin(request);
+    return everybody.listMessages(sql, read(findMessages, request.query));
+  });
+  app.patch("/api/messages/:id", async (request, reply) => {
+    await admin(request);
+    const { id } = read(byId, request.params);
+    await everybody.markMessage(sql, id, read(changeMessage, request.body).done);
+    return reply.code(204).send();
+  });
+
+  for (const [kind, { bytes }] of [
+    ["photo", PHOTO_LIMITS],
+    ["model", MODEL_LIMITS],
+  ] as const)
+    app.post(
+      `/api/files/${kind}`,
+      {
+        bodyLimit: bytes,
+        // Before the file is read, so a flood costs little.
+        onRequest: async (request) => countSent(request, await maybeSignedIn(request), "file"),
+      },
+      async (request, reply) => {
+        if (!Buffer.isBuffer(request.body)) throw new Refused("file");
+        reply.code(201);
+        return takeFile(sql, store, kind, request.body);
+      },
+    );
+  app.get("/api/files/:id", async (request, reply) => {
+    const me = await signedIn(request);
+    const { id } = read(byId, request.params);
+    const kind = await contributions.visibleFile(sql, me, id);
+    const { stream, bytes } = await readFile(store, id, kind);
+    return (
+      reply
+        .type(TYPE[kind])
+        .header("content-length", bytes)
+        // Whatever is in it, it is never a page of ours.
+        .header("content-security-policy", "default-src 'none'; sandbox")
+        .header("x-content-type-options", "nosniff")
+        .header(
+          "content-disposition",
+          kind === "model" ? `attachment; filename="${id}.glb"` : "inline",
+        )
+        .send(stream)
+    );
+  });
+
+  app.post("/api/position", async (request) => {
+    countSent(request, await maybeSignedIn(request), "position");
+    return followLink(read(askPosition, request.body).link);
+  });
+  app.post("/api/contributions", async (request, reply) => {
+    const me = await maybeSignedIn(request);
+    const given = read(sendContribution, request.body);
+    reply.code(201);
+    // A robot is told that all is well.
+    if (given.website) return { id: randomUUID() };
+    countSent(request, me, "all");
+    return contributions.send(sql, me?.id ?? null, given);
+  });
+  app.get("/api/contributions/mine", async (request) => {
+    const { id } = await signedIn(request);
+    return { contributions: await contributions.mine(sql, id) };
+  });
+  app.get("/api/contributions", async (request) => {
+    await team(request);
+    return contributions.list(sql, read(findContributions, request.query));
+  });
+  app.patch("/api/contributions/:id", async (request) => {
+    const me = await team(request);
+    const { id } = read(byId, request.params);
+    return {
+      contribution: await contributions.change(sql, me, id, read(changeContribution, request.body)),
+    };
+  });
+  app.delete("/api/contributions/:id/files", async (request, reply) => {
+    const me = await admin(request);
+    await contributions.clear(sql, store, me.id, read(byId, request.params).id);
     return reply.code(204).send();
   });
 

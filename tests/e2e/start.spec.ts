@@ -22,7 +22,7 @@ const cover = (page: Page) => page.locator("#cover");
 
 test("shows the 3D picture without an error", async ({ page }) => {
   const errors = complaints(page);
-  await page.goto("/");
+  await page.goto("/town/");
   await uncovered(page);
   await expect(page.locator("canvas[data-engine]")).toBeVisible();
 
@@ -35,7 +35,7 @@ test("shows the 3D picture without an error", async ({ page }) => {
 
 test("changes between the four lights without an error", async ({ page }) => {
   const errors = complaints(page);
-  await page.goto("/");
+  await page.goto("/town/");
   await uncovered(page);
   const seen = new Set<string>();
   for (const [name, preset] of [
@@ -61,7 +61,7 @@ test("draws every point again as soon as nothing moves", async ({ page }) => {
     const real = window.requestAnimationFrame.bind(window);
     window.requestAnimationFrame = (draw) => real((time) => setTimeout(() => draw(time), 45));
   });
-  await page.goto("/");
+  await page.goto("/town/");
   await uncovered(page);
   await resting(page);
   await page.mouse.move(500, 300);
@@ -80,7 +80,7 @@ test.describe("on a dense screen", () => {
       const kept = JSON.parse(localStorage.getItem("berriane") ?? "{}") as object;
       localStorage.setItem("berriane", JSON.stringify({ ...kept, level: "base" }));
     });
-    await page.goto("/");
+    await page.goto("/town/");
     await uncovered(page);
     await resting(page);
     await expect.poll(() => points(page), { timeout: 10_000 }).toBeCloseTo(2, 2);
@@ -104,9 +104,9 @@ test("shows the name of the town while it loads", async ({ page }) => {
     await held;
     await route.continue();
   });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/town/", { waitUntil: "domcontentloaded" });
   await expect(cover(page)).toBeVisible();
-  await expect(cover(page)).toContainText("بريان");
+  await expect(cover(page)).toContainText("آت إبرڨان");
   await expect(page.locator("canvas[data-engine]")).toHaveCount(0);
   go();
   await uncovered(page);
@@ -114,7 +114,7 @@ test("shows the name of the town while it loads", async ({ page }) => {
 
 test("says so when the town cannot be loaded, and tries again", async ({ page }) => {
   await page.route("**/World-*.js", (route) => route.abort());
-  await page.goto("/");
+  await page.goto("/town/");
   await expect(page.getByRole("alert")).toContainText("could not be loaded");
   await uncovered(page);
   await page.unroute("**/World-*.js");
@@ -134,7 +134,7 @@ test("says so when the browser has no WebGL 2, and loads nothing more", async ({
   const fetched: string[] = [];
   page.on("request", (request) => fetched.push(request.url()));
   const errors = complaints(page);
-  await page.goto("/");
+  await page.goto("/town/");
   await expect(page.getByRole("alert")).toContainText("WebGL 2");
   await uncovered(page);
   await page.waitForLoadState("networkidle");

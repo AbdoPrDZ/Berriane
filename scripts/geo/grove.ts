@@ -1,7 +1,7 @@
 // Plants the groves: palms where the satellite picture is green, in rows where the aerial view shows rows. Garden walls and
 // wells follow a rule, because no map has them.
 
-import { chanceOf } from "../../src/core/chance.ts";
+import { chanceOf } from "../../ui/src/core/chance.ts";
 import {
   BUSH,
   FRUIT,
@@ -13,7 +13,7 @@ import {
   type Stone,
   type Weir,
   type Well,
-} from "../../src/core/plants.ts";
+} from "../../ui/src/core/plants.ts";
 import {
   boxOf,
   distance,
@@ -22,10 +22,10 @@ import {
   pointsOn,
   simplify,
   type Point,
-} from "../../src/core/shapes.ts";
-import type { Ground } from "../../src/core/ground.ts";
-import type { StreetMap } from "../../src/core/streets.ts";
-import type { PlantRules } from "../../src/data/schemas.ts";
+} from "../../ui/src/core/shapes.ts";
+import type { Ground } from "../../ui/src/core/ground.ts";
+import type { StreetMap } from "../../ui/src/core/streets.ts";
+import type { PlantRules } from "../../ui/src/data/schemas.ts";
 import { Raster } from "./raster.ts";
 
 export interface GroveInput {

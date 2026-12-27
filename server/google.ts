@@ -1,6 +1,6 @@
 import { createRemoteJWKSet, errors, jwtVerify, type JWTVerifyGetKey } from "jose";
 import { z } from "zod";
-import { personName } from "../src/data/account.ts";
+import { personName } from "../ui/src/data/account.ts";
 import { Refused } from "./refusal.ts";
 
 const KEYS =

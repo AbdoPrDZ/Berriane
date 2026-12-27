@@ -2,6 +2,7 @@
 //   node scripts/time.ts "#orbit=20,20,28,24,780" name~pattern~replacement ...
 // Each change is made in the text of the fragment programs. Without changes it times the page as it is.
 
+import { join } from "node:path";
 import { createServer } from "vite";
 import { launch } from "./lib/browser.ts";
 import { listen, stir, type Picture } from "./lib/listen.ts";
@@ -14,6 +15,7 @@ const parsed = changes.map((change) => {
   return { name, from, to };
 });
 const server = await createServer({
+  root: join(import.meta.dirname, "../ui"),
   logLevel: "error",
   server: { port: 4321, strictPort: true, hmr: false },
 });
@@ -45,7 +47,7 @@ try {
         real.call(this, shader, text.replace(new RegExp(from, "gs"), to));
       };
     }, change);
-    await page.goto(`http://localhost:4321/${hash}`);
+    await page.goto(`http://localhost:4321/town/${hash}`);
     await page.locator("#cover").waitFor({ state: "hidden", timeout: 12_000 });
     await page.locator("html[data-quiet=yes]").waitFor({ state: "attached" });
     await page.evaluate(stir);

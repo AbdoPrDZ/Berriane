@@ -1,11 +1,11 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { chanceOf } from "../../src/core/chance.ts";
-import type { Frame } from "../../src/core/cover.ts";
-import { build, groundHeights, shadeOf, skyAround, softened } from "../../src/core/shade.ts";
-import { boxOf, centreOf, distance, inside, meets, type Point } from "../../src/core/shapes.ts";
-import { sunOf, towards } from "../../src/core/sun.ts";
-import { ZONES } from "../../src/lighting/frames.ts";
-import { prepare, light, type Prepared } from "../../src/lighting/zones.ts";
+import { chanceOf } from "../../ui/src/core/chance.ts";
+import type { Frame } from "../../ui/src/core/cover.ts";
+import { build, groundHeights, shadeOf, skyAround, softened } from "../../ui/src/core/shade.ts";
+import { boxOf, centreOf, distance, inside, meets, type Point } from "../../ui/src/core/shapes.ts";
+import { sunOf, towards } from "../../ui/src/core/sun.ts";
+import { ZONES } from "../../ui/src/lighting/frames.ts";
+import { prepare, light, type Prepared } from "../../ui/src/lighting/zones.ts";
 import { grove, ground, houses as inKsar, outside, sites, town } from "../support/town.ts";
 
 const houses = [...inKsar, ...outside];

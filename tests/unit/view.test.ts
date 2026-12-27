@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readAddress, writeOrbit } from "../../src/camera/address.ts";
+import { readAddress, writeOrbit } from "../../ui/src/camera/address.ts";
 import {
   CLEAR,
   eyeOf,
@@ -8,10 +8,10 @@ import {
   turned,
   zoomed,
   type Orbit,
-} from "../../src/camera/orbit.ts";
-import { chanceOf } from "../../src/core/chance.ts";
-import { Patches, SMALLEST, SQUARES } from "../../src/core/patches.ts";
-import { pointsOn } from "../../src/core/shapes.ts";
+} from "../../ui/src/camera/orbit.ts";
+import { chanceOf } from "../../ui/src/core/chance.ts";
+import { Patches, SMALLEST, SQUARES } from "../../ui/src/core/patches.ts";
+import { pointsOn } from "../../ui/src/core/shapes.ts";
 import { ground, streets } from "../support/town.ts";
 
 describe("the view from outside", () => {

@@ -1,6 +1,6 @@
 {
   "ui": {
-    "town": "Berriane",
+    "town": "At Ibergan",
     "move": "Façons de se déplacer",
     "overview": "Vue d’ensemble",
     "walk": "Marcher",
@@ -9,8 +9,8 @@
     "keysOverview": "Glissez pour tourner, molette pour approcher. Cliquez sur un bâtiment pour lire son histoire",
     "keysWalk": "W A S D pour marcher, Maj pour courir (encore pour aller plus vite), Espace pour sauter, jusqu’à trois fois",
     "keysFly": "W A S D pour voler, E et Q pour monter et descendre, Maj pour aller plus vite",
-    "fingersOverview": "Glissez pour tourner, deux doigts pour déplacer et approcher. Touchez un bâtiment pour lire son histoire",
-    "fingersWalk": "Poussez à gauche pour marcher, glissez à droite pour regarder autour de vous",
+    "fingersOverview": "Glissez pour tourner, deux doigts pour avancer, touchez un bâtiment",
+    "fingersWalk": "À gauche : avancer. À droite : regarder",
     "fingersFly": "Glissez pour regarder autour de vous, deux doigts pour avancer",
     "mouseTaken": "Échap rend la souris",
     "mouseFree": "Cliquez sur l’image pour regarder avec la souris, Échap pour revenir",
@@ -85,12 +85,19 @@
     "sources": "Sources",
     "markHere": "Pas certain ici",
     "nearby": "Lire sur ce lieu",
-    "ofPlace": "Photographie : {author}, {licence}"
+    "ofPlace": "Photographie : {author}, {licence}",
+    "contribute": "Contribuer",
+    "knowPlace": "Vous connaissez ce lieu ?",
+    "givePicture": "Donner des photographies ou un modèle 3D",
+    "more": "Plus",
+    "home": "Accueil",
+    "showButtons": "Afficher les boutons",
+    "hideButtons": "Masquer les boutons"
   },
   "account": {
     "asking": "Un instant …",
     "off": "Les comptes ne sont pas accessibles pour le moment. La ville fonctionne sans eux.",
-    "intro": "Personne n’a besoin d’un compte pour voir la ville. Les contributions viendront plus tard. Avec un compte, vous pourrez alors suivre les vôtres.",
+    "intro": "Aucun compte n’est nécessaire pour voir la ville ou pour contribuer. Avec un compte, vous pouvez suivre vos contributions.",
     "google": "Continuer avec Google",
     "local": "Avec un nom d’utilisateur",
     "localNote": "Ces comptes sont créés sur invitation. Si vous avez oublié le mot de passe, demandez un nouveau lien à un administrateur.",
@@ -116,7 +123,7 @@
     "archiveSure": "Oui, l’archiver",
     "cancel": "Annuler",
     "data": "Vos données",
-    "dataNote": "Nous conservons votre nom, votre rôle, et votre adresse Google ou votre nom d’utilisateur. Seuls les administrateurs les voient. Personne ne peut lire votre mot de passe, pas même nous. Un cookie vous garde connecté(e). Les comptes sont archivés, pas supprimés.",
+    "dataNote": "Nous conservons votre nom, votre rôle, votre adresse Google ou votre nom d’utilisateur, et vos contributions. Seuls les administrateurs voient votre adresse. L’équipe voit votre nom à côté de vos contributions. Personne ne peut lire votre mot de passe, pas même nous. Un cookie vous garde connecté(e). Les comptes sont archivés, pas supprimés.",
     "dataGoogle": "Si vous vous connectez avec Google, Google apprend que vous utilisez cette page.",
     "people": "Personnes",
     "find": "Chercher une personne",
@@ -164,10 +171,10 @@
     "overview": "Aperçu",
     "mine": "Mon compte",
     "openLinks": "Liens ouverts",
-    "later": "Les contributions viendront plus tard. Cette page les montrera.",
-    "can-contributor": "Vous pourrez envoyer des contributions et suivre ce qu’elles deviennent.",
-    "can-auditor": "Vous vérifierez les envois, direz s’ils sont valables et les classerez.",
-    "can-developer": "Vous intégrerez les contributions acceptées dans la ville.",
+    "later": "Connaissez-vous un bâtiment de Berriane ? Donnez des photographies, ou un modèle 3D qu’une IA fait pour vous.",
+    "can-contributor": "Vous pouvez envoyer des contributions et suivre leur suite.",
+    "can-auditor": "Vous vérifiez ce que les gens envoient, dites si c’est utilisable, et le classez.",
+    "can-developer": "Vous intégrez les contributions acceptées à la ville, et vous l’indiquez.",
     "can-admin": "Vous invitez des personnes, choisissez leurs rôles et archivez des comptes.",
     "can-super-admin": "Vous faites tout ce que fait un administrateur. Seuls les super administrateurs en nomment d’autres et modifient leurs comptes.",
     "inUse": "Comptes actifs",
@@ -182,7 +189,198 @@
     "event-joined": "Arrivée par invitation",
     "event-role": "Nouveau rôle : {role}",
     "event-archived": "Archivage",
-    "event-brought-back": "Rétablissement"
+    "event-brought-back": "Rétablissement",
+    "trouble-file": "Ce fichier n’est pas utilisable.",
+    "trouble-large": "Ce fichier est trop grand.",
+    "trouble-full": "Il n’y a plus de place pour d’autres fichiers. Veuillez réessayer plus tard.",
+    "trouble-changed": "Quelqu’un d’autre l’a modifié entre-temps. Rechargez la page.",
+    "review": "Contributions",
+    "sent": "Mes envois",
+    "event-contribution-accepted": "Contribution acceptée",
+    "event-contribution-rejected": "Contribution non retenue",
+    "event-contribution-built": "Contribution intégrée à la ville",
+    "event-contribution-cleared": "Fichiers d’une contribution supprimés",
+    "messages": "Messages",
+    "messages-no": "À traiter",
+    "messages-yes": "Traités",
+    "noMessages": "Il n’y en a pas.",
+    "answerTo": "Répondre à : {reach}",
+    "markDone": "C’est traité",
+    "markOpen": "Rouvrir",
+    "publicName": "Montrer mon nom à tous",
+    "publicNote": "Votre nom et votre rôle figurent alors sur la page d’accueil. Les contributeurs y apparaissent après leur première contribution acceptée. Votre adresse Google ou votre nom d’utilisateur n’est jamais montré. Vous pouvez changer cela à tout moment.",
+    "isPublic": "nom visible par tous",
+    "close": "Fermer",
+    "notCopied": "Le navigateur n’a pas copié le texte. Sélectionnez-le et copiez-le.",
+    "leaveNow": "Se déconnecter maintenant ?",
+    "goodbye": "Vous êtes déconnecté(e).",
+    "nobody": "Personne n’a été trouvé.",
+    "archiveOther": "Cette personne est déconnectée aussitôt et ne peut plus se connecter. Les données sont conservées, et vous pouvez rétablir le compte.",
+    "isArchived": "Ce compte est archivé. Personne ne peut s’y connecter.",
+    "takeBackNote": "Le lien cesse aussitôt de fonctionner.",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "trouble-position": "Aucune position trouvée. Ouvrez le lien dans Google Maps et copiez les nombres."
+  },
+  "contribute": {
+    "title": "Contribuer",
+    "intro": "Connaissez-vous un bâtiment de Berriane ? Envoyez des photographies, ou un modèle 3D qu’une IA fait pour vous. Nous regardons tout avant de l’utiliser.",
+    "noAccount": "Vous pouvez envoyer sans compte, mais vous ne pourrez pas suivre la suite.",
+    "signFirst": "Se connecter d’abord",
+    "place": "1. Quel bâtiment ?",
+    "placeNote": "Choisissez un lieu dans la liste, ou indiquez une maison sur le plan.",
+    "landmark": "Lieu",
+    "fromList": "Choisir dans la liste",
+    "map": "Plan de la ville. Les flèches le déplacent, plus et moins changent sa taille, Entrée choisit ce qui est au milieu.",
+    "nearer": "Plus près",
+    "farther": "Plus loin",
+    "chosen": "Choisi : {name}",
+    "nothingChosen": "Rien n’est encore choisi.",
+    "house": "Maison à {at}",
+    "spot": "Endroit à {at}",
+    "what": "2. Que voulez-vous donner ?",
+    "photos": "Photographies",
+    "model": "Modèle 3D",
+    "photosNote": "Jusqu’à {n} images : JPEG, PNG ou WebP. Les anciennes photographies sont aussi les bienvenues. Le lieu et les autres données que votre téléphone cache dans une image sont supprimés avant l’envoi.",
+    "choosePhotos": "Choisir des photographies",
+    "remove": "Retirer {name}",
+    "cannotRead": "Ces fichiers ne sont pas des images utilisables : {names}",
+    "tooMany": "Seules les {n} premières sont prises.",
+    "modelNote": "Aucune connaissance en 3D n’est nécessaire. Une IA construit le modèle à partir de vos photographies. Nous avons écrit tout ce qu’elle doit savoir sur ce bâtiment.",
+    "step1": "Prenez des photographies",
+    "step1Text": "Une de chaque côté visible, bien en face. Une depuis un angle, et une de la porte principale de près. Quatre à huit sont idéales. La lumière du jour sans ombre forte convient bien.",
+    "step2": "Copiez cette demande",
+    "step2Text": "Elle contient le contour, les dimensions et les règles, en anglais, car les IA le comprennent mieux. L’IA vous répondra dans votre langue.",
+    "copyRequest": "Copier la demande",
+    "showRequest": "Voir la demande",
+    "noOutline": "Nous ne connaissons pas de contour pour cet endroit. Pour un meilleur modèle, indiquez le bâtiment sur le plan.",
+    "step3": "Donnez les deux à une IA",
+    "step3Text": "Ouvrez Claude (claude.ai) ou une autre IA qui sait lire les images. Collez la demande, ajoutez vos photographies et envoyez. Répondez à ses questions. À la fin, elle vous donne un fichier qui se termine par .glb. Si elle donne une page (.html), ouvrez-la et appuyez sur son bouton pour enregistrer le fichier.",
+    "step4": "Déposez le fichier ici",
+    "step4Text": "Seulement .glb, 10 Mo au plus. Nous le vérifions tout de suite et vous le montrons.",
+    "chooseModel": "Choisir le modèle 3D",
+    "fits": "Ce fichier est utilisable.",
+    "problems": "Ce fichier n’est pas encore utilisable. Copiez ces phrases et donnez-les à l’IA :",
+    "warnings": "Vous pouvez l’envoyer ainsi. Il sera meilleur si vous donnez d’abord ces phrases à l’IA :",
+    "copyProblems": "Copier les phrases",
+    "measures": "{w} m d’ouest en est, {d} m du nord au sud, {h} m de haut, {n} triangles",
+    "view": "Le modèle en 3D. La ligne bleue est le contour réel, la flèche rouge indique le nord, et la figure mesure 1,75 m.",
+    "cannotShow": "Le modèle ne peut pas être affiché ici.",
+    "about": "3. Quelques mots",
+    "words": "Que montre-t-il ?",
+    "wordsPhotos": "Par exemple : la façade depuis la route principale, la porte de gauche est neuve.",
+    "wordsModel": "Collez le court texte que l’IA a écrit à la fin : ce qu’elle a vu, et ce qu’elle a deviné.",
+    "taken": "Prise quand ? (si vous le savez)",
+    "takenHint": "Par exemple : 2024, ou vers 1980",
+    "credit": "Nom à remercier (si vous voulez)",
+    "notSend": "N’envoyez pas d’images où l’on reconnaît des personnes ou des plaques d’immatriculation, ni d’images de l’intérieur d’un logement.",
+    "agree": "J’en suis l’auteur, ou j’ai le droit de le donner. Le projet peut le conserver, le modifier et le publier gratuitement, avec mon nom si je l’ai donné.",
+    "send": "Envoyer",
+    "sending": "Envoi de {i} sur {n} …",
+    "needPlace": "Choisissez d’abord le bâtiment.",
+    "needPhotos": "Choisissez d’abord des photographies.",
+    "needModel": "Choisissez d’abord un modèle utilisable.",
+    "thanks": "Merci !",
+    "thanksText": "C’est bien arrivé. Quelqu’un du projet va le regarder.",
+    "follow": "Suivre la suite",
+    "another": "Envoyer autre chose",
+    "toTown": "Retour à la ville",
+    "noneSent": "Vous n’avez encore rien envoyé.",
+    "noneHere": "Il n’y a rien ici.",
+    "state": "État",
+    "status-received": "Reçu",
+    "status-accepted": "Accepté",
+    "status-rejected": "Non retenu",
+    "status-built": "Intégré à la ville",
+    "by": "De {name}",
+    "byNobody": "Sans compte",
+    "thankTo": "Nom à remercier : {name}",
+    "takenAt": "Prise : {when}",
+    "origin": "Place dans la ville : x {x}, z {z}",
+    "inTown": "Voir l’endroit dans la ville",
+    "picture": "Photographie {i} sur {n}",
+    "look": "Voir en 3D",
+    "download": "Télécharger ({size} Mo)",
+    "sort": "Utile pour",
+    "sort-town": "La ville elle-même",
+    "sort-reference": "Référence seulement",
+    "sort-history": "L’histoire",
+    "note": "Message à l’expéditeur",
+    "noteHint": "Lisible si la personne a un compte.",
+    "accept": "Accepter",
+    "reject": "Ne pas retenir",
+    "build": "C’est intégré à la ville",
+    "unbuild": "Pas encore intégré",
+    "clear": "Supprimer les fichiers",
+    "clearNote": "Pour les images qui n’ont pas leur place ici. Les fichiers disparaissent définitivement. Le reste est conservé.",
+    "clearSure": "Oui, les supprimer",
+    "cleared": "Les fichiers ont été supprimés.",
+    "drop": "Cliquez, ou déposez des fichiers ici",
+    "fromMaps": "Position depuis Google Maps, ou là où je suis",
+    "position": "Lien ou nombres",
+    "positionHint": "Dans Google Maps, gardez le doigt sur le bâtiment, partagez le lieu et collez le lien. Ou collez des nombres comme 32.83122, 3.76574.",
+    "showPlace": "Montrer sur le plan",
+    "whereIAm": "Là où je suis",
+    "noPosition": "Ce texte ne contient pas de position. Collez un lien Google Maps, ou deux nombres.",
+    "notInTown": "Cette position n’est pas à Berriane.",
+    "legend": "Faites glisser le plan pour le déplacer. Touchez un bâtiment pour le choisir.",
+    "legendLandmark": "Lieu connu",
+    "legendHouse": "Maison",
+    "legendGrove": "Palmeraie",
+    "legendChosen": "Votre choix",
+    "oldTown": "Vieille ville"
+  },
+  "site": {
+    "home": "Accueil",
+    "theTown": "La ville en 3D",
+    "guide": "Guide",
+    "faq": "Questions",
+    "about": "Le projet",
+    "contact": "Contact",
+    "menu": "Pages",
+    "lead": "Une initiative pour décrire la ville de Berriane, en Algérie : ses rues, ses lieux et son histoire. Parcourez-la en 3D, et aidez à la compléter.",
+    "enter": "Entrer dans la ville",
+    "picture": "La vieille ville de Berriane et son minaret, tels que ce projet les montre",
+    "see": "Voir",
+    "seeText": "Survolez la vieille ville, la palmeraie et les nouveaux quartiers, ou marchez dans les rues, à midi, au coucher du soleil et la nuit.",
+    "learn": "Apprendre",
+    "learnText": "Découvrez les mosquées, le souk, les écoles et les cimetières, avec leurs sources. La page dit aussi ce qui n’est pas certain.",
+    "help": "Aider",
+    "helpText": "Beaucoup de bâtiments n’ont encore aucune photographie. Donnez-en une, ou laissez une IA faire un modèle 3D à partir de vos images. Nous vous guidons pas à pas.",
+    "numbers": "Le projet en chiffres",
+    "visits": "Visites",
+    "contributors": "Contributeurs",
+    "auditors": "Auditeurs",
+    "developers": "Développeurs",
+    "received": "Contributions",
+    "built": "Intégrées à la ville",
+    "numbersNote": "Une visite compte une fois par navigateur et par jour. Nous ne gardons que le nombre, pas l’identité. Les contributeurs sont des personnes avec un compte qui ont envoyé quelque chose.",
+    "how": "Comment aider",
+    "how1": "Choisissez un bâtiment",
+    "how1Text": "Dans la liste des lieux, ou n’importe quelle maison sur le plan.",
+    "how2": "Donnez ce que vous avez",
+    "how2Text": "Des photographies, récentes ou anciennes, ou un modèle 3D. Aucun compte n’est nécessaire.",
+    "how3": "Nous vérifions et intégrons",
+    "how3Text": "Un auditeur l’examine, et un développeur l’intègre à la ville. Avec un compte, vous pouvez suivre cela.",
+    "more": "Lire le guide",
+    "people": "Celles et ceux qui aident",
+    "peopleNote": "Seules figurent ici les personnes qui ont accepté que leur nom soit visible. Beaucoup d’autres aident.",
+    "gave": "Contributions acceptées : {n}",
+    "footer": "Un projet bénévole, gratuit pour tous, sans publicité.",
+    "contactIntro": "Avez-vous trouvé une erreur ? En savez-vous plus sur un lieu, ou souhaitez-vous faire retirer quelque chose ? Écrivez-nous. Seuls les administrateurs lisent les messages.",
+    "contactPictures": "Vous avez des photographies ou un modèle 3D ? Ils ont leur propre page :",
+    "message": "Votre message",
+    "reach": "Comment vous répondre ? (si vous voulez)",
+    "reachHint": "Un numéro de téléphone ou une adresse. Il ne sert qu’à vous répondre.",
+    "sendMessage": "Envoyer le message",
+    "thanks": "Merci. Votre message est bien arrivé.",
+    "scroll": "Faites défiler pour survoler la ville",
+    "headline": "Une ville du désert, reconstruite maison par maison",
+    "statement": "Chaque rue est à sa vraie place. Chaque lieu a ses sources. Et quand personne ne sait, la page le dit. Ce qui manque encore, seuls les gens de Berriane peuvent le donner.",
+    "call": "Votre rue est-elle déjà juste ?",
+    "callText": "Cherchez-la dans la ville. S’il manque quelque chose, une photographie suffit.",
+    "play": "Lancer le survol en 3D",
+    "movement": "Animations"
   },
   "categories": {
     "old town": "Vieille ville",
@@ -265,10 +463,6 @@
     "surfaces": {
       "name": "Surfaces des murs et du sol",
       "changes": "Réduites et réunies. Leur couleur a été retirée."
-    },
-    "movements": {
-      "name": "Mouvements du visiteur",
-      "changes": "Seulement le squelette et sept mouvements. Le corps a été fait pour cette page."
     },
     "photographs": {
       "name": "Photographies",
@@ -640,6 +834,107 @@
         "Les images d’autres villes du M’zab n’ont jamais servi de modèle pour un bâtiment.",
         "La plupart des photographies ont seulement pu être comparées, pas montrées, car leur licence ne le permet pas."
       ]
+    }
+  ],
+  "guide": [
+    {
+      "title": "Regarder la ville",
+      "text": [
+        "La première visite commence par un court survol. Une touche ou un appui l’arrête.",
+        "Vu d’en haut : faites glisser pour tourner, utilisez la molette ou deux doigts pour vous approcher. Cliquez sur un bâtiment pour en savoir plus.",
+        "À pied : choisissez « Marcher ». Déplacez-vous avec W A S D ou les flèches, regardez avec la souris, et maintenez Maj pour courir. Sur un téléphone, un pouce marche et l’autre regarde.",
+        "Sous « Lieux », cherchez un endroit, et choisissez l’heure du jour avec la lumière."
+      ]
+    },
+    {
+      "title": "Donner des photographies",
+      "text": [
+        "Ouvrez « Contribuer », choisissez le bâtiment, puis jusqu’à huit images. Écrivez en une phrase ce qu’elles montrent.",
+        "Sont utiles : chaque côté bien en face, une image depuis un angle, et la porte principale. Les anciennes photos de famille montrant rues et bâtiments aident aussi beaucoup.",
+        "Attendez qu’il n’y ait personne sur l’image. Demandez avant de photographier une maison privée."
+      ]
+    },
+    {
+      "title": "Faire un modèle 3D avec une IA",
+      "text": [
+        "1. Ouvrez « Contribuer », choisissez le bâtiment, puis « Modèle 3D ».",
+        "2. Copiez la demande que nous avons écrite pour ce bâtiment. Elle contient son contour, sa taille et toutes les règles.",
+        "3. Ouvrez une IA, par exemple Claude (claude.ai). Collez la demande, ajoutez vos photographies et envoyez.",
+        "4. L’IA dit d’abord ce qu’elle voit et pose quelques questions. Répondez-y. Ce que vous ne savez pas reste simple.",
+        "5. Elle vous donne un fichier qui se termine par .glb. Déposez-le sur notre page. Vous le voyez aussitôt sur le contour réel, à côté d’une personne.",
+        "6. Si quelque chose ne va pas, la page l’écrit en phrases. Copiez-les, donnez-les à l’IA, et elle corrige le modèle. Puis envoyez-le."
+      ]
+    },
+    {
+      "title": "Et ensuite",
+      "text": [
+        "Un auditeur regarde tout et dit si c’est utilisable. Un développeur l’intègre ensuite à la ville.",
+        "Avec un compte, vous trouvez chaque étape sous « Mes envois », ainsi qu’un message de l’équipe. Sans compte, vous ne pouvez pas suivre."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "title": "Qu’est-ce que ce projet ?",
+      "text": [
+        "Une initiative pour décrire la ville de Berriane, dans la wilaya de Ghardaïa, en Algérie. Elle reconstruit la vraie ville en 3D et raconte ce que l’on sait de ses lieux."
+      ]
+    },
+    {
+      "title": "Est-ce payant ?",
+      "text": ["Non. Le projet est bénévole. Il n’y a rien à acheter et pas de publicité."]
+    },
+    {
+      "title": "La ville ressemble-t-elle vraiment à cela ?",
+      "text": [
+        "Les rues, les lieux et la plupart des maisons sont à leur vraie place. L’aspect des maisons ordinaires suit des règles tirées de photographies. Pour chaque lieu, la page dit à quel point sa place et son aspect sont sûrs."
+      ]
+    },
+    {
+      "title": "Ai-je besoin d’un compte ?",
+      "text": [
+        "Non. Vous pouvez voir la ville et contribuer sans compte. Avec un compte, vous suivez la suite de vos contributions. Tout le monde peut se connecter avec Google."
+      ]
+    },
+    {
+      "title": "Quels fichiers puis-je donner ?",
+      "text": [
+        "Des photographies en JPEG, PNG ou WebP, jusqu’à huit à la fois. Des modèles 3D en .glb, 10 Mo au plus. Pas de personnes reconnaissables, pas de plaques d’immatriculation, et rien de l’intérieur d’un logement."
+      ]
+    },
+    {
+      "title": "Je ne connais rien à la 3D. Puis-je faire un modèle ?",
+      "text": [
+        "Oui. Une IA comme Claude le fait à partir de vos photographies. Nous vous donnons le texte. Certaines IA sont gratuites jusqu’à une limite par jour, d’autres sont payantes : cela se règle entre vous et elles."
+      ]
+    },
+    {
+      "title": "Pourquoi mon envoi n’est-il pas sur la page ?",
+      "text": [
+        "Rien n’apparaît tout seul. Un auditeur vérifie, et un développeur l’intègre à la main. Tous sont bénévoles, cela peut donc prendre du temps."
+      ]
+    },
+    {
+      "title": "Tout le monde peut-il voir mon nom ?",
+      "text": [
+        "Seulement si vous le voulez. Dans le tableau de bord, sous « Mon compte », vous pouvez accepter que votre nom figure sur la page d’accueil, et changer d’avis à tout moment."
+      ]
+    },
+    {
+      "title": "Que savez-vous de moi ?",
+      "text": [
+        "Sans compte, rien qu’un nombre : combien de visites il y a eu dans la journée. Avec un compte, votre nom, votre rôle, votre adresse Google ou nom d’utilisateur, et ce que vous envoyez. Il y a un seul cookie, qui vous garde connecté(e), et aucun suivi."
+      ]
+    },
+    {
+      "title": "La ville ne s’ouvre pas ou est lente.",
+      "text": [
+        "Il faut un navigateur récent avec WebGL 2, et quelques secondes pour la première image. Fermez les autres pages, et choisissez la qualité « Simple » dans « Réglages »."
+      ]
+    },
+    {
+      "title": "J’ai trouvé une erreur, ou je veux faire retirer quelque chose.",
+      "text": ["Écrivez-nous sous « Contact » et dites de quel endroit il s’agit."]
     }
   ]
 }

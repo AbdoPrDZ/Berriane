@@ -1,14 +1,18 @@
-# Accounts
+# Pages beside the town, and the server
 
-Reasons, roles, routes and tables: [blueprint](../blueprints/COMMUNITY_BACKEND.md). Commands: [`README.md`](../../README.md).
+Reasons, roles, routes and tables: blueprints of [the accounts](../blueprints/COMMUNITY_BACKEND.md) and of
+[what people send](../blueprints/COMMUNITY_CONTRIBUTIONS.md). Commands: [`README.md`](../../README.md).
 
 ## Parts
 
-- **Three pages, one build**: `index.html` (the town), `account/` and `dashboard/` (`src/pages/`). The town never asks the server and loads nothing
-  of the accounts. A browser test checks this. `src/base.css` is what all three share.
+- **The site** (`ui/src/site/`) is one application with Tailwind: `router.tsx` goes from page to page, `Layout.tsx` stays, `kit/` holds buttons, fields, dialogs and
+  notices. Each page is a program of its own that is loaded when needed. All of them have one HTML file (`ui/index.html`), and the
+  web server gives it for every address it does not know. A new page needs only a line in `LOAD` of the router.
+- **`ui/src/site/home/scene.ts`** draws the flight of the home page: the real houses in a simple form, apart from the big program of the town.
+- **The town** (`town/`, `ui/src/main.tsx`) never asks the server and loads nothing of the others. A browser test checks this. `ui/src/base.css` is what all share.
 - **`server/`**: `main.ts` starts, `app.ts` holds the routes, `accounts.ts` everything that touches the database. Node runs it without a compiler.
-- **`src/data/account.ts`** is shared: forms, roles, and who may manage whom (`isAdmin`, `mayManage`). In the image of the server it is the only file
-  from `src/`. If the server needs another one, add it to the `Dockerfile`.
+- **`ui/src/data/account.ts`** is shared: forms, roles, and who may manage whom (`isAdmin`, `mayManage`). The server may only import files from
+  `ui/src/data/` that the `Dockerfile` copies.
 - The page hides what a role may not do, but only the server decides.
 
 ## Start of the server
@@ -25,11 +29,24 @@ Tables are brought up to date (`migrate`), then `ensureSuperAdmin` looks for a s
 - Accounts are never deleted. Nothing in the code may do it.
 - Errors name fields and settings, never their values. Messages of the database are not logged, because they can hold what somebody typed.
 
+## What people send
+
+- A file is sent first (`/api/files/photo` or `model`) and gives a secret. The contribution takes files by their secrets. What nobody sends off goes after a day.
+- **`ui/src/data/glb.ts`** checks models, in the page and on the server. **`ui/src/data/request.ts`** writes the request for the AI. What one demands, the other has to say: change
+  both together. Its sentences are in English on purpose, because people give them back to the AI.
+- A model has the axes of the town, and its origin is `at` of its contribution: building it in means moving it there, onto the ground.
+  The names of its materials begin with those of `world/materials/layers.ts`.
+- Files are given only to the team and the sender, never as a page. The server draws and runs nothing of them.
+- An accepted model is no source for how sure a landmark is. Rules 1, 2 and 8 of `AGENTS.md` hold for it, too.
+
 ## Traps
 
+- Styles outside of a layer win over Tailwind. That is why `base.css` is imported into one, and why `ui/index.html` paints only `html`.
+- The site has to stand at the top of its address, not in a subfolder: all addresses begin with `/`.
+- Three web servers have limits for large files: nginx of the machine, nginx in Docker, and Fastify.
 - `.env` must not exist: docker compose reads it by itself. Development has `.env.local`, Docker `.env.docker` with `--env-file`.
 - What only the pages need belongs into `devDependencies`, or the image of the server doubles.
 - The address of a visitor goes through two web servers. The one with HTTPS has to send `X-Forwarded-For`, or all visitors share one limit.
 - `SITE` must be exactly the address in the browser. Otherwise every change is refused as "foreign". With https the cookie has another name.
-- `src/pages/google.ts` uses an inner name of Firebase, so the window of Google opens at once. Check it when `firebase` is updated.
+- `ui/src/site/google.ts` uses an inner name of Firebase, so the window of Google opens at once. Check it when `firebase` is updated.
 - In tests, `start()` makes an empty database of its own and throws it away. It needs `npm run db`.

@@ -3,17 +3,17 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
-import { Ground } from "../../src/core/ground.ts";
-import { readHouses, readQuarters } from "../../src/core/houses.ts";
-import { readGrove } from "../../src/core/plants.ts";
-import type { Point } from "../../src/core/shapes.ts";
-import { StreetMap, type Street } from "../../src/core/streets.ts";
-import type { Sites } from "../../src/core/sites.ts";
-import type { StreetFile } from "../../src/data/schemas.ts";
-import { townOf } from "../../src/world/town.ts";
+import { Ground } from "../../ui/src/core/ground.ts";
+import { readHouses, readQuarters } from "../../ui/src/core/houses.ts";
+import { readGrove } from "../../ui/src/core/plants.ts";
+import type { Point } from "../../ui/src/core/shapes.ts";
+import { StreetMap, type Street } from "../../ui/src/core/streets.ts";
+import type { Sites } from "../../ui/src/core/sites.ts";
+import type { StreetFile } from "../../ui/src/data/schemas.ts";
+import { townOf } from "../../ui/src/world/town.ts";
 
 export const root = join(import.meta.dirname, "../..");
-const file = (name: string) => readFileSync(join(root, "public/assets", name));
+const file = (name: string) => readFileSync(join(root, "ui/public/assets", name));
 
 export const readPacked = (name: string): Uint8Array => gunzipSync(file(name));
 export const ground = Ground.from(readPacked("terrain.bin"));

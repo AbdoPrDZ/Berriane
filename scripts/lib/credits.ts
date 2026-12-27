@@ -1,4 +1,4 @@
-import type { AssetRecords, CreditFile } from "../../src/data/schemas.ts";
+import type { AssetRecords, CreditFile } from "../../ui/src/data/schemas.ts";
 
 /** What a published file is for a visitor. The names are in data/texts/, under `works`. */
 const WORKS: [RegExp, string][] = [
@@ -9,7 +9,6 @@ const WORKS: [RegExp, string][] = [
   [/^plants\.bin$/, "plants"],
   [/^textures\/land\.webp$/, "land"],
   [/^textures\//, "surfaces"],
-  [/^figure\.glb$/, "movements"],
   [/^photos\//, "photographs"],
   [/^fonts\//, "letters"],
 ];

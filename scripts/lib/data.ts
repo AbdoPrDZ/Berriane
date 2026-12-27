@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { z } from "zod";
-import { toPlace } from "../../src/core/place.ts";
+import { toPlace } from "../../ui/src/core/place.ts";
 import {
   corrections,
   creditFile,
@@ -18,7 +18,7 @@ import {
   streetFile,
   textFile,
   viewList,
-} from "../../src/data/schemas.ts";
+} from "../../ui/src/data/schemas.ts";
 
 /** Metres from the middle of the ksar. No place of the town is further away. */
 const AREA = 4200;
@@ -134,7 +134,7 @@ export function checkData(root: string) {
 
   // What a visitor reads. The first language is the one the others are compared with.
   const chosen = read("data/pictures.json", pictureList);
-  const credits = read("public/assets/credits.json", creditFile);
+  const credits = read("ui/public/assets/credits.json", creditFile);
   const views = read("data/views.json", viewList);
   for (const { landmark } of views?.opening.names ?? [])
     if (!ids.has(landmark))
@@ -195,15 +195,15 @@ export function checkData(root: string) {
     for (const one of landmarks)
       if (!ids.has(one)) problems.push(`The picture ${id} belongs to ${one}, which is no landmark`);
   // The places and views are compared by the tests, which know the models.
-  const facts = read("public/assets/landmarks.json", landmarkFile);
+  const facts = read("ui/public/assets/landmarks.json", landmarkFile);
   const names = (
     list: { id: string; name: { ar: string; fr: string; en: string }; category: string }[],
   ) =>
     JSON.stringify(list.map(({ id, name, category }) => [id, name.ar, name.fr, name.en, category]));
   if (facts && names(facts.landmarks) !== names(shownPlaces))
-    problems.push("public/assets/landmarks.json is old: run npm run facts");
+    problems.push("ui/public/assets/landmarks.json is old: run npm run facts");
 
-  const made = read("public/assets/streets.json", streetFile);
+  const made = read("ui/public/assets/streets.json", streetFile);
   if (made && new Set(made.streets.map(({ id }) => id)).size !== made.streets.length)
     problems.push("Two streets have the same id");
 

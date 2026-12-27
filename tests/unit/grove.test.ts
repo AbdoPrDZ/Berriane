@@ -4,15 +4,15 @@ import { PerspectiveCamera } from "three";
 import { describe, expect, it } from "vitest";
 import { plantGrove } from "../../scripts/geo/grove.ts";
 import { Raster } from "../../scripts/geo/raster.ts";
-import { project } from "../../src/core/camera-fit.ts";
-import { Ground } from "../../src/core/ground.ts";
-import { fitPhoto } from "../../src/core/photo-fit.ts";
-import { BUSH, packGrove, PALMS, readGrove } from "../../src/core/plants.ts";
-import { distance, inside, nearestOn, type Point } from "../../src/core/shapes.ts";
-import { StreetMap } from "../../src/core/streets.ts";
-import { photoRecords, plantRules } from "../../src/data/schemas.ts";
-import { drawGardens, gardenBarriers, SEEN } from "../../src/world/vegetation/gardens.ts";
-import { GroveMeshes } from "../../src/world/vegetation/grove-meshes.ts";
+import { project } from "../../ui/src/core/camera-fit.ts";
+import { Ground } from "../../ui/src/core/ground.ts";
+import { fitPhoto } from "../../ui/src/core/photo-fit.ts";
+import { BUSH, packGrove, PALMS, readGrove } from "../../ui/src/core/plants.ts";
+import { distance, inside, nearestOn, type Point } from "../../ui/src/core/shapes.ts";
+import { StreetMap } from "../../ui/src/core/streets.ts";
+import { photoRecords, plantRules } from "../../ui/src/data/schemas.ts";
+import { drawGardens, gardenBarriers, SEEN } from "../../ui/src/world/vegetation/gardens.ts";
+import { GroveMeshes } from "../../ui/src/world/vegetation/grove-meshes.ts";
 import {
   ground,
   grove,

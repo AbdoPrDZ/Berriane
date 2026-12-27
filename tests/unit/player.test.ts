@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { chanceOf } from "../../src/core/chance.ts";
-import { distance, inside, pointsOn, type Point } from "../../src/core/shapes.ts";
-import { EYE, Paths, RADIUS } from "../../src/core/walk.ts";
-import { Walls } from "../../src/core/walls.ts";
-import { NO_LOOK } from "../../src/player/follow.ts";
-import { SPEED, type Intent, type Motion } from "../../src/player/player.ts";
-import { Visit } from "../../src/player/visit.ts";
-import { obstaclesOf } from "../../src/world/obstacles.ts";
+import { chanceOf } from "../../ui/src/core/chance.ts";
+import { distance, inside, pointsOn, type Point } from "../../ui/src/core/shapes.ts";
+import { EYE, Paths, RADIUS } from "../../ui/src/core/walk.ts";
+import { Walls } from "../../ui/src/core/walls.ts";
+import { NO_LOOK } from "../../ui/src/player/follow.ts";
+import { SPEED, type Intent, type Motion } from "../../ui/src/player/player.ts";
+import { Visit } from "../../ui/src/player/visit.ts";
+import { obstaclesOf } from "../../ui/src/world/obstacles.ts";
 import { ground, ksar, open, outside, streets, town, islands } from "../support/town.ts";
 
 const { barriers, floors } = obstaclesOf(town, outside, { streets, ring: ksar, islands });

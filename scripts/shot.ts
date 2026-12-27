@@ -27,6 +27,7 @@ const port = running ? 5173 : 4320;
 const server = running
   ? undefined
   : await createServer({
+      root: join(import.meta.dirname, "../ui"),
       logLevel: "error",
       server: { port, strictPort: true, hmr: false },
     });
@@ -47,8 +48,10 @@ const take = async (one: string) => {
   });
   page.on("pageerror", (error) => console.log(`${name}:`, error.message.slice(0, 600)));
   const [path = "", hash = ""] = one.slice(name.length + 1).split("#");
+  // "?bare" alone means the town.
+  const where = /^(\?|$)/.test(path) ? `town/${path}` : path;
   const preset = /^(golden|midday|sunset|blue)$/.test(path) ? path : undefined;
-  await page.goto(`http://localhost:${port}/${preset ? `?light=${preset}` : path}#${hash}`);
+  await page.goto(`http://localhost:${port}/${preset ? `town/?light=${preset}` : where}#${hash}`);
   // The model may be a page within the page.
   const model = /^dev\/(compare|landmark)/.test(path)
     ? await (await page.waitForSelector("iframe")).contentFrame()

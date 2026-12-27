@@ -1,6 +1,6 @@
 {
   "ui": {
-    "town": "Berriane",
+    "town": "At Ibergan",
     "move": "Ways to move",
     "overview": "Overview",
     "walk": "Walk",
@@ -9,8 +9,8 @@
     "keysOverview": "Drag to turn, scroll to come nearer. Click a building to read about it",
     "keysWalk": "W A S D to walk, Shift to run (press again to go faster), Space to jump, up to three times",
     "keysFly": "W A S D to fly, E and Q for up and down, Shift to go faster",
-    "fingersOverview": "Drag to turn, two fingers to move and to come nearer. Tap a building to read about it",
-    "fingersWalk": "Push on the left side to walk, drag on the right side to look around",
+    "fingersOverview": "Drag to turn, two fingers to move, tap a building to read",
+    "fingersWalk": "Left side: move. Right side: look around",
     "fingersFly": "Drag to look around, two fingers to go forwards",
     "mouseTaken": "Esc gives the mouse back",
     "mouseFree": "Click the picture to look around with the mouse, Esc to go back",
@@ -85,12 +85,19 @@
     "sources": "Sources",
     "markHere": "Not certain here",
     "nearby": "Read about this place",
-    "ofPlace": "Photograph: {author}, {licence}"
+    "ofPlace": "Photograph: {author}, {licence}",
+    "contribute": "Contribute",
+    "knowPlace": "Do you know this place?",
+    "givePicture": "Give photographs or a 3D model",
+    "more": "More",
+    "home": "Home page",
+    "showButtons": "Show the buttons",
+    "hideButtons": "Hide the buttons"
   },
   "account": {
     "asking": "One moment …",
     "off": "Accounts cannot be reached at the moment. The town works without them.",
-    "intro": "Nobody needs an account to see the town. Contributing comes later. With an account you can then follow what becomes of your contributions.",
+    "intro": "Nobody needs an account to see the town or to contribute. With an account you can follow what becomes of your contributions.",
     "google": "Continue with Google",
     "local": "With a user name",
     "localNote": "These accounts are by invitation. If you forgot the password, ask an administrator for a new link.",
@@ -116,7 +123,7 @@
     "archiveSure": "Yes, archive it",
     "cancel": "Cancel",
     "data": "Your data",
-    "dataNote": "We keep your name, your role, and your Google address or user name. Only administrators see them. Nobody can read your password, not even us. One cookie keeps you signed in. Accounts are archived, not deleted.",
+    "dataNote": "We keep your name, your role, your Google address or user name, and what you contribute. Only administrators see your address. The team sees your name beside your contributions. Nobody can read your password, not even us. One cookie keeps you signed in. Accounts are archived, not deleted.",
     "dataGoogle": "If you sign in with Google, Google learns that you use this page.",
     "people": "People",
     "find": "Find a person",
@@ -164,10 +171,10 @@
     "overview": "Overview",
     "mine": "My account",
     "openLinks": "Open links",
-    "later": "Contributing comes later. This page will show it.",
-    "can-contributor": "You will be able to send contributions, and follow what becomes of them.",
-    "can-auditor": "You will check what people send, say whether it is valid, and sort it.",
-    "can-developer": "You will build accepted contributions into the town.",
+    "later": "Do you know a building in Berriane? Give photographs of it, or a 3D model that an AI makes for you.",
+    "can-contributor": "You can send contributions, and follow what becomes of them.",
+    "can-auditor": "You check what people send, say whether it can be used, and sort it.",
+    "can-developer": "You build accepted contributions into the town, and mark them.",
     "can-admin": "You invite people, choose their roles, and archive accounts.",
     "can-super-admin": "You do everything an administrator does. Only super administrators choose others, and change their accounts.",
     "inUse": "Accounts in use",
@@ -182,7 +189,198 @@
     "event-joined": "Joined with an invitation",
     "event-role": "New role: {role}",
     "event-archived": "Archived",
-    "event-brought-back": "Brought back"
+    "event-brought-back": "Brought back",
+    "trouble-file": "This file cannot be used.",
+    "trouble-large": "This file is too large.",
+    "trouble-full": "There is no room for more files at the moment. Please try again later.",
+    "trouble-changed": "Somebody else changed this in the meantime. Please load the page again.",
+    "review": "Contributions",
+    "sent": "What I sent",
+    "event-contribution-accepted": "Contribution accepted",
+    "event-contribution-rejected": "Contribution not accepted",
+    "event-contribution-built": "Contribution built into the town",
+    "event-contribution-cleared": "Files of a contribution removed",
+    "messages": "Messages",
+    "messages-no": "Open",
+    "messages-yes": "Done",
+    "noMessages": "There are none.",
+    "answerTo": "Answer to: {reach}",
+    "markDone": "It is done",
+    "markOpen": "Open it again",
+    "publicName": "Show my name to everybody",
+    "publicNote": "Your name and your role then stand on the home page. Contributors appear there after their first accepted contribution. Your Google address or user name is never shown. You can change this at any time.",
+    "isPublic": "name shown to everybody",
+    "close": "Close",
+    "notCopied": "The browser did not copy it. Please mark the text and copy it.",
+    "leaveNow": "Sign out now?",
+    "goodbye": "You are signed out.",
+    "nobody": "Nobody was found.",
+    "archiveOther": "This person is signed out at once and cannot sign in again. The data is kept, and you can bring the account back.",
+    "isArchived": "This account is archived. Nobody can sign in with it.",
+    "takeBackNote": "The link stops working at once.",
+    "previous": "Previous",
+    "next": "Next",
+    "trouble-position": "No position was found. Please open the link in Google Maps and copy the numbers."
+  },
+  "contribute": {
+    "title": "Contribute",
+    "intro": "Do you know a building in Berriane? Send photographs of it, or a 3D model that an AI makes for you. We look at everything before we use it.",
+    "noAccount": "You can send without an account, but then you cannot see what becomes of it.",
+    "signFirst": "Sign in first",
+    "place": "1. Which building?",
+    "placeNote": "Choose a landmark from the list, or point at any house on the map.",
+    "landmark": "Landmark",
+    "fromList": "Choose from the list",
+    "map": "Map of the town. The arrows move it, plus and minus change its size, and Enter chooses what is in the middle.",
+    "nearer": "Nearer",
+    "farther": "Farther",
+    "chosen": "Chosen: {name}",
+    "nothingChosen": "Nothing is chosen yet.",
+    "house": "House at {at}",
+    "spot": "Place at {at}",
+    "what": "2. What do you want to give?",
+    "photos": "Photographs",
+    "model": "3D model",
+    "photosNote": "Up to {n} pictures: JPEG, PNG or WebP. Old photographs are welcome too. The place and other data that your telephone hides in a picture are removed before it is sent.",
+    "choosePhotos": "Choose photographs",
+    "remove": "Remove {name}",
+    "cannotRead": "These files are no pictures that can be used: {names}",
+    "tooMany": "Only the first {n} are taken.",
+    "modelNote": "You need no knowledge of 3D. An AI builds the model from your photographs. We have written everything it needs to know about this building.",
+    "step1": "Take photographs",
+    "step1Text": "One of each side that can be seen, straight from the front. One from a corner, and one of the main door from near. Four to eight are best. Daylight without strong shade is good.",
+    "step2": "Copy this request",
+    "step2Text": "It holds the outline, the sizes and the rules, in English, because AIs understand that best. The AI will answer in your language.",
+    "copyRequest": "Copy the request",
+    "showRequest": "Show the request",
+    "noOutline": "We know no outline for this place. For a better model, point at the building on the map.",
+    "step3": "Give both to an AI",
+    "step3Text": "Open Claude (claude.ai) or another AI that can read pictures. Paste the request, add your photographs, and send. Answer its questions. At the end it gives you a file that ends in .glb. If it gives you a page (.html) instead, open it and press its button to save the file.",
+    "step4": "Put the file here",
+    "step4Text": "Only .glb, up to 10 MB. We check it at once and show it to you.",
+    "chooseModel": "Choose the 3D model",
+    "fits": "This file can be used.",
+    "problems": "This file cannot be used yet. Copy these sentences and give them to the AI:",
+    "warnings": "You can send it like this. It gets better when you give these sentences to the AI first:",
+    "copyProblems": "Copy the sentences",
+    "measures": "{w} m from west to east, {d} m from north to south, {h} m high, {n} triangles",
+    "view": "The model in 3D. The blue line is the real outline, the red arrow points north, and the figure is 1.75 m tall.",
+    "cannotShow": "The model cannot be shown here.",
+    "about": "3. A few words",
+    "words": "What does it show?",
+    "wordsPhotos": "For example: the front from the main road, the door on the left is new.",
+    "wordsModel": "Paste the short text that the AI wrote at the end: what it saw, and what it guessed.",
+    "taken": "When was it taken? (if you know)",
+    "takenHint": "For example: 2024, or about 1980",
+    "credit": "Name to thank (if you like)",
+    "notSend": "Please send no pictures in which people or number plates can be recognised, and none from inside a home.",
+    "agree": "I made this, or I may give it. The project may keep, change and publish it for free, with my name if I gave one.",
+    "send": "Send",
+    "sending": "Sending {i} of {n} …",
+    "needPlace": "Please choose the building first.",
+    "needPhotos": "Please choose photographs first.",
+    "needModel": "Please choose a model first that can be used.",
+    "thanks": "Thank you!",
+    "thanksText": "It has arrived. Somebody from the project looks at it now.",
+    "follow": "See what becomes of it",
+    "another": "Send something else",
+    "toTown": "Back to the town",
+    "noneSent": "You have not sent anything yet.",
+    "noneHere": "There is nothing here.",
+    "state": "Status",
+    "status-received": "Received",
+    "status-accepted": "Accepted",
+    "status-rejected": "Not accepted",
+    "status-built": "Built into the town",
+    "by": "From {name}",
+    "byNobody": "Without an account",
+    "thankTo": "Name to thank: {name}",
+    "takenAt": "Taken: {when}",
+    "origin": "Place in the town: x {x}, z {z}",
+    "inTown": "See the place in the town",
+    "picture": "Photograph {i} of {n}",
+    "look": "Look at it in 3D",
+    "download": "Download ({size} MB)",
+    "sort": "Good for",
+    "sort-town": "The town itself",
+    "sort-reference": "Only to look at",
+    "sort-history": "History",
+    "note": "Words to the sender",
+    "noteHint": "Whoever has an account can read this.",
+    "accept": "Accept",
+    "reject": "Do not accept",
+    "build": "It is built into the town",
+    "unbuild": "It is not built in yet",
+    "clear": "Remove the files",
+    "clearNote": "For pictures that may not be here. The files are gone for good. The rest stays.",
+    "clearSure": "Yes, remove them",
+    "cleared": "The files were removed.",
+    "drop": "Click, or drop files here",
+    "fromMaps": "Position from Google Maps, or where I am",
+    "position": "Link or numbers",
+    "positionHint": "In Google Maps, hold your finger on the building, then share the place and paste the link. Or paste numbers like 32.83122, 3.76574.",
+    "showPlace": "Show it on the map",
+    "whereIAm": "Where I am now",
+    "noPosition": "There is no position in this text. Please paste a link of Google Maps, or two numbers.",
+    "notInTown": "This position is not in Berriane.",
+    "legend": "Drag the map to move it. Tap a building to choose it.",
+    "legendLandmark": "Landmark",
+    "legendHouse": "House",
+    "legendGrove": "Palm grove",
+    "legendChosen": "Your choice",
+    "oldTown": "Old town"
+  },
+  "site": {
+    "home": "Home",
+    "theTown": "The town in 3D",
+    "guide": "Guide",
+    "faq": "Questions",
+    "about": "About the project",
+    "contact": "Contact",
+    "menu": "Pages",
+    "lead": "An initiative to describe the town of Berriane in Algeria: its streets, its landmarks and its history. Walk through it in 3D, and help to make it complete.",
+    "enter": "Enter the town",
+    "picture": "The old town of Berriane with its minaret, as this project shows it",
+    "see": "See",
+    "seeText": "Fly over the old town, the palm grove and the new quarters, or walk through the streets, at noon, at sunset and at night.",
+    "learn": "Learn",
+    "learnText": "Read about mosques, the souk, schools and cemeteries, each with its sources. The page also says what is not certain.",
+    "help": "Help",
+    "helpText": "Many buildings have no photograph yet. Give one, or let an AI make a 3D model from your pictures. We show you how, step by step.",
+    "numbers": "The project in numbers",
+    "visits": "Visits",
+    "contributors": "Contributors",
+    "auditors": "Auditors",
+    "developers": "Developers",
+    "received": "Contributions",
+    "built": "Built into the town",
+    "numbersNote": "A visit counts once for each browser and day. We keep only the number, not who it was. Contributors are people with an account who have sent something.",
+    "how": "How to help",
+    "how1": "Choose a building",
+    "how1Text": "From the list of landmarks, or any house on the map.",
+    "how2": "Give what you have",
+    "how2Text": "Photographs, new or old, or a 3D model. No account is needed.",
+    "how3": "We check it and build it in",
+    "how3Text": "An auditor looks at it, and a developer builds it into the town. With an account you can follow this.",
+    "more": "Read the guide",
+    "people": "People who help",
+    "peopleNote": "Only those stand here who said that everybody may see their name. Many more help.",
+    "gave": "Accepted contributions: {n}",
+    "footer": "A voluntary project, free for everybody, without advertising.",
+    "contactIntro": "Did you find a mistake? Do you know more about a place, or do you want something removed? Write to us. Only the administrators read it.",
+    "contactPictures": "Do you have photographs or a 3D model? They have a page of their own:",
+    "message": "Your message",
+    "reach": "How can we answer you? (if you like)",
+    "reachHint": "A telephone number or an address. It is only used to answer you.",
+    "sendMessage": "Send the message",
+    "thanks": "Thank you. Your message has arrived.",
+    "scroll": "Scroll to fly over the town",
+    "headline": "A town in the desert, rebuilt house by house",
+    "statement": "Every street stands where it really is. Every landmark has its sources. And where nobody knows, the page says so. What is still missing, only people from Berriane can give.",
+    "call": "Is your street already right?",
+    "callText": "Look for it in the town. If something is missing, a photograph is enough.",
+    "play": "Play the 3D flight",
+    "movement": "Animations"
   },
   "categories": {
     "old town": "Old town",
@@ -265,10 +463,6 @@
     "surfaces": {
       "name": "Surfaces of walls and ground",
       "changes": "Made smaller and packed together. Their colour was taken out."
-    },
-    "movements": {
-      "name": "Movements of the visitor",
-      "changes": "Only the skeleton and seven movements. The body was made for this page."
     },
     "photographs": {
       "name": "Photographs",
@@ -635,6 +829,107 @@
         "Pictures of other towns of the M'zab were never used as a model for a building.",
         "Most photographs could only be compared, not shown, because their licence does not allow it."
       ]
+    }
+  ],
+  "guide": [
+    {
+      "title": "Look at the town",
+      "text": [
+        "The first visit begins with a short flight. Any key or a tap ends it.",
+        "From above: drag to turn, and scroll or move two fingers to come nearer. Click a building to read about it.",
+        "On foot: choose “Walk”. Move with W A S D or the arrows, look around with the mouse, and hold Shift to run. On a telephone one thumb walks and the other looks around.",
+        "Under “Places” you can search for a landmark, and under “Light” choose the time of day."
+      ]
+    },
+    {
+      "title": "Give photographs",
+      "text": [
+        "Open “Contribute”, choose the building, and choose up to eight pictures. Write in a sentence what they show.",
+        "Good are: each side straight from the front, one picture from a corner, and the main door. Old family pictures of streets and buildings help a lot, too.",
+        "Please wait until nobody is in the picture. Ask before you photograph a private house."
+      ]
+    },
+    {
+      "title": "Make a 3D model with an AI",
+      "text": [
+        "1. Open “Contribute”, choose the building, and choose “3D model”.",
+        "2. Copy the request that we have written for this building. It holds its outline, its size and all rules.",
+        "3. Open an AI, for example Claude (claude.ai). Paste the request, add your photographs, and send.",
+        "4. The AI first says what it sees, and asks a few questions. Answer them. What you do not know stays plain.",
+        "5. It gives you a file that ends in .glb. Put it into our page. You see it at once on the real outline, beside a person.",
+        "6. If something is wrong, the page says it in sentences. Copy them, give them to the AI, and it corrects the model. Then send it."
+      ]
+    },
+    {
+      "title": "What happens next",
+      "text": [
+        "An auditor looks at everything and says whether it can be used. A developer then builds it into the town.",
+        "With an account you find each step under “What I sent”, and words from the team. Without an account you cannot follow it."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "title": "What is this project?",
+      "text": [
+        "An initiative to describe the town of Berriane in Ghardaïa Province, Algeria. It rebuilds the real town in 3D and tells what is known about its places."
+      ]
+    },
+    {
+      "title": "Does it cost anything?",
+      "text": ["No. The project is voluntary. There is nothing to buy and no advertising."]
+    },
+    {
+      "title": "Does the town really look like this?",
+      "text": [
+        "Streets, landmarks and most houses stand where they really are. The look of ordinary houses follows rules learnt from photographs. For each landmark the page says how sure its place and its look are."
+      ]
+    },
+    {
+      "title": "Do I need an account?",
+      "text": [
+        "No. You can see the town and contribute without one. With an account you can follow what becomes of your contributions. Anybody can sign in with Google."
+      ]
+    },
+    {
+      "title": "Which files can I give?",
+      "text": [
+        "Photographs as JPEG, PNG or WebP, up to eight at once. 3D models as .glb, up to 10 MB. No people who can be recognised, no number plates, and nothing from inside a home."
+      ]
+    },
+    {
+      "title": "I know nothing about 3D. Can I make a model?",
+      "text": [
+        "Yes. An AI like Claude makes it from your photographs. We give you the text for it. Some AIs are free up to a limit each day, others cost money: that is between you and them."
+      ]
+    },
+    {
+      "title": "Why is what I sent not on the page?",
+      "text": [
+        "Nothing appears by itself. An auditor checks it, and a developer builds it in by hand. All of them are volunteers, so it can take a while."
+      ]
+    },
+    {
+      "title": "Can everybody see my name?",
+      "text": [
+        "Only if you want it. In the dashboard, under “My account”, you can say that your name may be shown on the home page, and take it back at any time."
+      ]
+    },
+    {
+      "title": "What do you know about me?",
+      "text": [
+        "Without an account nothing but a number: how many visits there were on a day. With an account your name, your role, your Google address or user name, and what you send. There is one cookie, which keeps you signed in, and no tracking."
+      ]
+    },
+    {
+      "title": "The town does not open or is slow.",
+      "text": [
+        "It needs a browser from recent years with WebGL 2, and some seconds for the first picture. Close other pages, and choose “Simple” as the quality under “Settings”."
+      ]
+    },
+    {
+      "title": "I found a mistake, or want something removed.",
+      "text": ["Please write to us under “Contact” and say which place it is about."]
     }
   ]
 }

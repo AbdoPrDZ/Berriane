@@ -15,7 +15,7 @@ const doing = (page: Page, motion: string) =>
 async function begin(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/#walk=-72,-77,97,0");
+  await page.goto("/town/#walk=-72,-77,97,0");
   await uncovered(page);
   await expect(page.locator("html[data-mode=walk]")).toBeAttached({ timeout: 20_000 });
   await page.getByRole("button", { name: "Own eyes" }).click();
@@ -59,14 +59,14 @@ test("has every shader ready before a fast run through the town", async ({ page 
   const before = await made();
   expect(before).toBeGreaterThan(10);
   // Along the main road, past trees, rocks and houses that were not there before.
-  await page.goto("/#walk=-227,383,133,0");
+  await page.goto("/town/#walk=-227,383,133,0");
   await page.keyboard.down("KeyW");
   for (let step = 0; step < 3; step++) await page.keyboard.press("ShiftLeft", { delay: 40 });
   await page.waitForTimeout(3000);
   await page.keyboard.up("KeyW");
   // Trees with broad leaves, palms, a yard, and a board with writing.
   for (const place of ["-225,-85,60,0", "187,-333,115,0", "-203,175,325,5", "-125,476,121,0"]) {
-    await page.goto(`/#walk=${place}`);
+    await page.goto(`/town/#walk=${place}`);
     await page.waitForTimeout(700);
   }
   expect(await made()).toBe(before);
@@ -103,6 +103,13 @@ test.describe("on a touch screen", () => {
   test("walks with the stick, looks around and jumps", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "Playwright can move fingers only in Chromium");
     const errors = await begin(page);
+    // Only the street is seen, until somebody asks for the buttons.
+    const ways = page.getByRole("button", { name: "Overview" });
+    await expect(ways).toBeHidden();
+    await page.getByRole("button", { name: "Show the buttons" }).tap();
+    await expect(ways).toBeInViewport({ ratio: 1 });
+    await page.getByRole("button", { name: "Hide the buttons" }).tap();
+    await expect(ways).toBeHidden();
     const start = await visitor(page);
     const phone = await page.context().newCDPSession(page);
     const touch = (type: "touchStart" | "touchMove" | "touchEnd", points: [number, number][]) =>

@@ -8,6 +8,7 @@ import {
   PEOPLE_AT_ONCE,
   ROLES,
   username as usernameForm,
+  type changeMe,
   type changePerson,
   type findPeople,
   type LinkFor,
@@ -18,7 +19,7 @@ import {
   type Person,
   type Role,
   type useLink,
-} from "../src/data/account.ts";
+} from "../ui/src/data/account.ts";
 import { LOCKS, type Database, type Transaction } from "./database.ts";
 import type { GooglePerson } from "./google.ts";
 import { Refused } from "./refusal.ts";
@@ -34,16 +35,18 @@ interface Row {
   role: Role;
   email: string | null;
   username: string | null;
+  public: boolean;
   created_at: Date;
   archived_at: Date | null;
 }
 
-const asMe = ({ id, name, role, email, username }: Row): Me => ({
+const asMe = ({ id, name, role, email, username, ...row }: Row): Me => ({
   id,
   name,
   role,
   kind: email === null ? "local" : "google",
   known: email ?? username!,
+  public: row.public,
 });
 const asPerson = (row: Row): Person => ({
   ...asMe(row),
@@ -255,8 +258,13 @@ export const takeBackLink = (sql: Database, by: string, id: string) =>
 
 // People
 
-export async function rename(sql: Database, id: string, name: string): Promise<Me> {
-  const [row] = await sql<Row[]>`update people set name = ${name} where id = ${id} returning *`;
+export async function changeOwn(
+  sql: Database,
+  id: string,
+  { name, public: seen }: z.infer<typeof changeMe>,
+): Promise<Me> {
+  const [row] = await sql<Row[]>`update people set name = coalesce(${name ?? null}, name),
+    public = coalesce(${seen ?? null}, public) where id = ${id} returning *`;
   return asMe(row!);
 }
 

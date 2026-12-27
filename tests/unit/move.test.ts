@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { readAddress } from "../../src/camera/address.ts";
-import { NOTHING, wishOf } from "../../src/camera/keys.ts";
-import { Mover, type Mode } from "../../src/camera/move.ts";
-import { START } from "../../src/camera/orbit.ts";
-import { EYE, Paths } from "../../src/core/walk.ts";
-import { Walls } from "../../src/core/walls.ts";
-import { obstaclesOf } from "../../src/world/obstacles.ts";
+import { readAddress } from "../../ui/src/camera/address.ts";
+import { NOTHING, wishOf } from "../../ui/src/camera/keys.ts";
+import { Mover, type Mode } from "../../ui/src/camera/move.ts";
+import { START } from "../../ui/src/camera/orbit.ts";
+import { EYE, Paths } from "../../ui/src/core/walk.ts";
+import { Walls } from "../../ui/src/core/walls.ts";
+import { obstaclesOf } from "../../ui/src/world/obstacles.ts";
 import { ground, ksar, streetMap, streets, town, outside, islands } from "../support/town.ts";
 
 const { barriers, floors } = obstaclesOf(town, outside, { streets, ring: ksar, islands });

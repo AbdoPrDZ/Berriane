@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { fromHalf, toHalf } from "../../src/core/half.ts";
-import { sunOf, towards } from "../../src/core/sun.ts";
-import { adapted, brightness, type Pictures } from "../../src/lighting/eye.ts";
-import { ZONES, type Zone } from "../../src/lighting/frames.ts";
-import { light, prepare } from "../../src/lighting/zones.ts";
+import { fromHalf, toHalf } from "../../ui/src/core/half.ts";
+import { sunOf, towards } from "../../ui/src/core/sun.ts";
+import { adapted, brightness, type Pictures } from "../../ui/src/lighting/eye.ts";
+import { ZONES, type Zone } from "../../ui/src/lighting/frames.ts";
+import { light, prepare } from "../../ui/src/lighting/zones.ts";
 import { ground, town, outside } from "../support/town.ts";
 
 describe("numbers in 16 bits", () => {

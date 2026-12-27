@@ -20,7 +20,11 @@ export const launch = (...more: string[]) => chromium.launch({ args: [...DRAWING
 
 /** Serves the finished build. */
 export async function serve(port: number) {
-  const server = await preview({ root, logLevel: "warn", preview: { port, strictPort: true } });
+  const server = await preview({
+    root: join(root, "ui"),
+    logLevel: "warn",
+    preview: { port, strictPort: true },
+  });
   // Counted here and not in the page, which knows nothing of what its background workers fetch.
   const lines = new Set<Socket>();
   server.httpServer.on("connection", (line: Socket) => lines.add(line));

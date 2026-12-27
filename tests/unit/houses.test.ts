@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AIR, packHouses, readHouses, STREET } from "../../src/core/houses.ts";
+import { AIR, packHouses, readHouses, STREET } from "../../ui/src/core/houses.ts";
 import {
   areaOf,
   boxOf,
@@ -10,7 +10,7 @@ import {
   signedArea,
   triangles,
   type Point,
-} from "../../src/core/shapes.ts";
+} from "../../ui/src/core/shapes.ts";
 import { ground, houses, ksar, open, readPacked, streetMap } from "../support/town.ts";
 
 const middle = (list: number[]) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)]!;

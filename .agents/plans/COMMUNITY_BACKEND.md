@@ -16,7 +16,7 @@ Progress: [`../plans.progress/COMMUNITY_BACKEND.progress.md`](../plans.progress/
 | Thing | Name |
 |---|---|
 | Server | `server/`, started with `npm run server` |
-| Forms shared by page and server | `src/data/account.ts` |
+| Forms shared by page and server | `ui/src/data/account.ts` |
 | Tables | `people`, `links`, `sessions`, `events`, `migrations` |
 | Database for development | `docker/dev.yml`, started with `npm run db` |
 | Server tests | `tests/server/`, run with `npm run test:server` |
@@ -40,7 +40,7 @@ Done when: `npm run db` and `npm run server` start, and health answers.
 
 ## Phase 2: Local accounts and links
 
-Files: `server/secrets.ts`, `accounts.ts`, `throttle.ts`, `invite.ts`, `src/data/account.ts` (all new), `server/app.ts`.
+Files: `server/secrets.ts`, `accounts.ts`, `throttle.ts`, `invite.ts`, `ui/src/data/account.ts` (all new), `server/app.ts`.
 
 - 2.1 Passwords and secrets, kept only as hashes.
 - 2.2 Links: make, check, use once, take back, run out.
@@ -82,8 +82,8 @@ Done when: no role reaches more than the blueprint says.
 
 ## Phase 5: The pages
 
-Files: `src/pages/`, `account/index.html`, `dashboard/index.html`, `src/base.css`, `src/store/account.ts`, `src/data/server.ts`, `tests/e2e/account.spec.ts` (new), `src/ui/Tools.tsx`,
-`data/texts/*.json`, `src/data/schemas.ts`, `vite.config.ts`.
+Files: `ui/src/pages/`, `account/index.html`, `dashboard/index.html`, `ui/src/base.css`, `ui/src/store/account.ts`, `ui/src/data/server.ts`, `tests/e2e/account.spec.ts` (new), `ui/src/ui/Tools.tsx`,
+`data/texts/*.json`, `ui/src/data/schemas.ts`, `ui/vite.config.ts`.
 
 - 5.1 The page `/account/`, and a link to it in the town. It says so when the server cannot be reached.
 - 5.2 Open an invitation link, choose user name and password.

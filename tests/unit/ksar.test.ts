@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { STREET } from "../../src/core/houses.ts";
-import { distance, inside, nearestOn, type Point } from "../../src/core/shapes.ts";
-import { drawHouses, tilesOf } from "../../src/world/architecture/ksar/draw.ts";
-import { designsOf, type Front, type Hole } from "../../src/world/architecture/ksar/rules.ts";
-import { drawKsar, drawTile, FAR, GONE } from "../../src/world/architecture/ksar/tiles.ts";
-import { shopsBeside } from "../../src/world/landmarks/market-street.ts";
-import type { Solid } from "../../src/world/shapes/builder.ts";
+import { STREET } from "../../ui/src/core/houses.ts";
+import { distance, inside, nearestOn, type Point } from "../../ui/src/core/shapes.ts";
+import { drawHouses, tilesOf } from "../../ui/src/world/architecture/ksar/draw.ts";
+import { designsOf, type Front, type Hole } from "../../ui/src/world/architecture/ksar/rules.ts";
+import { drawKsar, drawTile, FAR, GONE } from "../../ui/src/world/architecture/ksar/tiles.ts";
+import { shopsBeside } from "../../ui/src/world/landmarks/market-street.ts";
+import type { Solid } from "../../ui/src/world/shapes/builder.ts";
 import { ground, houses, sites, town } from "../support/town.ts";
 
 const { designs, walls } = town;

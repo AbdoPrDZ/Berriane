@@ -1,8 +1,8 @@
 // How high the houses are, where they stand on the slope, and how high their terraces lie.
 
-import { chanceOf, seedOf } from "../../src/core/chance.ts";
-import type { Ground } from "../../src/core/ground.ts";
-import { AIR, ROAD, STREET, type House, type Quarter } from "../../src/core/houses.ts";
+import { chanceOf, seedOf } from "../../ui/src/core/chance.ts";
+import type { Ground } from "../../ui/src/core/ground.ts";
+import { AIR, ROAD, STREET, type House, type Quarter } from "../../ui/src/core/houses.ts";
 import {
   areaOf,
   centreOf,
@@ -11,9 +11,9 @@ import {
   pointsOn,
   signedArea,
   type Point,
-} from "../../src/core/shapes.ts";
-import type { Corrections } from "../../src/data/schemas.ts";
-import type { StreetMap } from "../../src/core/streets.ts";
+} from "../../ui/src/core/shapes.ts";
+import type { Corrections } from "../../ui/src/data/schemas.ts";
+import type { StreetMap } from "../../ui/src/core/streets.ts";
 import type { Plot } from "./plots.ts";
 import type { QuarterPlot } from "./quarters.ts";
 

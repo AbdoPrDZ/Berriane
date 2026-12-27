@@ -1,4 +1,4 @@
-// Makes the files of `public/assets/` from the collected maps. Needs `assets/download/`:
+// Makes the files of `ui/public/assets/` from the collected maps. Needs `assets/download/`:
 //   npm run geo
 
 import {
@@ -9,9 +9,9 @@ import {
   nearestOn,
   pointsOn,
   type Point,
-} from "../src/core/shapes.ts";
-import { packHouses, packQuarters } from "../src/core/houses.ts";
-import { StreetMap, type Street } from "../src/core/streets.ts";
+} from "../ui/src/core/shapes.ts";
+import { packHouses, packQuarters } from "../ui/src/core/houses.ts";
+import { StreetMap, type Street } from "../ui/src/core/streets.ts";
 import {
   corrections as schema,
   landmarkDatabase,
@@ -19,10 +19,10 @@ import {
   plantRules,
   quarterRules,
   type Corrections,
-} from "../src/data/schemas.ts";
+} from "../ui/src/data/schemas.ts";
 import { CREDITS, FROM, keep, publish, readJson, squeeze } from "./lib/files.ts";
 import { areaOfShapes, cut, openPlaces, streetGround } from "./geo/blocks.ts";
-import { packGrove } from "../src/core/plants.ts";
+import { packGrove } from "../ui/src/core/plants.ts";
 import { plantGrove, withGroves } from "./geo/grove.ts";
 import { raise, raiseQuarters, tidied } from "./geo/heights.ts";
 import { makePlots, walkedGround } from "./geo/plots.ts";

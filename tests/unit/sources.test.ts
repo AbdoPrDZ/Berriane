@@ -30,7 +30,7 @@ const DOWNLOADS = [
 let root: string;
 const folders = () => ({
   downloads: join(root, "download"),
-  site: join(root, "public"),
+  site: join(root, "ui/public"),
   build: join(root, "dist"),
   data: join(root, "data"),
 });
@@ -57,7 +57,7 @@ beforeEach(async () => {
   root = mkdtempSync(join(tmpdir(), "sources-"));
   put("download/INDEX.md", INDEX);
   for (const path of DOWNLOADS) put(`download/${path}`, `content of ${path}`);
-  put("public/icon.svg", "<svg/>");
+  put("ui/public/icon.svg", "<svg/>");
   put("dist/index.html", "<html>");
   records();
   await update();
@@ -92,15 +92,15 @@ for (const collected of [true, false])
     });
 
     it("accepts a project that is in order", async () => {
-      put("public/assets/market.webp", "small market");
+      put("ui/public/assets/market.webp", "small market");
       records(record("market.webp", ["images/free.jpg"]));
       expect(await problems()).toEqual([]);
     });
 
     it("finds a reference picture in public/, under another name", async () => {
-      put("public/textures/wall.jpg", "content of images/secret.jpg");
+      put("ui/public/textures/wall.jpg", "content of images/secret.jpg");
       expect(await problems()).toEqual([
-        "public/textures/wall.jpg is assets/download/images/secret.jpg, which may not be published",
+        "ui/public/textures/wall.jpg is assets/download/images/secret.jpg, which may not be published",
       ]);
     });
 
@@ -112,19 +112,19 @@ for (const collected of [true, false])
     });
 
     it("finds a file without a record, and a record without a file", async () => {
-      put("public/assets/unknown.bin", "?");
+      put("ui/public/assets/unknown.bin", "?");
       records(record("gone.bin"));
       expect(await problems()).toEqual([
         "data/assets.json names gone.bin, which does not exist",
-        "public/assets/unknown.bin has no record in data/assets.json",
+        "ui/public/assets/unknown.bin has no record in data/assets.json",
       ]);
     });
 
     it("finds a changed copy of a reference picture by its record", async () => {
-      put("public/assets/wall.webp", "small secret");
+      put("ui/public/assets/wall.webp", "small secret");
       records(record("wall.webp", ["images/secret.jpg"]));
       expect(await problems()).toEqual([
-        "public/assets/wall.webp is made from images/secret.jpg, which may not be published",
+        "ui/public/assets/wall.webp is made from images/secret.jpg, which may not be published",
       ]);
     });
   });
@@ -135,10 +135,10 @@ it("finds a list that does not fit the downloads any more", async () => {
 });
 
 it("finds a record that names a download which does not exist", async () => {
-  put("public/assets/a.bin", "a");
+  put("ui/public/assets/a.bin", "a");
   records(record("a.bin", ["images/fre.jpg"]));
   expect(await problems()).toEqual([
-    "public/assets/a.bin is made from images/fre.jpg, which is not a download",
+    "ui/public/assets/a.bin is made from images/fre.jpg, which is not a download",
   ]);
 });
 

@@ -3,7 +3,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 const CORE =
-  "src/core runs without React, Three.js and a browser, so the scripts and the tests can use it. Move this to another folder.";
+  "ui/src/core runs without React, Three.js and a browser, so the scripts and the tests can use it. Move this to another folder.";
 
 /** Node runs the scripts, and what they import from src/, without a compiler. */
 const withEnding = {
@@ -26,7 +26,7 @@ export default defineConfig([
     "coverage/**",
     "dist/**",
     "playwright-report/**",
-    "public/**",
+    "ui/public/**",
     "test-results/**",
   ]),
   {
@@ -36,17 +36,17 @@ export default defineConfig([
     rules: imports(withEnding),
   },
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: ["ui/src/**/*.{ts,tsx}"],
     extends: [reactHooks.configs.flat.recommended],
     rules: imports(withEnding, onlyScripts),
   },
   {
     // Cameras, materials and shapes are changed directly for each picture. React only puts them in place.
-    files: ["src/{world,camera,lighting}/**/*.{ts,tsx}"],
+    files: ["ui/src/{world,camera,lighting}/**/*.{ts,tsx}"],
     rules: { "react-hooks/immutability": "off" },
   },
   {
-    files: ["src/core/**/*.{ts,tsx}"],
+    files: ["ui/src/core/**/*.{ts,tsx}"],
     rules: {
       ...imports(
         withEnding,
@@ -65,7 +65,7 @@ export default defineConfig([
         "error",
         {
           selector: "ImportExpression",
-          message: "Use a normal import in src/core, so the import rule can check it.",
+          message: "Use a normal import in ui/src/core, so the import rule can check it.",
         },
       ],
     },

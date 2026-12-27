@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { assetRecords, type AssetRecords } from "../../src/data/schemas.ts";
+import { assetRecords, type AssetRecords } from "../../ui/src/data/schemas.ts";
 
 export const root = join(import.meta.dirname, "../..");
 /** Where the made files go. The tests send them somewhere else. */
@@ -34,11 +34,6 @@ export const CREDITS = {
     source: "https://s2maps.eu",
     licence: "CC BY 4.0",
   },
-  movements: {
-    author: "Quaternius",
-    source: "https://opengameart.org/content/universal-animation-library",
-    licence: "CC0 1.0",
-  },
   project: { author: "This project", source: "This project", licence: "As the project" },
   plex: {
     author: "IBM Plex Sans Arabic, © 2019 IBM Corp.",
@@ -59,16 +54,16 @@ export const FROM = {
   sentinel: "satellite/sentinel2_cloudless_2016.jpg",
 };
 
-/** Writes a file of `public/assets/` and its record in `data/assets.json`. */
+/** Writes a file of `ui/public/assets/` and its record in `data/assets.json`. */
 export function publish(
   file: string,
   content: Uint8Array | string,
   about: Omit<AssetRecords["files"][number], "file">,
 ) {
-  const path = join(out, "public/assets", file);
+  const path = join(out, "ui/public/assets", file);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, content);
-  console.log(`  public/assets/${file}: ${Math.round(content.length / 1024)} kB`);
+  console.log(`  ui/public/assets/${file}: ${Math.round(content.length / 1024)} kB`);
   if (out !== root) return;
   const records = assetRecords.parse(readJson("data/assets.json"));
   const files = [...records.files.filter((one) => one.file !== file), { file, ...about }];

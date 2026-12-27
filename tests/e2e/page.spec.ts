@@ -4,7 +4,7 @@ import { expect, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { barriers, test, uncovered } from "./support.ts";
 
-async function open(page: Page, address = "/?lang=en") {
+async function open(page: Page, address = "/town/?lang=en") {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
@@ -24,13 +24,13 @@ const LANGUAGES = {
 for (const [language, { dir, places, find, found }] of Object.entries(LANGUAGES))
   test(`can be used by everybody in "${language}"`, async ({ page }) => {
     test.setTimeout(60_000);
-    const errors = await open(page, `/?lang=${language}`);
+    const errors = await open(page, `/town/?lang=${language}`);
     await expect(page.locator("html")).toHaveAttribute("lang", language);
     await expect(page.locator("html")).toHaveAttribute("dir", dir);
     expect(await barriers(page)).toEqual([]);
 
     const panel = page.locator(".panel");
-    const buttons = page.locator(".tools button");
+    const buttons = page.locator(".tools button:visible");
     await expect(buttons).toHaveCount(5);
     for (const which of [0, 2, 3, 4]) {
       await buttons.nth(which).click();
@@ -102,7 +102,7 @@ test("leads with the keyboard alone from the search to the door of the mosque", 
 test("reaches every button with the Tab key, and gives the keyboard back", async ({ page }) => {
   await open(page);
   const names = new Set<string>();
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 60; i++) {
     await page.keyboard.press("Tab");
     names.add(
       await page.evaluate(() => {
@@ -132,7 +132,7 @@ test("reaches every button with the Tab key, and gives the keyboard back", async
 
 test("opens a landmark by a click on it, and not by dragging the town", async ({ page }) => {
   // From steeply above, so its minaret is never in front of the mosque, however far the town turns.
-  await open(page, "/?lang=en&#orbit=80,-148,40,75,160");
+  await open(page, "/town/?lang=en&#orbit=80,-148,40,75,160");
   await expect(page.locator("html[data-quiet=yes]")).toBeAttached({ timeout: 40_000 });
   // The names would lie over it.
   await page.evaluate(() =>
@@ -148,7 +148,7 @@ test("opens a landmark by a click on it, and not by dragging the town", async ({
 });
 
 test("colours the town by what is known", async ({ page }) => {
-  const errors = await open(page, "/?lang=en&light=midday");
+  const errors = await open(page, "/town/?lang=en&light=midday");
   await expect(page.locator("html[data-quiet=yes]")).toBeAttached({ timeout: 40_000 });
   const picture = async () => {
     const box = { x: 420, y: 200, width: 400, height: 400 };
@@ -174,7 +174,7 @@ test("remembers the language, and says what is not known", async ({ page }) => {
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByRole("radio", { name: "Français" }).check();
   await expect(page.getByRole("heading", { level: 2 })).toHaveText("Réglages");
-  await page.goto("/");
+  await page.goto("/town/");
   await expect(page.getByRole("button", { name: "Lieux" })).toBeVisible({ timeout: 20_000 });
   await page.getByRole("button", { name: "Lieux" }).click();
   await page.getByRole("searchbox").fill("cheikh amer est");

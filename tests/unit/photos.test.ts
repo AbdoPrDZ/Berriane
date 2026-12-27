@@ -10,10 +10,10 @@ import {
   type Eye,
   type Hints,
   type Known,
-} from "../../src/core/camera-fit.ts";
-import { chanceOf } from "../../src/core/chance.ts";
-import { fitPhoto, measure } from "../../src/core/photo-fit.ts";
-import { photoRecords } from "../../src/data/schemas.ts";
+} from "../../ui/src/core/camera-fit.ts";
+import { chanceOf } from "../../ui/src/core/chance.ts";
+import { fitPhoto, measure } from "../../ui/src/core/photo-fit.ts";
+import { photoRecords } from "../../ui/src/data/schemas.ts";
 import { ground, root } from "../support/town.ts";
 
 const real: Eye = { x: 420, y: 560, z: 180, turn: -1.1, tilt: 0.06, lean: 0.01, lens: 1.4 };

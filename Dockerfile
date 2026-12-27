@@ -11,13 +11,15 @@ RUN npm run build
 
 FROM node:26.13.0-slim AS server
 WORKDIR /app
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=8787
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=8787 FILES=/files
 # What only the pages need is in devDependencies: it is part of the finished files.
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev --no-audit --no-fund
 COPY server server
-# The forms that pages and server share.
-COPY src/data/account.ts src/data/account.ts
+# What pages and server share.
+COPY ui/src/data/account.ts ui/src/data/contribution.ts ui/src/data/glb.ts ui/src/data/position.ts ui/src/data/public.ts ui/src/data/
+# The volume for what people send takes its owner from here.
+RUN mkdir /files && chown node:node /files
 USER node
 EXPOSE 8787
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \

@@ -2,7 +2,7 @@
 
 import { join } from "node:path";
 import sharp from "sharp";
-import { LAYERS } from "../../src/world/materials/layers.ts";
+import { LAYERS } from "../../ui/src/world/materials/layers.ts";
 import { download, publish } from "./files.ts";
 
 const linear = Float32Array.from({ length: 256 }, (_, i) => {

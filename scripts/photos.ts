@@ -5,15 +5,15 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
-import { Ground } from "../src/core/ground.ts";
-import { fitPhoto, measure } from "../src/core/photo-fit.ts";
-import { photoRecords } from "../src/data/schemas.ts";
+import { Ground } from "../ui/src/core/ground.ts";
+import { fitPhoto, measure } from "../ui/src/core/photo-fit.ts";
+import { photoRecords } from "../ui/src/data/schemas.ts";
 
 const root = join(import.meta.dirname, "..");
 const { limit, photos } = photoRecords.parse(
   JSON.parse(readFileSync(join(root, "data/photos.json"), "utf8")),
 );
-const ground = Ground.from(gunzipSync(readFileSync(join(root, "public/assets/terrain.bin"))));
+const ground = Ground.from(gunzipSync(readFileSync(join(root, "ui/public/assets/terrain.bin"))));
 const heights = (x: number, z: number) => ground.at(x, z);
 const degrees = (value: number) => ((value * 180) / Math.PI).toFixed(1);
 

@@ -1,16 +1,16 @@
 // What the page needs to know about the landmarks: names, places, views. The sentences are in data/texts/.
 
-import { toPlace } from "../../src/core/place.ts";
-import { boxOf, inside, type Point } from "../../src/core/shapes.ts";
+import { toPlace } from "../../ui/src/core/place.ts";
+import { boxOf, inside, type Point } from "../../ui/src/core/shapes.ts";
 import type {
   Landmark,
   LandmarkDatabase,
   LandmarkFile,
   PictureList,
-} from "../../src/data/schemas.ts";
-import { drawLandmarks, type Drawn } from "../../src/world/landmarks/draw.ts";
-import type { View } from "../../src/world/landmarks/landmark.ts";
-import type { Town } from "../../src/world/town.ts";
+} from "../../ui/src/data/schemas.ts";
+import { drawLandmarks, type Drawn } from "../../ui/src/world/landmarks/draw.ts";
+import type { View } from "../../ui/src/world/landmarks/landmark.ts";
+import type { Town } from "../../ui/src/world/town.ts";
 import { sizeOf } from "../lib/pictures.ts";
 
 /** Metres of the eyes of a grown-up above the ground. */

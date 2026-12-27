@@ -1,0 +1,149 @@
+# Progress: Photographs and 3D models from people
+
+Plan: [`../plans/COMMUNITY_CONTRIBUTIONS.md`](../plans/COMMUNITY_CONTRIBUTIONS.md).
+Design: [`../blueprints/COMMUNITY_CONTRIBUTIONS.md`](../blueprints/COMMUNITY_CONTRIBUTIONS.md).
+
+Tick a box when the task is done **and** its tests pass. Status per phase:
+`not started` · `in progress` · `blocked` · `done`.
+
+## Summary
+
+| # | Phase | Status | Started | Finished |
+|---|---|---|---|---|
+| 1 | Server | done | 2026-12-27 | 2026-12-27 |
+| 2 | The request and the page | in progress (waiting on the user) | 2026-12-27 |  |
+| 3 | The team | done | 2026-12-27 | 2026-12-27 |
+| 4 | Docker and docs | done | 2026-12-27 | 2026-12-27 |
+| 5 | The pages for everybody | done | 2026-12-27 | 2026-12-27 |
+| 6 | One application, and its look | in progress (waiting on the user) | 2026-12-27 | |
+| 7 | Name, language, sign and drone | in progress (waiting on the user) | 2026-12-27 | |
+
+## Phase 1: Server
+
+- [x] 1.1 Check of models: form of the file, size, triangles, surfaces.
+- [x] 1.2 Check of photographs, without what hides in them.
+- [x] 1.3 Taking, keeping, giving and removing files, with all limits.
+- [x] 1.4 Contributions: send, own ones, all of them, change the status.
+- [x] Tests of the plan
+- [x] Done when: the tests pass.
+- [x] Checks of "Every phase"
+
+### Phase 1 notes
+
+- 2026-12-27: `npm run test:server` 44/44 together with the accounts. A photograph with a hidden name and place comes out without them, with the same picture.
+
+## Phase 2: The request and the page
+
+- [x] 2.1 Choosing the place: landmarks and the map with houses.
+- [x] 2.2 The request, from outline, heights, neighbours and texts.
+- [x] 2.3 Photographs: make smaller, show, send.
+- [x] 2.4 Models: guide, check, look at it in 3D on its outline, send.
+- [x] 2.5 Links from the town, texts in three languages.
+- [x] Tests of the plan
+- [ ] Done when: a model that follows a real request passes the check and stands right on its outline.
+- [x] Checks of "Every phase"
+
+### Phase 2 notes
+
+- 2026-12-27: an ordinary request has about 6,300 letters, so it fits beside photographs also in a small plan of an AI. Every landmark and 200 houses give a request without gaps.
+- 2026-12-27: a block as wide and deep as the outline in the request of the town hall passes the check and stands on its outline (`contribute.spec.ts`). **Nobody has made a real building
+  with an AI and real photographs yet.** That trial decides whether the request is good, so this phase stays open.
+- Found on the way: pages in folders looked for the files of the town in the wrong place in a finished build. `src/data/root.ts` now says where the site begins.
+
+## Phase 3: The team
+
+- [x] 3.1 The list for the team, with pictures and the model in 3D.
+- [x] 3.2 Accept, reject, sort, built, remove files.
+- [x] 3.3 The own contributions, with status and note.
+- [x] Tests of the plan
+- [x] Done when: a contribution goes the whole way in the browser.
+- [x] Checks of "Every phase"
+
+### Phase 3 notes
+
+- 2026-12-27: from sending to "Built into the town" with three people in three browsers.
+
+## Phase 4: Docker and docs
+
+- [x] 4.1 A volume for the files, larger requests only for them, and how to copy them away.
+- [x] 4.2 Readme, context, and what the VPS needs.
+- [x] Tests of the plan
+- [x] Done when: the owner can bring the VPS up to date with the readme.
+- [x] Checks of "Every phase"
+
+### Phase 4 notes
+
+- 2026-12-27: tried in Docker in a project of its own: a photograph of 3.2 MB, a file that is too large, a model, a contribution, all pages, the files after the server was
+  made anew, and copying them out.
+
+## Phase 5: The pages for everybody
+
+- [x] 5.1 The home page at `/`, the town at `/town/`, and old links that still work.
+- [x] 5.2 Guide, questions, about, contact, and one menu for all pages.
+- [x] 5.3 Public numbers, and visits without knowing anybody.
+- [x] 5.4 The setting for showing one's name.
+- [x] 5.5 Messages for the administrators.
+- [x] Tests of the plan
+- [x] Done when: all of it works on the owner's computer.
+- [x] Checks of "Every phase"
+
+### Phase 5 notes
+
+- 2026-12-27: the picture of the home page is taken from the town itself (`scripts/hero.ts`), so no photograph of somebody else is needed.
+
+## Phase 6: One application, and its look
+
+- [x] 6.1 Tailwind, and the pages as one application with a sign while something loads.
+- [x] 6.2 Dialogs, questions before what is hard to undo, notices.
+- [x] 6.3 The zarbiya: colours, ground and borders.
+- [x] 6.4 Names on the map, and places from Google Maps.
+- [x] 6.5 The home page with the flight in 3D, and movements for all widgets.
+- [x] 6.6 The town on a telephone.
+- [ ] Tests of the plan
+- [ ] Done when: the owner has seen it on a computer and on a telephone.
+- [ ] Checks of "Every phase"
+
+### Phase 6 notes
+
+- 2026-12-27: the flight draws 60 pictures in a second on this computer (Core i3-1115G4), also in the size of a telephone. A real telephone was not tried.
+- 2026-12-27: a real short link of Google Maps was not tried, only answers made like those of Google.
+- 2026-12-27: the owner found that text over the flight could not be read, and that the first drawing looked like a padlock. Both were made anew.
+- 2026-12-27: the owner's computer has its animations turned off in Windows, so the pages showed almost no movement there. The home page now offers the flight all the same, and each
+  page has a switch at its end.
+- 2026-12-27: twenty photographs of carpets were looked at on Wikimedia Commons. Most show carpets of other regions, and none is used.
+
+## Phase 7: Name, language, sign and drone
+
+- [x] 7.1 The local name.
+- [x] 7.2 Tamazight.
+- [x] 7.3 The sign, and the sign at the beginning.
+- [x] 7.4 Telephones.
+- [x] 7.5 The drone.
+- [ ] Tests of the plan
+- [ ] Done when: the owner has seen it, and somebody who speaks Tamazight of the M'zab has read `ber.json`.
+- [ ] Checks of "Every phase"
+
+### Phase 7 notes
+
+- 2026-12-27: the words in `ber.json` were written by an AI and are close to the standard language and Kabyle. Nobody from the M'zab has read them.
+- 2026-12-27: the drone is made in code, so `figure.glb` and its tools are gone.
+
+## Decisions and deviations log
+
+| Date | Phase | Change | Reason |
+|---|---|---|---|
+| 2026-12-27 | 5 | Phase 5 added: home page, guide, questions, about, contact, numbers, names | Asked for by the owner while phase 2 was built |
+| 2026-12-27 | 5 | The town moved from `/` to `/town/` | The home page needs the first address. Old links are led on |
+| 2026-12-27 | 6 | Phase 6 added. `src/pages/` became `src/site/` | Asked for by the owner: Tailwind, one application, dialogs, the zarbiya, a 3D home page, names on the map |
+| 2026-12-27 | 6 | One HTML file for all pages, instead of one for each | Asked for by the owner. The site no longer works in a subfolder |
+| 2026-12-27 | 6 | The whole page side moved into `ui/`: `src/`, `public/`, `town/`, `index.html`, `vite.config.ts` | Asked for by the owner |
+| 2026-12-27 | 6 | Two free design skills used (Modern UI Design, Landing Page Design) | The owner asked for a more modern look, with free skills only |
+| 2026-12-27 | 7 | Phase 7 added | Asked for by the owner: a new sign, Tamazight, the local name, a sign at the beginning, clearer telephones, the drone |
+
+## Waiting on the user
+
+- Have somebody from Berriane read `data/texts/ber.json` and the name.
+- Make one real building: choose it on `/contribute/`, give the request and photographs to an AI, and send the model. Say where people would get stuck.
+- On the VPS, before this version: `client_max_body_size 12m;` in the site of nginx ("On a server" in `README.md`). Without it larger photographs are refused.
+- Read the Arabic texts: `contribute`, `site`, `guide` and `faq` in `data/texts/ar.json`.
+- Somebody with knowledge of the law should look at the sentence that contributors agree to (blueprint, open question 1).

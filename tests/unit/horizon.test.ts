@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { chanceOf, pick } from "../../src/core/chance.ts";
-import { Horizon, roofsOf } from "../../src/core/horizon.ts";
-import { areaOf, boxOf, centreOf, pointsOn, type Point } from "../../src/core/shapes.ts";
-import { barriersOf, Walls } from "../../src/core/walls.ts";
-import { ZONES } from "../../src/lighting/frames.ts";
-import { tilesOf } from "../../src/world/architecture/town/tiles.ts";
+import { chanceOf, pick } from "../../ui/src/core/chance.ts";
+import { Horizon, roofsOf } from "../../ui/src/core/horizon.ts";
+import { areaOf, boxOf, centreOf, pointsOn, type Point } from "../../ui/src/core/shapes.ts";
+import { barriersOf, Walls } from "../../ui/src/core/walls.ts";
+import { ZONES } from "../../ui/src/lighting/frames.ts";
+import { tilesOf } from "../../ui/src/world/architecture/town/tiles.ts";
 import { ground, houses, outside, streets } from "../support/town.ts";
 
 const at = (x: number, z: number) => ground.at(x, z);

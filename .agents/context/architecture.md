@@ -2,10 +2,11 @@
 
 ## From the start to the first picture
 
-1. `index.html` shows its own loading picture (`#cover`). `App.tsx` checks WebGL 2 and loads `world/World.tsx` later, with everything that uses
+1. `ui/town/index.html` shows the sign (`#cover`). It is `ui/splash.html`, which `ui/vite.config.ts` puts into both HTML files. The site shows it whole only on
+   the first visit in a window (`ui/src/site/main.tsx`). `App.tsx` checks WebGL 2 and loads `world/World.tsx` later, with everything that uses
    Three.js.
 2. `World` loads the ground and the streets, then mounts the parts: land, houses, quarters, grove, landmarks, signs, sky, light, camera.
-3. The heavy work is done by up to four **workers** (`src/data/background.ts` hands out jobs, `src/data/worker.ts` does them). The order of urgency is
+3. The heavy work is done by up to four **workers** (`ui/src/data/background.ts` hands out jobs, `ui/src/data/worker.ts` does them). The order of urgency is
    in `TURNS`: first picture, walls for walking, houses near the visitor, the rest, the light. Results are typed arrays.
 4. `ui/begin.ts` starts the opening flight or the first view. `document.documentElement.dataset.quiet` says "yes" when no work is left.
    Tests, `shot.ts` and `measure.ts` wait for it.
@@ -14,17 +15,17 @@ The shade of the town arrives a few seconds after the first picture. This is on 
 
 ## Layers
 
-- `src/core/`: calculations without React, Three.js or browser. Pages, workers, scripts and tests share them. ESLint forbids other imports.
-- `src/world/shapes/`: walls, doors, roofs as triangles, also without Three.js. `Builder` collects them, `Solid` is the result.
-- `src/world/landmarks/<id>.ts`: one module for each landmark. It gets ground, sites and houses, and returns a `Model`: `draw`, `barriers`,
+- `ui/src/core/`: calculations without React, Three.js or browser. Pages, workers, scripts and tests share them. ESLint forbids other imports.
+- `ui/src/world/shapes/`: walls, doors, roofs as triangles, also without Three.js. `Builder` collects them, `Solid` is the result.
+- `ui/src/world/landmarks/<id>.ts`: one module for each landmark. It gets ground, sites and houses, and returns a `Model`: `draw`, `barriers`,
   `floors`, `boards`, `marks` (uncertain parts), `views`. `registry.ts` connects it to its id in the database.
-- `src/world/**/*.tsx`: the thin part that puts results into Three.js.
-- `src/camera/move.ts` (`Mover`) holds how the visitor moves, without React. `Rig.tsx` connects it to the page and puts its functions into the
-  store `useView`. `src/player/` is the person on foot.
-- `src/store/`: Zustand. `settings` is kept in the browser, `page` is what is open, `view` is the camera, `texts` the language, `progress` is
+- `ui/src/world/**/*.tsx`: the thin part that puts results into Three.js.
+- `ui/src/camera/move.ts` (`Mover`) holds how the visitor moves, without React. `Rig.tsx` connects it to the page and puts its functions into the
+  store `useView`. `ui/src/player/` is the person on foot.
+- `ui/src/store/`: Zustand. `settings` is kept in the browser, `page` is what is open, `view` is the camera, `texts` the language, `progress` is
   outside of React.
-- `src/ui/`: panels, map, names. It never touches Three.js. Names over the town are HTML, moved by `world/Pins.tsx`.
-- `src/dev/`: helper pages, only under `npm run dev`.
+- `ui/src/ui/`: panels, map, names. It never touches Three.js. Names over the town are HTML, moved by `world/Pins.tsx`.
+- `ui/src/dev/`: helper pages, only under `npm run dev`.
 
 ## Drawing
 

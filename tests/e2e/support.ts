@@ -7,6 +7,8 @@ export const test = base.extend({
     await page.addInitScript(() => {
       const kept = JSON.parse(localStorage.getItem("berriane") ?? "{}") as object;
       localStorage.setItem("berriane", JSON.stringify({ ...kept, flown: true }));
+      // The sign at the beginning was seen, too.
+      sessionStorage.setItem("berriane-seen", "yes");
     });
     await use(page);
   },
@@ -38,6 +40,15 @@ interface Axe {
 export async function barriers(page: Page) {
   if (!(await page.evaluate(() => "axe" in window))) await page.addScriptTag({ path: AXE });
   return page.evaluate(async () => {
+    // A change of page or colour may only begin with the next picture.
+    await new Promise((go) => setTimeout(go, 120));
+    // What is still coming is half transparent, and nobody reads it yet.
+    await Promise.all(
+      document
+        .getAnimations()
+        .filter(({ effect }) => Number.isFinite(effect?.getComputedTiming().endTime))
+        .map(({ finished }) => Promise.race([finished, new Promise((go) => setTimeout(go, 2500))])),
+    ).catch(() => {});
     const { axe } = window as unknown as { axe: Axe };
     const { violations } = await axe.run({
       runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"],

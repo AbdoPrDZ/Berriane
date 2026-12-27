@@ -1,6 +1,9 @@
 import { randomBytes } from "node:crypto";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join as inFolder } from "node:path";
 import { exportJWK, generateKeyPair, createLocalJWKSet, SignJWT } from "jose";
-import type { Me, Role } from "../../src/data/account.ts";
+import type { Me, Role } from "../../ui/src/data/account.ts";
 import { createLink } from "../../server/accounts.ts";
 import { buildApp } from "../../server/app.ts";
 import { connect, migrate } from "../../server/database.ts";
@@ -62,13 +65,15 @@ export function proof(
     .sign(key);
 }
 
-export async function start(site = SITE, key = "") {
+export async function start(site = SITE, key = "", limitGB = 1) {
   const database = await emptyDatabase();
   const { sql } = database;
   await migrate(sql);
   const written: string[] = [];
+  const store = { folder: await mkdtemp(inFolder(tmpdir(), "berriane-")), limitGB };
   const app = buildApp({
     sql,
+    store,
     readGoogle: googleReader(PROJECT, keys),
     settings: {
       SITE: site,
@@ -91,14 +96,19 @@ export async function start(site = SITE, key = "") {
         "x-forwarded-for": ip,
         ...(method !== "GET" && { origin: from }),
         ...(as && { cookie: `other=1; berriane=${as}` }),
+        ...(body instanceof Uint8Array && { "content-type": "application/octet-stream" }),
       },
       ...(body !== undefined && { payload: body }),
     });
     const set = answer.headers["set-cookie"] as string | undefined;
     return {
       status: answer.statusCode,
-      body: (answer.body ? answer.json() : undefined) as Answer,
+      body: (/json/.test(String(answer.headers["content-type"]))
+        ? answer.json()
+        : undefined) as Answer,
       cookie: set,
+      headers: answer.headers,
+      bytes: answer.rawPayload,
       session: set?.match(/^berriane=([^;]+)/)?.[1],
     };
   };
@@ -121,12 +131,15 @@ export async function start(site = SITE, key = "") {
   return {
     app,
     sql,
+    store,
+    forget: () => app.forget(),
     call,
     join,
     written,
     end: async () => {
       await app.close();
       await database.end();
+      await rm(store.folder, { recursive: true, force: true });
     },
   };
 }

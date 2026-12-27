@@ -8,9 +8,9 @@ import {
   pointsOn,
   simplify,
   type Point,
-} from "../../src/core/shapes.ts";
-import type { Street, StreetKind } from "../../src/core/streets.ts";
-import type { Corrections } from "../../src/data/schemas.ts";
+} from "../../ui/src/core/shapes.ts";
+import type { Street, StreetKind } from "../../ui/src/core/streets.ts";
+import type { Corrections } from "../../ui/src/data/schemas.ts";
 import type { readOsm } from "./sources.ts";
 
 const KINDS: Record<string, StreetKind> = {

@@ -6,7 +6,7 @@ const mode = (page: Page, name: string) => expect(page.locator(`html[data-mode=$
 test("walks and flies with the keyboard alone, and Escape leads back", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/town/");
   await uncovered(page);
   await mode(page, "overview").toBeAttached();
 
@@ -34,7 +34,7 @@ test("walks and flies with the keyboard alone, and Escape leads back", async ({ 
 });
 
 test("begins to walk where the address says", async ({ page }) => {
-  await page.goto("/#walk=-60,-75,100,0");
+  await page.goto("/town/#walk=-60,-75,100,0");
   await uncovered(page);
   await mode(page, "walk").toBeAttached({ timeout: 20_000 });
 });
@@ -50,7 +50,7 @@ test("says why nobody can walk yet, and tries again", async ({ page }) => {
     asked++;
     return asked > 1 && isBroken ? route.abort() : route.continue();
   });
-  await page.goto("/");
+  await page.goto("/town/");
   const alert = page.getByRole("alert").filter({ hasText: "nobody can walk yet" });
   await expect(alert).toBeVisible({ timeout: 30_000 });
   const walk = page.getByRole("button", { name: "Walk", exact: true });

@@ -19,10 +19,10 @@ let copy: string;
 beforeEach(() => {
   copy = mkdtempSync(join(tmpdir(), "data-"));
   cpSync(join(root, "data"), join(copy, "data"), { recursive: true });
-  mkdirSync(join(copy, "public/assets"), { recursive: true });
-  for (const file of readdirSync(join(root, "public/assets")))
+  mkdirSync(join(copy, "ui/public/assets"), { recursive: true });
+  for (const file of readdirSync(join(root, "ui/public/assets")))
     if (file.endsWith(".json"))
-      cpSync(join(root, "public/assets", file), join(copy, "public/assets", file));
+      cpSync(join(root, "ui/public/assets", file), join(copy, "ui/public/assets", file));
 });
 afterEach(() => rmSync(copy, { recursive: true }));
 
@@ -85,11 +85,11 @@ it.runIf(existsSync(join(root, "assets/download/terrain")))(
       encoding: "utf8",
     });
     expect(run.stderr).toBe("");
-    const made = readdirSync(join(copy, "public/assets")).filter((file) =>
+    const made = readdirSync(join(copy, "ui/public/assets")).filter((file) =>
       /\.(bin|json)$/.test(file),
     );
     expect(made.length).toBeGreaterThan(1);
-    for (const file of ["data/outlines.json", ...made.map((one) => `public/assets/${one}`)])
+    for (const file of ["data/outlines.json", ...made.map((one) => `ui/public/assets/${one}`)])
       expect(readFileSync(join(copy, file)).equals(readFileSync(join(root, file))), file).toBe(
         true,
       );

@@ -1,15 +1,15 @@
 // Makes what the panels of the page show, from the landmark database and the records of sources:
 //   npm run facts
 
-import { assetRecords, landmarkDatabase, pictureList, viewList } from "../src/data/schemas.ts";
+import { assetRecords, landmarkDatabase, pictureList, viewList } from "../ui/src/data/schemas.ts";
 import { makeLandmarks } from "./geo/landmarks.ts";
 import { makeViews } from "./geo/views.ts";
 import { makeCredits } from "./lib/credits.ts";
 import { CREDITS, publish, readJson } from "./lib/files.ts";
 import { islands, ksar, outside, streets, town } from "./lib/town.ts";
-import { Paths } from "../src/core/walk.ts";
-import { Walls } from "../src/core/walls.ts";
-import { obstaclesOf } from "../src/world/obstacles.ts";
+import { Paths } from "../ui/src/core/walk.ts";
+import { Walls } from "../ui/src/core/walls.ts";
+import { obstaclesOf } from "../ui/src/world/obstacles.ts";
 
 const { barriers, floors } = obstaclesOf(town, outside, { streets, ring: ksar, islands });
 const paths = new Paths(town.ground, new Walls(barriers), floors);

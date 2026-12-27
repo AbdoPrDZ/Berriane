@@ -1,12 +1,12 @@
 // The bare ground, from a height model that measured roofs and treetops.
 
 import sharp from "sharp";
-import { Ground, heightIn, storeHeights, type Grid } from "../../src/core/ground.ts";
-import { pack } from "../../src/core/pack.ts";
-import { toDegrees } from "../../src/core/place.ts";
-import { centreOf, distance, inside, nearestOn, type Point } from "../../src/core/shapes.ts";
-import type { StreetMap } from "../../src/core/streets.ts";
-import type { Corrections } from "../../src/data/schemas.ts";
+import { Ground, heightIn, storeHeights, type Grid } from "../../ui/src/core/ground.ts";
+import { pack } from "../../ui/src/core/pack.ts";
+import { toDegrees } from "../../ui/src/core/place.ts";
+import { centreOf, distance, inside, nearestOn, type Point } from "../../ui/src/core/shapes.ts";
+import type { StreetMap } from "../../ui/src/core/streets.ts";
+import type { Corrections } from "../../ui/src/data/schemas.ts";
 import { CREDITS, download, FROM, publish, squeeze } from "../lib/files.ts";
 import { Raster } from "./raster.ts";
 

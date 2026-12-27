@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { skyOf } from "../../src/core/sky.ts";
-import { PRESETS, sunAt, sunOf, towards } from "../../src/core/sun.ts";
+import { skyOf } from "../../ui/src/core/sky.ts";
+import { PRESETS, sunAt, sunOf, towards } from "../../ui/src/core/sun.ts";
 
 describe("the sun", () => {
   // From https://www.timeanddate.com/sun/algeria/ghardaia?month=5, read on 2026-12-24. The page gives whole minutes and

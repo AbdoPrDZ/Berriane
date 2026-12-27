@@ -1,6 +1,6 @@
 import { generateKeyPair } from "jose";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { isAdmin, ROLES } from "../../src/data/account.ts";
+import { isAdmin, ROLES } from "../../ui/src/data/account.ts";
 import { clean, createLink, ensureSuperAdmin } from "../../server/accounts.ts";
 import { buildApp } from "../../server/app.ts";
 import { connect, migrate } from "../../server/database.ts";
@@ -37,7 +37,12 @@ describe("server and database", () => {
   test("the tables are made once, also when two servers start together", async () => {
     const { sql, end } = await emptyDatabase();
     const made = await Promise.all([migrate(sql), migrate(sql)]);
-    expect(made.flat()).toEqual(["001-accounts.sql", "002-super-admin.sql"]);
+    expect(made.flat()).toEqual([
+      "001-accounts.sql",
+      "002-super-admin.sql",
+      "003-contributions.sql",
+      "004-public.sql",
+    ]);
     expect(await migrate(sql)).toEqual([]);
     await end();
   });
@@ -53,6 +58,7 @@ describe("server and database", () => {
     });
     const app = buildApp({
       sql,
+      store: { folder: "none", limitGB: 1 },
       readGoogle: googleReader(""),
       settings: { SITE, PROXIES: "", FIREBASE_PROJECT: "", FIREBASE_KEY: "" },
     });

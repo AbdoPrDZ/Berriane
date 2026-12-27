@@ -2,8 +2,8 @@
 
 import { readFileSync } from "node:fs";
 import sharp from "sharp";
-import { toPlace } from "../../src/core/place.ts";
-import { areaOf, type Point } from "../../src/core/shapes.ts";
+import { toPlace } from "../../ui/src/core/place.ts";
+import { areaOf, type Point } from "../../ui/src/core/shapes.ts";
 import { download, FROM, readJson } from "../lib/files.ts";
 import { Raster } from "./raster.ts";
 

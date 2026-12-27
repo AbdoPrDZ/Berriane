@@ -9,6 +9,7 @@ package-lock.json
 # Generated
 data/reference-only.json
 public/
+files/
 dist/
 coverage/
 test-results/

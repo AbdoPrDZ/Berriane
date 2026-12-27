@@ -5,12 +5,12 @@ import { createHash } from "node:crypto";
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { pipeline } from "node:stream/promises";
-import { assetRecords, referenceOnly, type ReferenceOnly } from "../../src/data/schemas.ts";
+import { assetRecords, referenceOnly, type ReferenceOnly } from "../../ui/src/data/schemas.ts";
 
 export interface Folders {
   /** `assets/download/`. It is not in Git, so a clean copy does not have it. */
   downloads: string;
-  /** `public/`. */
+  /** `ui/public/`. */
   site: string;
   /** `dist/`. */
   build: string;
@@ -109,7 +109,7 @@ export async function checkSources({ downloads, site, build, data }: Folders) {
   const sizes = new Set(list.map(({ bytes }) => bytes));
   const forbidden = new Map(list.map((one) => [one.sha256, one.path]));
   for (const [name, folder] of [
-    ["public", site],
+    ["ui/public", site],
     ["dist", build],
   ] as const) {
     if (!existsSync(folder)) notes.push(`${name}/ does not exist, so it was not checked`);
@@ -132,7 +132,7 @@ export async function checkSources({ downloads, site, build, data }: Folders) {
   }
   for (const file of published)
     if (!recorded.has(file))
-      problems.push(`public/assets/${file} has no record in data/assets.json`);
+      problems.push(`ui/public/assets/${file} has no record in data/assets.json`);
 
   // 3. A changed copy has another content, so its record is asked what it was made from.
   const banned = new Set(list.map(({ path }) => path));
@@ -140,9 +140,9 @@ export async function checkSources({ downloads, site, build, data }: Folders) {
   for (const { file, from } of records)
     for (const path of from) {
       if (banned.has(path) || collected?.banned.includes(path))
-        problems.push(`public/assets/${file} is made from ${path}, which may not be published`);
+        problems.push(`ui/public/assets/${file} is made from ${path}, which may not be published`);
       else if (collected && !collected.free.has(path))
-        problems.push(`public/assets/${file} is made from ${path}, which is not a download`);
+        problems.push(`ui/public/assets/${file} is made from ${path}, which is not a download`);
     }
 
   // 4. The list still fits the downloads.

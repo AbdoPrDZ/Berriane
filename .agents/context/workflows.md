@@ -11,8 +11,8 @@ sets the level. For what a visitor sees, open the panel of a landmark too: it ch
 1. Check every picture: is it really Berriane, and which state does it show? Write new files into the index of `assets/download/`.
 2. `data/landmarks.json`: place, `site`, confidence, sources, `uncertain`. Never a guess.
 3. `npm run geo`, so houses leave its ground free.
-4. `src/world/landmarks/<id>.ts` and `registry.ts`. Three levels of detail with one outline. Walls that stop people go into `barriers`.
-5. Texts in three languages, `npm run facts`.
+4. `ui/src/world/landmarks/<id>.ts` and `registry.ts`. Three levels of detail with one outline. Walls that stop people go into `barriers`.
+5. Texts in three languages, `npm run facts`. Tamazight (`data/texts/ber.json`) only holds the words of buttons and titles, and lies over French.
 6. Compare: `/dev/landmark?id=<id>`, `/dev/compare?photo=<id>`, from above, from the street, and through its panel on a wide and a small screen.
 7. Finish as below.
 
@@ -21,20 +21,20 @@ new source.
 
 ## Give a quarter more detail
 
-`zones.changes` in `data/quarters.json` sets `fronts` or `simple` for an area. The rules for the look are in `src/world/architecture/town/looks.ts` and
+`zones.changes` in `data/quarters.json` sets `fronts` or `simple` for an area. The rules for the look are in `ui/src/world/architecture/town/looks.ts` and
 `bays.ts`. Then `npm run geo` and `npm run measure`.
 
 ## Change the tables, a route or a role
 
 1. Tables: a new file with the next number in `server/migrations/`. Never change one that is on the VPS already: each runs only once.
-2. The form of what page and server send each other: `src/data/account.ts`. New refusals and roles need their texts in three languages.
+2. The form of what page and server send each other: `ui/src/data/account.ts`. New refusals and roles need their texts in three languages.
 3. A new route asks `signedIn` or `admin` first. Add it to the list in the test "only administrators reach their routes".
 4. `npm run db`, then `npm run test:server`. For the pages: build, then `npx playwright test account --project=chromium`.
 
 ## Finish a change
 
 1. `npm run typecheck`, `lint`, `format:check`, `test`, `check:data`, `build` (with `check:sources`).
-   `npm run test:server` when something in `server/` or `src/data/account.ts` changed.
+   `npm run test:server` when something in `server/` or `ui/src/data/account.ts` changed.
 2. `npm run test:e2e` when the page changed; `npm run test:firefox` when programs for the graphics card or input changed.
 3. `npm run measure` with nothing else running, when more is drawn than before.
 4. Look at it.

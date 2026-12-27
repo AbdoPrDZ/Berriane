@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { project } from "../../src/core/camera-fit.ts";
-import { fitPhoto, inWidths } from "../../src/core/photo-fit.ts";
+import { project } from "../../ui/src/core/camera-fit.ts";
+import { fitPhoto, inWidths } from "../../ui/src/core/photo-fit.ts";
 import {
   areaOf,
   inside,
@@ -10,15 +10,15 @@ import {
   signedArea,
   triangles,
   type Point,
-} from "../../src/core/shapes.ts";
-import { toPlace } from "../../src/core/place.ts";
-import { landmarkDatabase, photoRecords } from "../../src/data/schemas.ts";
-import { drawLandmarks } from "../../src/world/landmarks/draw.ts";
-import * as kafHamouda from "../../src/world/landmarks/kaf-hamouda-minaret.ts";
-import { profileOf, TALL } from "../../src/world/landmarks/old-minaret.ts";
-import { MODELS } from "../../src/world/landmarks/registry.ts";
-import type { Solid } from "../../src/world/shapes/builder.ts";
-import { widthAt } from "../../src/world/shapes/tower.ts";
+} from "../../ui/src/core/shapes.ts";
+import { toPlace } from "../../ui/src/core/place.ts";
+import { landmarkDatabase, photoRecords } from "../../ui/src/data/schemas.ts";
+import { drawLandmarks } from "../../ui/src/world/landmarks/draw.ts";
+import * as kafHamouda from "../../ui/src/world/landmarks/kaf-hamouda-minaret.ts";
+import { profileOf, TALL } from "../../ui/src/world/landmarks/old-minaret.ts";
+import { MODELS } from "../../ui/src/world/landmarks/registry.ts";
+import type { Solid } from "../../ui/src/world/shapes/builder.ts";
+import { widthAt } from "../../ui/src/world/shapes/tower.ts";
 import { ground, root, sites, town } from "../support/town.ts";
 
 const read = (path: string) => JSON.parse(readFileSync(join(root, path), "utf8")) as unknown;
