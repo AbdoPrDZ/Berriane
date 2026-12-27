@@ -43,6 +43,9 @@ User decisions, 2026-12-27:
 18. **The sign is the old minaret before the sun, in a woven diamond.** It is woven on the screen on the first visit and on the way into the town.
 19. **What is sent is kept small, and photographs have a preview of low quality.** A photograph becomes WebP with at most 2560 points, and a second one with 480 for
     lists. Models are zipped on the way and on the disk. The file as the camera made it is not kept.
+20. **Everybody sees how the server is**: how full its disk is, and until when it is paid. A super administrator sets that day. The home page asks for investors, and says that the
+    project is open source, with a link to GitHub. The code is under AGPL-3.0 (`LICENSE`).
+21. **From 98% of the disk on nobody can send files.** Everything else goes on.
 
 Choices made while designing (changeable without asking):
 
@@ -111,6 +114,8 @@ themselves lie in the folder `FILES`, under their id.
 
 `events` also says what happened to a contribution.
 
+`server`: one row, with the last day that is paid.
+
 `visits`: day and number. `messages`: text, how to answer, person, when it was done. `people.public`: whether the name may be shown.
 
 ### Routes
@@ -124,7 +129,8 @@ themselves lie in the folder `FILES`, under their id.
 | `PATCH /api/contributions/:id` | `auditor`: accept, reject, sort. `developer`: built or not. Administrators: both | Changes the status |
 | `DELETE /api/contributions/:id/files` | Administrators | Removes the files for good. The record stays |
 | `GET /api/files/:id` | The team, and whoever sent it | The file |
-| `GET /api/public` | All | Numbers, and the names of those who want to be seen |
+| `GET /api/public` | All | Numbers, the names of those who want to be seen, and how the server is |
+| `PATCH /api/server` | Super administrators | Says until when the server is paid |
 | `POST /api/visit` | All | Counts one visit |
 | `POST /api/position` | All | Finds the position behind a short link of Google Maps |
 | `POST /api/messages` | All | Sends a message, 5 in an hour, 10 with an account |
@@ -138,7 +144,7 @@ themselves lie in the folder `FILES`, under their id.
 | Model | 10 MB, 100,000 triangles. Above 20,000 it warns |
 | One address without an account | 40 files and 10 contributions in an hour |
 | One account | 120 files and 30 contributions in an hour |
-| All files | `FILES_LIMIT_GB`, usually 5. Nothing is taken either when the disk has less than 1 GB left |
+| All files | `FILES_LIMIT_GB`, usually 5. Nothing is taken either when 98% of the disk is used, or less than 1 GB is left |
 | Files that nobody sent off | Removed after a day |
 
 ### Settings

@@ -143,6 +143,19 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 - 2026-12-27: tried in the image of the server, without rights and without a disk to write on: a noisy JPEG of 867 kB became 299 kB in 2.9 seconds.
 - 2026-12-27: the files of the first version were only packed in a test, not on the VPS.
 
+## Phase 9: How the server is
+
+- [x] 9.1 No files from 98% of the disk on.
+- [x] 9.2 The day until which the server is paid.
+- [x] 9.3 The home page.
+- [x] Tests of the plan
+- [ ] Done when: the tests pass, and the owner has set the day.
+- [x] Checks of "Every phase"
+
+### Phase 9 notes
+
+- 2026-12-27: a full disk was only tried with a made-up one in the tests.
+
 ## Decisions and deviations log
 
 | Date | Phase | Change | Reason |
@@ -155,8 +168,12 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 2026-12-27 | 6 | Two free design skills used (Modern UI Design, Landing Page Design) | The owner asked for a more modern look, with free skills only |
 | 2026-12-27 | 7 | Phase 7 added | Asked for by the owner: a new sign, Tamazight, the local name, a sign at the beginning, clearer telephones, the drone |
 | 2026-12-27 | 8 | Phase 8 added. `sharp` moved from the tools to the server | Asked for by the owner: smaller uploads and previews |
+| 2026-12-27 | 9 | Phase 9 added | Asked for by the owner: the state of the server for everybody, investors, open source, no files on a full disk |
+| 2026-12-27 | 9 | The code is under AGPL-3.0 | Chosen by the owner |
 
 ## Waiting on the user
+
+- Set the day until which the server is paid: dashboard, "Server".
 
 - Have somebody from Berriane read `data/texts/ber.json` and the name.
 - Make one real building: choose it on `/contribute/`, give the request and photographs to an AI, and send the model. Say where people would get stuck.

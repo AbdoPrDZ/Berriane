@@ -220,7 +220,11 @@
     "takeBackNote": "The link stops working at once.",
     "previous": "Previous",
     "next": "Next",
-    "trouble-position": "No position was found. Please open the link in Google Maps and copy the numbers."
+    "trouble-position": "No position was found. Please open the link in Google Maps and copy the numbers.",
+    "server": "Server",
+    "serverNote": "Everybody sees this day on the home page. Leave it empty to show nothing.",
+    "paidUntil": "Last day that is paid",
+    "event-server-paid": "Payment day of the server changed"
   },
   "contribute": {
     "title": "Contribute",
@@ -380,7 +384,21 @@
     "call": "Is your street already right?",
     "callText": "Look for it in the town. If something is missing, a photograph is enough.",
     "play": "Play the 3D flight",
-    "movement": "Animations"
+    "movement": "Animations",
+    "alive": "Help to keep it alive",
+    "serverNow": "Our server right now",
+    "serverNowNote": "This is the current state of the server that this page runs on, measured every minute. When {n}% of its disk is full, nobody can send files any more.",
+    "diskUsed": "Disk used",
+    "diskOf": "{used} of {total} GB used",
+    "noUploads": "There is no room for more files at the moment, so no photographs or models can be sent. Everything else works.",
+    "paidUntil": "The server is paid until",
+    "daysLeft": "Days left: {n}",
+    "paidOver": "This day is over. The site can stop at any time.",
+    "invest": "We are looking for investors",
+    "investText": "The project is voluntary and earns nothing, but the server costs money. To stay online and to have room for more photographs and models, it needs investors and supporters.",
+    "investButton": "Write to us",
+    "openSource": "The project is open source",
+    "openSourceText": "Everybody can read the code and help to make it better. It lives on GitHub:"
   },
   "categories": {
     "old town": "Old town",

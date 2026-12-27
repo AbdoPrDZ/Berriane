@@ -279,6 +279,42 @@ test("the first visit begins with the sign, and the next page does not", async (
   await context.close();
 });
 
+test("a super administrator says until when the server is paid, and everybody sees it", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const chief = await as(browser, baseURL!, "payer", "super-admin");
+  await open(chief, "/dashboard/?lang=en#server");
+  await expect(chief.getByRole("meter")).toBeVisible();
+  await chief.getByLabel("Last day that is paid").fill("2999-01-31");
+  await button(chief, "Save").click();
+  await expect(chief.locator(".paid")).toContainText("31 Jan 2999");
+  await fits(chief);
+  await chief.context().close();
+  await open(page, "/?lang=en");
+  await expect(page.locator(".alive .paid")).toContainText("31 Jan 2999");
+  await expect(page.locator(".alive")).toContainText("This is the current state of the server");
+  await fits(page);
+});
+
+test("with a full disk nothing can be sent, and the page says so", async ({ page }) => {
+  await open(page, "/guide/?lang=en");
+  await page.route("**/api/public", async (route) => {
+    const answer = await route.fetch({ url: `http://127.0.0.1:${port}/api/public` });
+    const said = (await answer.json()) as { server: object };
+    await route.fulfill({
+      json: { ...said, server: { ...said.server, percent: 98, takesFiles: false } },
+    });
+  });
+  await page.goto("/contribute/?lang=en");
+  await expect(page.getByRole("alert").first()).toContainText("no room for more files");
+  await expect(button(page, "Send")).toBeDisabled();
+  await page.goto("/?lang=en");
+  await expect(page.locator(".server")).toContainText("no room for more files");
+  await fits(page);
+});
+
 test("a message reaches the administrator", async ({ page, browser, baseURL }) => {
   await open(page, "/contact/?lang=en");
   await page.getByLabel("Your message").fill("The arch is on the wrong side.");
@@ -318,6 +354,8 @@ test("old links to a view lead to the town, and without the server the home page
   await page.goto("/?lang=en");
   await expect(page.getByRole("link", { name: "Enter the town" }).first()).toBeVisible();
   await expect(page.locator(".public-numbers")).toHaveCount(0);
+  await expect(page.locator(".server")).toHaveCount(0);
+  await expect(page.locator(".alive")).toContainText("github.com/AbdoPrDZ/Berriane");
   await page.goto("about:blank");
   await page.goto("/?light=sunset#orbit=20,20,28,24,780");
   await expect(page).toHaveURL(/\/town\/\?light=sunset#orbit=/);

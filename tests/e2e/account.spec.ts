@@ -211,12 +211,12 @@ for (const [language, dir] of [
     await fields.nth(2).fill(PASSWORD);
     await page.keyboard.press("Enter");
     const parts = page.locator(".parts a");
-    await expect(parts).toHaveCount(7);
+    await expect(parts).toHaveCount(8);
     // The language came along.
     await expect(page.locator("html")).toHaveAttribute("lang", language);
     await expect(page.locator(".numbers li")).toHaveCount(3);
     await fits();
-    for (const which of [1, 2, 3, 4, 5, 6]) {
+    for (const which of [1, 2, 3, 4, 5, 6, 7]) {
       await parts.nth(which).click();
       await expect(parts.nth(which)).toHaveAttribute("aria-current", "page");
       await expect(title(page)).toHaveText((await parts.nth(which).textContent())!);

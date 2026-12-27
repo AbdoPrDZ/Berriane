@@ -33,6 +33,7 @@ import {
 import { MODEL_LIMITS } from "../ui/src/data/glb.ts";
 import {
   changeMessage,
+  changeServer,
   findMessages,
   sendMessage,
   type PublicNumbers,
@@ -40,7 +41,7 @@ import {
 import * as accounts from "./accounts.ts";
 import * as contributions from "./contributions.ts";
 import type { Database } from "./database.ts";
-import { readFile, takeFile, type Store } from "./files.ts";
+import { hasRoom, readFile, takeFile, type Store } from "./files.ts";
 import type { GoogleReader } from "./google.ts";
 import { Limit } from "./limit.ts";
 import { unzip } from "./pack.ts";
@@ -254,10 +255,17 @@ export function buildApp({ sql, store, readGoogle, settings, logger = false }: P
   app.decorate("forget", () => void (told.until = 0));
   app.get("/api/public", async () => {
     if (!told.numbers || told.until < Date.now()) {
-      told.numbers = await everybody.publicNumbers(sql);
+      told.numbers = await everybody.publicNumbers(sql, store);
       told.until = Date.now() + 60_000;
     }
     return told.numbers;
+  });
+  app.patch("/api/server", async (request, reply) => {
+    const me = await signedIn(request);
+    if (me.role !== "super-admin") throw new Refused("forbidden");
+    await everybody.payServer(sql, me.id, read(changeServer, request.body));
+    app.forget();
+    return reply.code(204).send();
   });
   app.post("/api/visit", async (request, reply) => {
     try {
@@ -299,7 +307,10 @@ export function buildApp({ sql, store, readGoogle, settings, logger = false }: P
       {
         bodyLimit: bytes,
         // Before the file is read, so a flood costs little.
-        onRequest: async (request) => countSent(request, await maybeSignedIn(request), "file"),
+        onRequest: async (request) => {
+          countSent(request, await maybeSignedIn(request), "file");
+          if (!(await hasRoom(sql, store))) throw new Refused("full");
+        },
       },
       async (request, reply) => {
         if (!Buffer.isBuffer(request.body)) throw new Refused("file");

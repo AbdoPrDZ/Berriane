@@ -8,6 +8,7 @@ import type { Readable } from "node:stream";
 import { createGunzip } from "node:zlib";
 import { PHOTO_LIMITS, type FileOf, type NewFile } from "../ui/src/data/contribution.ts";
 import { checkModel } from "../ui/src/data/glb.ts";
+import { FULL_DISK } from "../ui/src/data/public.ts";
 import type { Database } from "./database.ts";
 import { cleanJpeg } from "./jpeg.ts";
 import { packPhoto, zip } from "./pack.ts";
@@ -91,6 +92,25 @@ async function erase(store: Store, id: string, forms = Object.keys(FORMS) as For
     for (const end of ["", ".part"]) await rm(`${pathOf(store, id, form)}${end}`, { force: true });
 }
 
+/** How full the disk is, counted like `df`: what only the system may use is not free. */
+export async function diskOf({ folder }: Store) {
+  const { blocks, bfree, bavail, bsize } = await statfs(folder);
+  const used = (blocks - bfree) * bsize;
+  const free = bavail * bsize;
+  const share = (100 * used) / (used + free);
+  return {
+    total: blocks * bsize,
+    used,
+    percent: Math.floor(share),
+    isFull: share >= FULL_DISK || free < LEAST_FREE,
+  };
+}
+/** Whether this many bytes more may be kept. */
+export async function hasRoom(sql: Database, store: Store, bytes = 0) {
+  const [kept] = await sql<{ sum: string }[]>`select coalesce(sum(bytes), 0) as sum from files`;
+  return Number(kept!.sum) + bytes < store.limitGB * GB && !(await diskOf(store)).isFull;
+}
+
 /** Takes one file. It is thrown away after a day unless it is put into a contribution. */
 export async function takeFile(
   sql: Database,
@@ -100,10 +120,7 @@ export async function takeFile(
 ): Promise<NewFile> {
   const packed = await pack(kind, file);
   const bytes = bytesOf(packed);
-  const [used] = await sql<{ sum: string }[]>`select coalesce(sum(bytes), 0) as sum from files`;
-  const { bavail, bsize } = await statfs(store.folder);
-  if (Number(used!.sum) + bytes > store.limitGB * GB || bavail * bsize < LEAST_FREE)
-    throw new Refused("full");
+  if (!(await hasRoom(sql, store, bytes))) throw new Refused("full");
   const id = randomUUID();
   await write(store, id, packed);
   try {

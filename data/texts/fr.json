@@ -220,7 +220,11 @@
     "takeBackNote": "Le lien cesse aussitôt de fonctionner.",
     "previous": "Précédente",
     "next": "Suivante",
-    "trouble-position": "Aucune position trouvée. Ouvrez le lien dans Google Maps et copiez les nombres."
+    "trouble-position": "Aucune position trouvée. Ouvrez le lien dans Google Maps et copiez les nombres.",
+    "server": "Serveur",
+    "serverNote": "Tout le monde voit cette date sur la page d’accueil. Laissez le champ vide pour ne rien montrer.",
+    "paidUntil": "Dernier jour payé",
+    "event-server-paid": "Date de paiement du serveur modifiée"
   },
   "contribute": {
     "title": "Contribuer",
@@ -380,7 +384,21 @@
     "call": "Votre rue est-elle déjà juste ?",
     "callText": "Cherchez-la dans la ville. S’il manque quelque chose, une photographie suffit.",
     "play": "Lancer le survol en 3D",
-    "movement": "Animations"
+    "movement": "Animations",
+    "alive": "Aidez-nous à le faire vivre",
+    "serverNow": "Notre serveur en ce moment",
+    "serverNowNote": "C’est l’état actuel du serveur qui fait fonctionner cette page, mesuré chaque minute. Quand son disque est plein à {n} %, plus personne ne peut envoyer de fichiers.",
+    "diskUsed": "Disque utilisé",
+    "diskOf": "{used} Go utilisés sur {total}",
+    "noUploads": "Il n’y a plus de place pour d’autres fichiers en ce moment : ni photographies ni modèles ne peuvent être envoyés. Tout le reste fonctionne.",
+    "paidUntil": "Le serveur est payé jusqu’au",
+    "daysLeft": "Jours restants : {n}",
+    "paidOver": "Cette date est passée. Le site peut s’arrêter à tout moment.",
+    "invest": "Nous cherchons des investisseurs",
+    "investText": "Le projet est bénévole et ne rapporte rien, mais le serveur coûte de l’argent. Pour rester en ligne et avoir de la place pour d’autres photographies et modèles, il a besoin d’investisseurs et de soutiens.",
+    "investButton": "Écrivez-nous",
+    "openSource": "Le projet est open source",
+    "openSourceText": "Tout le monde peut lire le code et aider à l’améliorer. Il se trouve sur GitHub :"
   },
   "categories": {
     "old town": "Vieille ville",

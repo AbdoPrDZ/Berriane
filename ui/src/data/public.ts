@@ -4,6 +4,24 @@ import { z } from "zod";
 import type { Role } from "./account.ts";
 import { words } from "./contribution.ts";
 
+/** Of 100. From here on nobody can send files, so the database on the same disk can go on writing. */
+export const FULL_DISK = 98;
+
+/** How the server is at the moment. */
+export interface ServerState {
+  /** The whole disk, with everything that is on it, in bytes. */
+  total: number;
+  used: number;
+  /** Of 100, rounded down, so it never says that the disk is full before it is. */
+  percent: number;
+  /** Whether files can be sent. */
+  takesFiles: boolean;
+  /** The last day that is paid, like 2027-03-01, and how many days are left. Below zero when it is over. */
+  paidUntil: string | null;
+  daysLeft: number | null;
+}
+export const changeServer = z.strictObject({ paidUntil: z.iso.date().nullable() });
+
 /** What the home page tells. */
 export interface PublicNumbers {
   /** Once for each browser and day. */
@@ -17,6 +35,7 @@ export interface PublicNumbers {
   built: number;
   /** Only who wants to be seen. */
   people: { name: string; role: Role; accepted: number }[];
+  server: ServerState;
 }
 
 export const sendMessage = z.strictObject({

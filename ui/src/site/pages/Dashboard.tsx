@@ -9,16 +9,26 @@ import { Mine } from "../dashboard/Mine.tsx";
 import { Overview } from "../dashboard/Overview.tsx";
 import { People } from "../dashboard/People.tsx";
 import { Review } from "../dashboard/Review.tsx";
+import { Server } from "../dashboard/Server.tsx";
 import { Card } from "../kit/basics.tsx";
 import { useAccountWords } from "../kit/tasks.tsx";
 import { Heading, Main, Waiting } from "../Layout.tsx";
 import { addressOf, go, Link, useRoute } from "../router.tsx";
 import { NotReached } from "./Account.tsx";
 
-const PARTS = ["overview", "review", "sent", "people", "links", "messages", "mine"] as const;
+const PARTS = [
+  "overview",
+  "review",
+  "sent",
+  "people",
+  "links",
+  "messages",
+  "server",
+  "mine",
+] as const;
 type Part = (typeof PARTS)[number];
 /** The server refuses the others anyway. This only leaves out what they cannot use. */
-const FOR_ADMINS: readonly Part[] = ["people", "links", "messages"];
+const FOR_ADMINS: readonly Part[] = ["people", "links", "messages", "server"];
 
 const SIGNS: Record<Part, string> = {
   overview: "M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z",
@@ -29,6 +39,7 @@ const SIGNS: Record<Part, string> = {
   links:
     "M10 14l4-4M8.500 11l-3 3a3.500 3.500 0 0 0 5 5l3-3M15.500 13l3-3a3.500 3.500 0 0 0-5-5l-3 3",
   messages: "M4 6h16v12H4zM4 7l8 6 8-6",
+  server: "M4 4h16v7H4zM4 13h16v7H4zM7.500 7.500h.01M7.500 16.500h.01M12 7.500h5M12 16.500h5",
   mine: "M12 4.500a3.700 3.700 0 1 0 .01 0M4.500 20c.6-4 3.400-6 7.500-6s6.900 2 7.500 6",
 };
 
@@ -75,6 +86,7 @@ function Parts({ me }: { me: Me }) {
     people: () => <People me={me} />,
     links: () => <Links me={me} />,
     messages: () => <Messages />,
+    server: () => <Server me={me} />,
     mine: () => <Mine key={me.id} me={me} />,
   };
   return (

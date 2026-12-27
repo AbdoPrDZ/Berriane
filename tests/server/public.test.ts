@@ -24,6 +24,11 @@ test("the numbers count, and only those are named who want to be", async () => {
     received: 0,
     built: 0,
     people: [],
+    server: expect.objectContaining({
+      paidUntil: null,
+      daysLeft: null,
+      takesFiles: true,
+    }) as unknown,
   });
   const auditor = await town.join("shy.auditor", "auditor");
   const developer = await town.join("open.developer", "developer");

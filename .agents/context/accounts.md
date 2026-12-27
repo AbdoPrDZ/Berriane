@@ -45,6 +45,7 @@ Tables are brought up to date (`migrate`), then `ensureSuperAdmin` looks for a s
 
 - Styles outside of a layer win over Tailwind. That is why `base.css` is imported into one, and why `ui/index.html` paints only `html`.
 - The site has to stand at the top of its address, not in a subfolder: all addresses begin with `/`.
+- `GET /api/public` also says how full the disk is and until when the server is paid. It is kept for a minute. Whether a file is taken (`hasRoom`) is always asked anew.
 - Three web servers have limits for large files: nginx of the machine, nginx in Docker, and Fastify.
 - `.env` must not exist: docker compose reads it by itself. Development has `.env.local`, Docker `.env.docker` with `--env-file`.
 - What only the pages need belongs into `devDependencies`, or the image of the server doubles. `sharp` is a real dependency, because the server draws the previews with it.

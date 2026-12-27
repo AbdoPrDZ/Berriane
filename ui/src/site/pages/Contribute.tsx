@@ -1,5 +1,6 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Kind } from "../../data/contribution.ts";
+import type { PublicNumbers } from "../../data/public.ts";
 import { ask, Failed, give } from "../../data/server.ts";
 import { spotAt, spotOfLandmark, type Spot } from "../../data/spot.ts";
 import { useAccount } from "../../store/account.ts";
@@ -38,12 +39,22 @@ export function Contribute() {
   const town = useTown();
   const [round, setRound] = useState(0);
   const [done, setDone] = useState(false);
+  const { noUploads } = useAllTexts().site;
+  /** Said before somebody takes the trouble. When it is not known, the server says it later. */
+  const [isFull, setFull] = useState(false);
+  useEffect(() => {
+    ask<PublicNumbers>("GET", "public").then(
+      ({ server }) => setFull(!server.takesFiles),
+      (error: unknown) => console.warn(error),
+    );
+  }, []);
   return (
     <Main>
       <Heading>{words.title}</Heading>
       <Card>
         <p className="text-lg">{words.intro}</p>
         {state === "off" && <Trouble text={account.off} />}
+        {isFull && <Trouble text={noUploads} />}
         {state === "out" && (
           <p className="mt-2">
             {words.noAccount} <TextLink href={addressOf("account")}>{words.signFirst}</TextLink>
@@ -51,7 +62,7 @@ export function Contribute() {
         )}
       </Card>
       {town ? (
-        <Give key={round} town={town} onDone={() => setDone(true)} />
+        <Give key={round} town={town} isFull={isFull} onDone={() => setDone(true)} />
       ) : (
         <Card role="status" className="mt-5 grid gap-3">
           <span className="sr-only">{account.asking}</span>
@@ -97,7 +108,7 @@ function askedSpot({ landmarks, sites, ground }: TownFiles): Spot | undefined {
 /** Nobody knows where it stands. Photographs of it are welcome all the more. */
 const unplaced = (landmark: string): Spot => ({ landmark, at: [0, 0], parts: [] });
 
-function Give({ town, onDone }: { town: TownFiles; onDone: () => void }) {
+function Give({ town, isFull, onDone }: { town: TownFiles; isFull: boolean; onDone: () => void }) {
   const words = useAllTexts().contribute;
   const language = useTexts((texts) => texts.language!);
   const placeName = usePlaceName(town.landmarks);
@@ -239,7 +250,7 @@ function Give({ town, onDone }: { town: TownFiles; onDone: () => void }) {
         <Check required>{words.agree}</Check>
         <Trouble failed={failed} text={missing} />
         <Actions>
-          <Button type="submit" busy={busy} className="px-8">
+          <Button type="submit" busy={busy} disabled={isFull} className="px-8">
             {words.send}
           </Button>
           <span role="status">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import type { PublicNumbers } from "../../data/public.ts";
+import type { PublicNumbers, ServerState } from "../../data/public.ts";
 import { fromRoot } from "../../data/root.ts";
 import { ask } from "../../data/server.ts";
 import { isCalm } from "../../store/settings.ts";
@@ -7,7 +7,8 @@ import { useAllTexts, useWords } from "../../store/texts.ts";
 import { Building, Choosing, Giving } from "../home/Drawings.tsx";
 import { Flight } from "../home/Flight.tsx";
 import { Lit, Rolled, useScrolled, useSeen, Words } from "../home/motion.tsx";
-import { Bone, ButtonLink, classes, Small } from "../kit/basics.tsx";
+import { Actions, Bone, ButtonLink, Card, classes, Small, TextLink } from "../kit/basics.tsx";
+import { ServerNow } from "../kit/ServerNow.tsx";
 import { addressOf } from "../router.tsx";
 
 const NUMBERS = [
@@ -47,6 +48,7 @@ export function Home() {
       <Steps />
       {numbers !== null && <Numbers numbers={numbers} />}
       {numbers && numbers.people.length > 0 && <Helpers people={numbers.people} />}
+      <Alive server={numbers?.server} />
       <Call />
     </main>
   );
@@ -190,6 +192,44 @@ function Helpers({ people }: { people: PublicNumbers["people"] }) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** Where the code of this page can be read. */
+const CODE = "https://github.com/AbdoPrDZ/Berriane";
+
+/** How the server is, who could help to keep it, and where the code is. Without the server only the last two are told. */
+function Alive({ server }: { server: ServerState | undefined }) {
+  const { site } = useAllTexts();
+  const [title, seen] = useSeen<HTMLHeadingElement>();
+  return (
+    <section className="alive pt-24 sm:pt-32">
+      <h2 ref={title} className="mb-12 text-center text-5xl leading-tight sm:mb-16 sm:text-7xl">
+        <Words text={site.alive} seen={seen} />
+      </h2>
+      <div className={classes("grid gap-6", server && "lg:grid-cols-2")}>
+        {server && (
+          <Card className="sm:p-10">
+            <h3 className="mb-5 text-3xl">{site.serverNow}</h3>
+            <ServerNow server={server} />
+          </Card>
+        )}
+        <Card className="sm:p-10">
+          <h3 className="mb-3 text-3xl">{site.invest}</h3>
+          <p className="text-lg">{site.investText}</p>
+          <Actions>
+            <ButtonLink href={addressOf("contact")}>{site.investButton}</ButtonLink>
+          </Actions>
+          <h3 className="mt-10 mb-3 text-3xl">{site.openSource}</h3>
+          <p className="text-lg">
+            {site.openSourceText}{" "}
+            <TextLink href={CODE} className="wrap-anywhere">
+              <bdi>{CODE.replace("https://", "")}</bdi>
+            </TextLink>
+          </p>
+        </Card>
+      </div>
     </section>
   );
 }

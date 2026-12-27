@@ -43,6 +43,7 @@ describe("server and database", () => {
       "003-contributions.sql",
       "004-public.sql",
       "005-packed-files.sql",
+      "006-server.sql",
     ]);
     expect(await migrate(sql)).toEqual([]);
     await end();

@@ -1,15 +1,19 @@
-// What everybody may see: numbers, and the names of those who want to be seen. And the messages that people write to the project.
+// What everybody may see: numbers, how the server is, and the names of those who want to be seen. And the messages that people write to the project.
 
 import type { z } from "zod";
 import type { Role } from "../ui/src/data/account.ts";
 import {
   MESSAGES_AT_ONCE,
+  type changeServer,
   type findMessages,
   type Message,
   type PublicNumbers,
   type sendMessage,
+  type ServerState,
 } from "../ui/src/data/public.ts";
+import { note } from "./accounts.ts";
 import type { Database } from "./database.ts";
+import { diskOf, hasRoom, type Store } from "./files.ts";
 import { Refused } from "./refusal.ts";
 
 export async function countVisit(sql: Database) {
@@ -17,9 +21,30 @@ export async function countVisit(sql: Database) {
     on conflict (day) do update set count = visits.count + 1`;
 }
 
-export async function publicNumbers(sql: Database): Promise<PublicNumbers> {
-  const [[numbers], people] = await Promise.all([
-    sql<Omit<PublicNumbers, "people">[]>`select
+async function serverState(sql: Database, store: Store): Promise<ServerState> {
+  const [{ total, used, percent }, takesFiles, [paid]] = await Promise.all([
+    diskOf(store),
+    hasRoom(sql, store),
+    // As text, because a day is no moment, and would move with the clock of the machine.
+    sql<Pick<ServerState, "paidUntil" | "daysLeft">[]>`
+      select paid_until::text as "paidUntil", paid_until - current_date as "daysLeft" from server`,
+  ]);
+  return { total, used, percent, takesFiles, ...paid! };
+}
+export async function payServer(
+  sql: Database,
+  who: string,
+  { paidUntil }: z.infer<typeof changeServer>,
+) {
+  await sql.begin(async (tx) => {
+    await tx`update server set paid_until = ${paidUntil}::text::date`;
+    await note(tx, who, "server-paid", {});
+  });
+}
+
+export async function publicNumbers(sql: Database, store: Store): Promise<PublicNumbers> {
+  const [[numbers], people, server] = await Promise.all([
+    sql<Omit<PublicNumbers, "people" | "server">[]>`select
       (select coalesce(sum(count), 0)::int from visits) as visits,
       (select count(distinct person)::int from contributions where status <> 'rejected') as contributors,
       (select count(*)::int from people where role = 'auditor' and archived_at is null) as auditors,
@@ -33,8 +58,9 @@ export async function publicNumbers(sql: Database): Promise<PublicNumbers> {
       where people.public and people.archived_at is null group by people.id
       having people.role <> 'contributor' or count(contributions.id) > 0
       order by count(contributions.id) desc, people.created_at limit 500`,
+    serverState(sql, store),
   ]);
-  return { ...numbers!, people: [...people] };
+  return { ...numbers!, people: [...people], server };
 }
 
 interface Row {

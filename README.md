@@ -209,4 +209,6 @@ After a change in `assets/download/` or its `INDEX.md`, run `npm run check:sourc
 - The complete list, with authors, sources and licences, is [`data/assets.json`](data/assets.json). The page shows it under "About".
 - Many photographs were only looked at and measured, most of all those of OPVM and atmzab.net, and the aerial view of Esri. They are not in
   the page, and `npm run check:sources` makes sure of it.
-- The licence of the code is not chosen yet. The owner decides it before anything is published.
+- The code is under the [GNU Affero General Public License, version 3](LICENSE) (AGPL-3.0). Everybody may use, change and share it. Whoever changes
+  it and lets others use it, also as a website, has to give them the changed code under the same licence. It holds for the code only: maps, photographs,
+  letters and surfaces keep the licences named above.

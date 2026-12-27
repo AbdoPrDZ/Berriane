@@ -2,6 +2,7 @@
   "name": "berriane",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "description": "A 3D reconstruction of the town of Berriane, Ghardaïa Province, Algeria",
   "type": "module",
   "engines": {

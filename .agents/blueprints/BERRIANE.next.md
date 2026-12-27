@@ -62,5 +62,5 @@ arcades that are already there; and the stair of the old minaret, because its me
 - **Computers**: Safari and telephones were not tried on real devices. The level "high" was not measured on a graphics card of its own.
 - **Sound**: wind, doves, the market. Left out so far.
 - **Old times**: the ksar of 1934 or the mosque before 1958 as a second state. The photographs would allow a careful try for the mosque.
-- **Before publishing**: a licence for the code, an address for corrections, a web server, and somebody from Berriane who has walked through the town.
+- **Before publishing**: an address for corrections, a web server, and somebody from Berriane who has walked through the town.
 - **The map**: OpenStreetMap has the name "Barbora" on the Sidi-Smahi mosque, and none on Barbora. The owner may want to report it.

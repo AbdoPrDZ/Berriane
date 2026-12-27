@@ -54,7 +54,7 @@ const asPerson = (row: Row): Person => ({
   archived: row.archived_at?.toISOString() ?? null,
 });
 
-async function note(
+export async function note(
   sql: Transaction,
   who: string | null,
   what: string,

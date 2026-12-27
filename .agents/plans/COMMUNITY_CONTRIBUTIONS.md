@@ -130,6 +130,19 @@ Tests: `contributions.test.ts` (sizes, previews, broken pictures, a small file w
 
 Done when: the tests pass, and it works in Docker.
 
+## Phase 9: How the server is
+
+Files: `server/migrations/006-server.sql` (new), `server/files.ts`, `server/public.ts`, `ui/src/data/public.ts`, `ui/src/site/kit/ServerNow.tsx` (new),
+`ui/src/site/dashboard/Server.tsx` (new), `ui/src/site/pages/Home.tsx`, `Contribute.tsx`.
+
+- 9.1 No files from 98% of the disk on, and the page says so before somebody tries.
+- 9.2 The day until which the server is paid, set by a super administrator.
+- 9.3 The home page: state of the server, investors, open source.
+
+Tests: `tests/server/disk.test.ts` (new), `contribute.spec.ts`, `account.spec.ts`.
+
+Done when: the tests pass, and the owner has set the day.
+
 ## Every phase
 
 - `npm run typecheck`, `lint`, `format:check`, `test`, `test:server`; with changes of the page `build` and the browser tests of accounts and contributions.
