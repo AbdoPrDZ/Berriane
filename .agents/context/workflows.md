@@ -24,9 +24,17 @@ new source.
 `zones.changes` in `data/quarters.json` sets `fronts` or `simple` for an area. The rules for the look are in `src/world/architecture/town/looks.ts` and
 `bays.ts`. Then `npm run geo` and `npm run measure`.
 
+## Change the tables, a route or a role
+
+1. Tables: a new file with the next number in `server/migrations/`. Never change one that is on the VPS already: each runs only once.
+2. The form of what page and server send each other: `src/data/account.ts`. New refusals and roles need their texts in three languages.
+3. A new route asks `signedIn` or `admin` first. Add it to the list in the test "only administrators reach their routes".
+4. `npm run db`, then `npm run test:server`. For the pages: build, then `npx playwright test account --project=chromium`.
+
 ## Finish a change
 
 1. `npm run typecheck`, `lint`, `format:check`, `test`, `check:data`, `build` (with `check:sources`).
+   `npm run test:server` when something in `server/` or `src/data/account.ts` changed.
 2. `npm run test:e2e` when the page changed; `npm run test:firefox` when programs for the graphics card or input changed.
 3. `npm run measure` with nothing else running, when more is drawn than before.
 4. Look at it.

@@ -14,9 +14,9 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 2 | Local accounts and links | done | 2026-12-26 | 2026-12-26 |
 | 3 | Google accounts on the server | done | 2026-12-26 | 2026-12-26 |
 | 4 | People and roles | done | 2026-12-26 | 2026-12-26 |
-| 5 | The pages | in progress (waiting on the user) | 2026-12-26 | |
-| 6 | Docker and the VPS | in progress (waiting on the user) | 2026-12-26 | |
-| 7 | Docs and context | not started | | |
+| 5 | The pages | done | 2026-12-26 | 2026-12-27 |
+| 6 | Docker and the VPS | done | 2026-12-26 | 2026-12-27 |
+| 7 | Docs and context | done | 2026-12-27 | 2026-12-27 |
 
 ## Phase 1: Server and database
 
@@ -88,11 +88,11 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 - [x] 5.2 Open an invitation link, choose user name and password.
 - [x] 5.3 The own account.
 - [x] 5.4 The page `/dashboard/`: overview, people and invitations for administrators, own account.
-- [ ] 5.5 "Continue with Google", with `firebase` loaded only on `/account/`. Needs the Firebase project of the owner.
+- [x] 5.5 "Continue with Google", with `firebase` loaded only on `/account/`. Needs the Firebase project of the owner.
 - [x] 5.6 Texts in Arabic, French and English, and a short text on privacy.
-- [ ] Tests of the plan
-- [ ] Done when: the owner has signed in both ways, and `npm run measure` keeps its limits.
-- [ ] Checks of "Every phase"
+- [x] Tests of the plan
+- [x] Done when: the owner has signed in both ways, and `npm run measure` keeps its limits.
+- [x] Checks of "Every phase"
 
 ### Phase 5 notes
 
@@ -110,16 +110,22 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 - 2026-12-26: this computer (Core i3-1115G4) needs about 12 s until the first picture, with this version and with the last commit alike. The browser
   tests run into their time limits with four browsers at once. With `--workers=1` they do not. `npm run measure` was not compared with its limits,
   because they belong to another computer.
+- 2026-12-27: the owner signed in with a real Google account and with an invitation link. Both work.
+- 2026-12-27: all browser tests in one run: 36 passed (`--workers=1 --timeout=120000`).
+- 2026-12-27: the town measured with this version and with the one before the accounts, on this computer: 67 draw calls and 358,136 triangles in both,
+  usual picture 17.3 and 17.2 ms, slow picture 22.5 ms in both, download until the first picture 2.4 and 2.8 MB. So the accounts cost the town nothing. Two
+  limits do not hold on this computer, before and after alike: usual picture (16.67 ms) and sharpness while moving (0.57 and 0.59 instead of 0.8). For
+  this, `measure` had to wait longer than its 30 s for the page to load. That was changed only in a copy.
 
 ## Phase 6: Docker and the VPS
 
 - [x] 6.1 An image for the server, without administrator rights. The database has no open port.
 - [x] 6.2 nginx passes on `/api/` and limits requests.
 - [x] 6.3 Copies of the database every night, 14 kept, and the way to bring one back.
-- [ ] 6.4 Steps for the VPS: address, HTTPS, settings, first administrator. Putting it there needs the word of the owner.
-- [ ] Tests of the plan
-- [ ] Done when: the whole site runs in Docker on the owner's computer, and the steps for the VPS are written.
-- [ ] Checks of "Every phase"
+- [x] 6.4 Steps for the VPS: address, HTTPS, settings, first administrator. Putting it there needs the word of the owner.
+- [x] Tests of the plan
+- [x] Done when: the whole site runs in Docker on the owner's computer, and the steps for the VPS are written.
+- [x] Checks of "Every phase"
 
 ### Phase 6 notes
 
@@ -128,14 +134,22 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 - 2026-12-26: all accounts removed and brought back from a copy. Of 19 old copies and a new one, 14 stay.
 - Found in the trial: the first copy was made before the tables and was empty. It waits for them now.
 - The image of the server has 392 MB instead of 728, since what only the pages need is in `devDependencies`.
-- Open: HTTPS and the steps for the VPS (6.4), and a trial on a clean copy.
+- 2026-12-27: the owner put the site on the VPS: https://berriane.duckdns.org, on Ubuntu, behind nginx with HTTPS. Looked at from outside: the three pages and
+  health answer, HTTP leads to HTTPS, a foreign origin is refused, the cookie is `__Host-` and `Secure`, ports 8090, 8787 and 5432 are closed. The owner says
+  that everything works. Not seen from outside: whether nginx there sends `X-Forwarded-For`, and whether copies are made.
+- 2026-12-27: tried on a clean copy with Docker, see phase 7.
 
 ## Phase 7: Docs and context
 
-- [ ] 7.1 `README.md`: commands, settings, folders.
-- [ ] 7.2 `.agents/context/`: server, database, traps. `AGENTS.md` names this trio.
-- [ ] Done when: somebody new can start page, server and database with the readme alone.
-- [ ] Checks of "Every phase"
+- [x] 7.1 `README.md`: commands, settings, folders.
+- [x] 7.2 `.agents/context/`: server, database, traps. `AGENTS.md` names this trio.
+- [x] Done when: somebody new can start page, server and database with the readme alone.
+- [x] Checks of "Every phase"
+
+### Phase 7 notes
+
+- 2026-12-27: a clean copy, with only what the readme says: `npm ci`, types, rules, build, `npm run server`, and the whole site in Docker with the super
+  administrator, the first copy of the database, and the town with the server stopped. All of it worked.
 
 ## Decisions and deviations log
 
@@ -148,10 +162,10 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 2026-12-26 | 6 | Settings in `.env.docker` with `--env-file`, and `DB_*` instead of `DATABASE_URL` | The owner gave the compose file of another project as the example |
 | 2026-12-26 | 6 | `.env` is now `.env.local` | docker compose reads `.env` by itself, and took the password for development without a word |
 | 2026-12-27 | 4 | Role `super-admin`, made from `SUPER_ADMIN_*` at the start. The command makes super administrators now, with `--super-admin` | Asked for by the owner |
+| 2026-12-27 | 5 | Phase 5 is done although two limits of `npm run measure` do not hold on this computer | They did not hold before the accounts either, and the numbers are the same |
 
 ## Waiting on the user
 
-- Sign in once with a real Google account, and once with an invitation link (task 5.5, "Done when" of phase 5).
-- Add `berriane.duckdns.org` in Firebase under Authentication, Settings, Authorized domains. Needed before Google works on the VPS.
 - Read the Arabic texts of the accounts: `account` in `data/texts/ar.json`.
-- For task 6.4: which system the VPS has, and whether another web server runs on it already.
+- On the VPS: look whether nginx sends `X-Forwarded-For`, and whether `backups/` holds a copy of today ("On a server" in `README.md`).
+- Somebody with knowledge of Algerian law should look at decision 11, because the site is public now.

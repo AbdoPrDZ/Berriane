@@ -76,6 +76,35 @@ docker compose --env-file .env.docker start server
 The image of `web` builds the pages and checks their sources, then holds only the finished files and a small web server. `.dockerignore`
 names what may go into the build, so nothing from `assets/download/` can get in.
 
+### On a server, with HTTPS
+
+The site runs like this at https://berriane.duckdns.org, on Ubuntu. nginx of the machine itself holds the certificate and leads to `web`.
+
+1. The same steps as above, with `SITE=https://berriane.duckdns.org` in `.env.docker`, and passwords of its own. `chmod 600 .env.docker`.
+2. A site for nginx, for example `/etc/nginx/sites-available/berriane`, linked in `sites-enabled`:
+
+   ```nginx
+   server {
+     listen 80;
+     server_name berriane.duckdns.org;
+     location / {
+       proxy_pass http://127.0.0.1:8090;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-For $remote_addr;
+     }
+   }
+   ```
+
+   Without `X-Forwarded-For` all visitors count as one, and wait together after wrong passwords.
+
+3. `sudo nginx -t && sudo systemctl reload nginx`, then `sudo certbot --nginx -d berriane.duckdns.org`. Certbot adds HTTPS and renews the
+   certificate by itself. It is free.
+4. In Firebase, under Authentication, Settings, Authorized domains: add `berriane.duckdns.org`.
+5. Only the ports 22, 80 and 443 have to be open.
+
+A new version: `git pull`, then the `up` command again. The tables are brought up to date at the start. Copy `backups/` to another computer
+from time to time: it holds personal data, so keep it private.
+
 ## Move around
 
 | Keys                  | Does                                                                        |
@@ -96,6 +125,7 @@ names what may go into the build, so nothing from `assets/download/` can get in.
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `npm run typecheck`, `lint`, `format:check` | Types, rules and layout of the code                                                                       |
 | `npm test`                                  | Tests of the calculations and checks                                                                      |
+| `npm run test:server`                       | Tests of the accounts with a real database. Needs `npm run db`                                            |
 | `npm run test:e2e`                          | Tests of the finished page in a real browser. Needs a build, and once `npx playwright install chromium`   |
 | `npm run test:firefox`                      | The same in Firefox. Needs once `npx playwright install firefox`                                          |
 | `npm run geo`                               | Makes the ground and the streets from the collected maps. Needs `assets/download/`                        |
@@ -144,7 +174,9 @@ stands on: change `data/`, then `npm run geo`.
 
 | Folder             | Holds                                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------------------ |
-| `src/`             | The page                                                                                               |
+| `src/`             | The town, and in `src/pages/` signing in and the dashboard                                             |
+| `server/`          | The server for accounts, and its tables in `server/migrations/`                                        |
+| `docker/`          | nginx, the daily copies, and the database for development                                              |
 | `scripts/`         | Checks, and the preparation of the town's data                                                         |
 | `data/`            | The landmark database, the texts in three languages, and source and licence of every published file    |
 | `public/`          | What the browser loads as it is                                                                        |

@@ -25,6 +25,8 @@
 - **Views beside a panel** go through `besidePanel` (`camera/orbit.ts`). The eye must not move aside, or houses hide small places.
 - **Houses enclosed by others** have no street. They still count as walls.
 - **Vite** sometimes keeps an old copy of a file that a script changed. Save the file again.
+- **Browser tests look at `dist/`**, not at the code. Without a new build they test the old page.
+- **On a slow computer** the town needs longer than the 30 s of a browser test: `--workers=1 --timeout=120000`.
 - **Browser tests and `measure`** use the same build and graphics chip. Never run them at the same time.
 - In `#walk=` and `#orbit=` addresses `tilt` is positive downwards.
 - Pictures of other M'zab towns circulate as Berriane. `images/other-towns/` holds those that were found.
