@@ -10,7 +10,7 @@ const STATUS: Record<Trouble, number> = {
   link: 410,
   taken: 409,
   weak: 400,
-  "last-admin": 409,
+  "last-super-admin": 409,
   wait: 429,
   google: 503,
   failed: 500,

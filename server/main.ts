@@ -1,7 +1,7 @@
 // The server for accounts:
 //   npm run server
 
-import { clean } from "./accounts.ts";
+import { clean, ensureSuperAdmin } from "./accounts.ts";
 import { buildApp } from "./app.ts";
 import { connect, migrate } from "./database.ts";
 import { googleReader } from "./google.ts";
@@ -18,6 +18,8 @@ const app = buildApp({
 
 const made = await migrate(sql);
 if (made.length > 0) app.log.info({ made }, "tables changed");
+// Without one nobody could give roles, so the server does not start.
+if (await ensureSuperAdmin(sql, settings)) app.log.info("the first super administrator was made");
 
 const tidy = () => clean(sql).catch(() => app.log.error("old sessions could not be removed"));
 await tidy();

@@ -69,6 +69,7 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 - [x] 4.2 For administrators: find people, change roles, archive, bring back.
 - [x] 4.3 Protect the last administrator, also when two act at the same moment.
 - [x] 4.4 Record what administrators do.
+- [x] 4.5 The super administrator: the role, and the first one from the settings when the server starts.
 - [x] Tests of the plan
 - [x] Done when: no role reaches more than the blueprint says.
 - [x] Checks of "Every phase"
@@ -78,6 +79,8 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 - 2026-12-26: `npm run test:server` 27/27 for phases 1 to 4 together. Types, rules, format, data and build pass.
 - 2026-12-26: `npm test` 186 passed, 1 failed, 2 skipped, twice. The failed one ("keeps its share of the budget" in `quarters.test.ts`) ran out of
   its 30 seconds (33.6 s) while the other tests ran beside it. Alone it passes. It uses nothing of the server. Its limit was not changed.
+- 2026-12-27: task 4.5 added. `npm run test:server` 32/32, `npm test` 187 passed, `account.spec.ts` 6/6. Tried in Docker in a project of its own:
+  without the two settings the server stops with a clear message, with them the super administrator is made and can sign in.
 
 ## Phase 5: The pages
 
@@ -144,6 +147,7 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 2026-12-26 | 5 | `/account/` and `/dashboard/` instead of a panel in the town | Asked for by the owner |
 | 2026-12-26 | 6 | Settings in `.env.docker` with `--env-file`, and `DB_*` instead of `DATABASE_URL` | The owner gave the compose file of another project as the example |
 | 2026-12-26 | 6 | `.env` is now `.env.local` | docker compose reads `.env` by itself, and took the password for development without a word |
+| 2026-12-27 | 4 | Role `super-admin`, made from `SUPER_ADMIN_*` at the start. The command makes super administrators now, with `--super-admin` | Asked for by the owner |
 
 ## Waiting on the user
 

@@ -12,6 +12,7 @@ import {
   changePerson,
   checkLink,
   findPeople,
+  isAdmin,
   googleSignIn,
   localSignIn,
   makeLink,
@@ -78,7 +79,7 @@ export function buildApp({ sql, readGoogle, settings, logger = false }: Parts) {
   };
   const admin = async (request: FastifyRequest): Promise<Me> => {
     const me = await signedIn(request);
-    if (me.role !== "admin") throw new Refused("forbidden");
+    if (!isAdmin(me.role)) throw new Refused("forbidden");
     return me;
   };
 

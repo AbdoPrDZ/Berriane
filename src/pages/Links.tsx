@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { NewLink, OpenLink } from "../data/account.ts";
+import type { Me, NewLink, OpenLink } from "../data/account.ts";
 import { ask } from "../data/server.ts";
 import {
   Field,
@@ -16,12 +16,12 @@ import {
 } from "./parts.tsx";
 
 /** Invitations: a new one, and those that nobody has used yet. */
-export function Links() {
+export function Links({ me }: { me: Me }) {
   const words = useAccountWords();
   const { found, failed, again } = useAsked<{ links: OpenLink[] }>("links");
   return (
     <div className="beside">
-      <Invite onMade={again} />
+      <Invite me={me} onMade={again} />
       <section className="card">
         <h2>{words.openLinks}</h2>
         <Trouble failed={failed} />
@@ -36,7 +36,7 @@ export function Links() {
   );
 }
 
-function Invite({ onMade }: { onMade: () => void }) {
+function Invite({ me, onMade }: { me: Me; onMade: () => void }) {
   const words = useAccountWords();
   const { busy, failed, run } = useTask();
   const [fresh, setFresh] = useState<Fresh>();
@@ -54,7 +54,7 @@ function Invite({ onMade }: { onMade: () => void }) {
       <p className="small">{words.inviteNote}</p>
       <Form onSend={(form) => void send(form)}>
         <Field label={words.forWhom} name="name" autoComplete="off" maxLength={80} dir="auto" />
-        <RoleField initial="contributor" />
+        <RoleField initial="contributor" by={me.role} />
         <Trouble failed={failed} />
         <div className="actions">
           <button disabled={busy}>{words.makeLink}</button>

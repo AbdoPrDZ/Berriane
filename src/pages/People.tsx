@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Me, NewLink, Person } from "../data/account.ts";
+import { mayManage, type Me, type NewLink, type Person } from "../data/account.ts";
 import { ask, asFailed, type Failed } from "../data/server.ts";
 import {
   Form,
@@ -73,7 +73,7 @@ export function People({ me }: { me: Me }) {
       </p>
       <ul className="rows">
         {list?.people.map((person) => (
-          <Account key={person.id} person={person} isMe={person.id === me.id} onChange={changed} />
+          <Account key={person.id} person={person} me={me} onChange={changed} />
         ))}
       </ul>
       {list && list.people.length < list.total && (
@@ -87,13 +87,14 @@ export function People({ me }: { me: Me }) {
 
 function Account({
   person,
-  isMe,
+  me,
   onChange,
 }: {
   person: Person;
-  isMe: boolean;
+  me: Me;
   onChange: (person: Person) => void;
 }) {
+  const isMe = person.id === me.id;
   const words = useAccountWords();
   const date = useDate();
   const { busy, failed, run } = useTask();
@@ -117,8 +118,8 @@ function Account({
       </span>
     </>
   );
-  // The own account has a part of its own.
-  if (isMe) return <li>{about}</li>;
+  // The own account has a part of its own, and those of super administrators are only for their like.
+  if (isMe || !mayManage(me.role, person.role)) return <li>{about}</li>;
   return (
     <li>
       <button type="button" className="person" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -138,7 +139,7 @@ function Account({
           ) : (
             <>
               <Form onSend={(form) => void change(read(form, "role"))}>
-                <RoleField key={person.role} initial={person.role} />
+                <RoleField key={person.role} initial={person.role} by={me.role} />
                 <div className="actions">
                   <button disabled={busy}>{words.save}</button>
                 </div>

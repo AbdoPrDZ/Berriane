@@ -44,6 +44,8 @@ User decisions, 2026-12-26:
 10. **The packages `fastify`, `postgres`, `jose` and `firebase` may be added.**
 11. **Accounts are never deleted, only archived. Their data is kept.**
 12. **Signing in and the dashboard are pages of their own**, apart from the page of the town. (Added later the same day.)
+13. **There is a fifth role, the super administrator, and there is always at least one.** When the server starts and there is none, it makes one from
+    `SUPER_ADMIN_USERNAME` and `SUPER_ADMIN_PASSWORD`. Without these it does not start. (Added 2026-12-27.)
 
 Choices made while designing (changeable without asking):
 
@@ -56,6 +58,10 @@ Choices made while designing (changeable without asking):
 - **Archiving is also the way to block somebody.** An archived person cannot sign in. Only an administrator can bring the account back, also
   when its owner archived it.
 - **A person has one role.** An administrator may do everything the others may.
+- **Only super administrators can give this role, and change or archive the accounts that have it, or make links for their passwords.** Otherwise an
+  administrator could take over the highest role. Administrators can still invite and change other administrators.
+- **The settings never change an account that exists.** They are only used while there is no super administrator. If the user name is taken, the
+  server stops and says so.
 - **A Google account is known by the id that Google gives it**, not by the one of Firebase. It stays the same if the Firebase project is replaced.
 - **SQL files instead of an ORM.** There are four small tables.
 - **There are three pages: the town, `/account/` and `/dashboard/`.** Each loads only what it needs. The town only has a link, so its first
@@ -87,8 +93,8 @@ One person can have both, but they are two accounts. They are not joined in this
 
 A forgotten password uses the same kind of link. It ends all sessions of that person.
 
-**The first administrator** is made with a command on the server, `npm run invite -- --admin`. It prints an invitation link. No page can make the first
-one.
+**The first super administrator** is made by the server at its start, see decision 13. When none can sign in any more, for example after a forgotten
+password, `npm run invite -- --super-admin` on the server prints an invitation link.
 
 ## Roles
 
@@ -99,8 +105,9 @@ one.
 | `auditor` | The same | Check what was sent, say whether it is valid, and sort it |
 | `developer` | The same | Build accepted contributions into the project, and record how far this is |
 | `admin` | Also invite, change roles, archive and bring back accounts, and make links for forgotten passwords | Everything |
+| `super-admin` | The same as `admin`, and the only one who gives this role and changes accounts that have it | Everything |
 
-The last administrator cannot be archived or get another role. Whoever stops being an administrator loses the links they made and that nobody
+The last super administrator cannot be archived or get another role. Whoever gets a lower role or is archived loses the links they made and that nobody
 has used.
 
 ## Data and interfaces
@@ -123,7 +130,7 @@ Only nginx can be reached from outside. PostgreSQL has no open port.
 |---|---|
 | `id` | UUID |
 | `name` | Name to show, up to 80 letters. The person can change it |
-| `role` | `contributor`, `auditor`, `developer` or `admin` |
+| `role` | `contributor`, `auditor`, `developer`, `admin` or `super-admin` |
 | `archived_at` | Empty while the account is in use |
 | `google_id`, `email` | Only for Google accounts. Only the person and administrators see the address |
 | `username`, `password` | Only for local accounts. The user name is unique, without a difference between large and small letters. The password is kept as a scrypt hash with its own salt |
@@ -142,6 +149,8 @@ Links and sessions are kept only as hashes, so nobody can sign in with a stolen 
 IP addresses are not stored in the database.
 
 ### Routes
+
+What is for `admin` is for `super-admin` too.
 
 | Route | Who | Does |
 |---|---|---|
@@ -174,7 +183,7 @@ IP addresses are not stored in the database.
 ### Settings
 
 `.env.local` for work on this computer and `.env.docker` for Docker, both never in Git: the parts of the connection to the database, address of the
-site, id and web key of the Firebase project. `.env.local.example` and `.env.docker.example` name them. There is no `.env`: docker compose would read it by itself. The
+site, id and web key of the Firebase project, name and password of the first super administrator. `.env.local.example` and `.env.docker.example` name them. There is no `.env`: docker compose would read it by itself. The
 web key is public by design. The server gives it to the page, so the same build works on every computer.
 
 ### The pages

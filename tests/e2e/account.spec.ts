@@ -70,6 +70,8 @@ test("an administrator invites somebody, who joins, signs out and comes back", a
   await expect(title(page)).toBeFocused();
   await expect(page).toHaveTitle("Invitations · Berriane");
   await page.getByLabel("For whom").fill("Aïcha");
+  // Only super administrators can give that role.
+  await expect(page.getByLabel("Role").locator("option")).toHaveCount(4);
   await page.getByLabel("Role").selectOption("Auditor");
   await button(page, "Make a link").click();
   const link = await page.getByRole("textbox", { name: "Link", exact: true }).inputValue();
@@ -178,7 +180,7 @@ for (const [language, dir] of [
     const fields = page.locator("input:visible");
     await expect(fields).toHaveCount(2);
     await fits();
-    const secret = await invite("admin");
+    const secret = await invite("super-admin");
     await page.evaluate((one) => (location.hash = `#link=${one}`), secret);
     await expect(fields).toHaveCount(3);
     await fits();

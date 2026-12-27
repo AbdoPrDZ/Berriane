@@ -18,6 +18,9 @@ const form = z.object({
   HOST: z.string().default("127.0.0.1"),
   PORT: z.coerce.number().int().min(1).max(65535).default(8787),
   PROXIES: z.string().trim().default(""),
+  // Only needed while there is no super administrator, so they are looked at then.
+  SUPER_ADMIN_USERNAME: z.string().default(""),
+  SUPER_ADMIN_PASSWORD: z.string().default(""),
 });
 
 export type Settings = z.infer<typeof form>;

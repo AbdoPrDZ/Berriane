@@ -1,11 +1,12 @@
 # =============================================================================
 # The whole site of Berriane
 #
-#   cp .env.docker.example .env.docker    # then write DB_PASSWORD
+#   cp .env.docker.example .env.docker    # then write DB_PASSWORD and SUPER_ADMIN_*
 #   docker compose --env-file .env.docker up -d --build
-#   docker compose --env-file .env.docker exec server node server/invite.ts --admin
 #
-# The last command prints the link that makes the first administrator.
+# At its first start the server makes the super administrator of SUPER_ADMIN_USERNAME
+# and SUPER_ADMIN_PASSWORD. When there is none and these are missing, it stops and
+# says so: docker compose --env-file .env.docker logs server
 #
 # `--env-file .env.docker` belongs to every command here. `${...}` below is read
 # from the shell or from that file. Without it compose says that DB_PASSWORD is
@@ -65,6 +66,9 @@ services:
       SITE: ${SITE:-http://localhost:8090}
       FIREBASE_PROJECT: ${FIREBASE_PROJECT:-}
       FIREBASE_KEY: ${FIREBASE_KEY:-}
+      # Not required here, because they may be removed once the account is there. The server checks it.
+      SUPER_ADMIN_USERNAME: ${SUPER_ADMIN_USERNAME:-}
+      SUPER_ADMIN_PASSWORD: ${SUPER_ADMIN_PASSWORD:-}
       # nginx stands before it, in the network of Docker. Only addresses from there are believed
       # when they say who the visitor is.
       PROXIES: uniquelocal

@@ -2,8 +2,12 @@
 
 import type { z } from "zod";
 import {
+  isAdmin,
+  mayManage,
+  newPassword,
   PEOPLE_AT_ONCE,
   ROLES,
+  username as usernameForm,
   type changePerson,
   type findPeople,
   type LinkFor,
@@ -19,6 +23,7 @@ import { LOCKS, type Database, type Transaction } from "./database.ts";
 import type { GooglePerson } from "./google.ts";
 import { Refused } from "./refusal.ts";
 import { hashPassword, hashSecret, isPassword, isWeak, makeSecret } from "./secrets.ts";
+import type { Settings } from "./settings.ts";
 
 export const SESSION_DAYS = 30;
 export const LINK_DAYS = 7;
@@ -117,20 +122,58 @@ const enter = (sql: Database, id: string) =>
     return { me: asMe(row!), session: await startSession(tx, id) };
   });
 
+// The first account
+
+/**
+ * Makes the super administrator of the settings when there is none, and says whether it did.
+ * The messages never hold the password.
+ */
+export const ensureSuperAdmin = (
+  sql: Database,
+  given: Pick<Settings, "SUPER_ADMIN_USERNAME" | "SUPER_ADMIN_PASSWORD">,
+) =>
+  sql.begin(async (tx) => {
+    // Two servers that start together make only one.
+    await tx`select pg_advisory_xact_lock(${LOCKS.admins})`;
+    const [there] = await tx`select id from people
+      where role = 'super-admin' and archived_at is null limit 1`;
+    if (there) return false;
+    const stop = (why: string) => new Error(`There is no super administrator yet. ${why}`);
+    const missing = (["SUPER_ADMIN_USERNAME", "SUPER_ADMIN_PASSWORD"] as const).filter(
+      (name) => !given[name].trim(),
+    );
+    if (missing.length > 0) throw stop(`Set ${missing.join(" and ")} and start again.`);
+    const username = usernameForm.safeParse(given.SUPER_ADMIN_USERNAME).data;
+    if (!username)
+      throw stop("SUPER_ADMIN_USERNAME needs 3 to 30 Latin or Arabic letters or numbers, or . _ -");
+    const password = newPassword.safeParse(given.SUPER_ADMIN_PASSWORD).data;
+    if (!password) throw stop("SUPER_ADMIN_PASSWORD needs 10 to 200 characters.");
+    if (isWeak(password, username)) throw stop("SUPER_ADMIN_PASSWORD is easy to guess.");
+    const [row] = await tx<Row[]>`insert into people (name, role, username, password)
+      values (${username}, 'super-admin', ${username}, ${await hashPassword(password)})
+      on conflict (username) do nothing returning *`;
+    // An account that is there already belongs to somebody, so it gets neither the role nor the password.
+    if (!row) throw stop("Another account has the name in SUPER_ADMIN_USERNAME. Choose another.");
+    await note(tx, null, "role-super-admin", { person: row.id });
+    return true;
+  });
+
 // Links
 
 /** The secret is returned once and never stored. `by` is empty for the command on the server. */
 export function createLink(sql: Database, by: string | null, wanted: z.infer<typeof makeLink>) {
   return sql.begin(async (tx) => {
-    if (by) await stillAdmin(tx, by);
+    const mine = by ? await stillAdmin(tx, by) : "super-admin";
     const secret = makeSecret();
     const person = wanted.kind === "password" ? wanted.person : null;
     if (person) {
       const [row] = await tx<Row[]>`select * from people where id = ${person} for update`;
       if (!row || row.username === null || row.archived_at) throw new Refused("missing");
+      if (!mayManage(mine, row.role)) throw new Refused("forbidden");
       await tx`delete from links where person = ${person} and used_at is null`;
     }
     const { name, role } = wanted.kind === "invitation" ? wanted : { name: null, role: null };
+    if (role && !mayManage(mine, role)) throw new Refused("forbidden");
     const [link] = await tx<{ id: string; expires_at: Date }[]>`
       insert into links (secret, kind, name, role, person, made_by, expires_at)
       values (${hashSecret(secret)}, ${wanted.kind}, ${name}, ${role}, ${person}, ${by},
@@ -249,11 +292,11 @@ export async function overview(sql: Database): Promise<Numbers> {
 }
 
 /** One at a time, so two administrators cannot remove each other at the same moment. */
-async function stillAdmin(tx: Transaction, id: string) {
+async function stillAdmin(tx: Transaction, id: string): Promise<Role> {
   await tx`select pg_advisory_xact_lock(${LOCKS.admins})`;
-  const [row] =
-    await tx`select id from people where id = ${id} and role = 'admin' and archived_at is null`;
-  if (!row) throw new Refused("forbidden");
+  const [row] = await tx<Row[]>`select * from people where id = ${id} and archived_at is null`;
+  if (!row || !isAdmin(row.role)) throw new Refused("forbidden");
+  return row.role;
 }
 
 export const changeAccount = (
@@ -264,28 +307,31 @@ export const changeAccount = (
 ) =>
   sql.begin(async (tx): Promise<Person> => {
     // Everybody may archive themselves. The rest is for administrators.
-    if (by === id && change.role === undefined && change.archived)
-      await tx`select pg_advisory_xact_lock(${LOCKS.admins})`;
-    else await stillAdmin(tx, by);
+    const leaving = by === id && change.role === undefined && change.archived;
+    if (leaving) await tx`select pg_advisory_xact_lock(${LOCKS.admins})`;
+    const mine = leaving ? undefined : await stillAdmin(tx, by);
     const [old] = await tx<Row[]>`select * from people where id = ${id} for update`;
     if (!old) throw new Refused("missing");
     const role = change.role ?? old.role;
     const archived = change.archived ?? old.archived_at !== null;
-    const wasAdmin = old.role === "admin" && old.archived_at === null;
-    if (wasAdmin && (role !== "admin" || archived)) {
+    if (mine && !(mayManage(mine, old.role) && mayManage(mine, role)))
+      throw new Refused("forbidden");
+    const wasSuper = old.role === "super-admin" && old.archived_at === null;
+    if (wasSuper && (role !== "super-admin" || archived)) {
       const [other] = await tx`select id from people
-        where role = 'admin' and archived_at is null and id <> ${id} limit 1`;
-      if (!other) throw new Refused("last-admin");
-      // Otherwise they could come back with their own invitation.
-      await tx`delete from links where made_by = ${id} and used_at is null`;
+        where role = 'super-admin' and archived_at is null and id <> ${id} limit 1`;
+      if (!other) throw new Refused("last-super-admin");
     }
+    // Otherwise they could come back with their own invitation.
+    if (archived || ROLES.indexOf(role) < ROLES.indexOf(old.role))
+      await tx`delete from links where made_by = ${id} and used_at is null`;
     const [row] = await tx<Row[]>`update people set role = ${role},
       archived_at = case when ${archived} then coalesce(archived_at, now()) end
       where id = ${id} returning *`;
-    if (archived) {
-      await tx`delete from sessions where person = ${id}`;
+    if (archived) await tx`delete from sessions where person = ${id}`;
+    // An administrator may hold a link for the password of somebody who becomes a super administrator.
+    if (archived || role !== old.role)
       await tx`delete from links where person = ${id} and used_at is null`;
-    }
     if (role !== old.role) await note(tx, by, `role-${role}`, { person: id });
     if (archived !== (old.archived_at !== null))
       await note(tx, by, archived ? "archived" : "brought-back", { person: id });

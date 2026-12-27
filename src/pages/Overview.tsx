@@ -1,4 +1,4 @@
-import { ROLES, type Happened, type Me, type Numbers } from "../data/account.ts";
+import { isAdmin, ROLES, type Happened, type Me, type Numbers } from "../data/account.ts";
 import { Trouble, useAccountWords, useAsked, useDate } from "./parts.tsx";
 
 /** What somebody sees first: who they are here, and what they can do. */
@@ -13,7 +13,7 @@ export function Overview({ me }: { me: Me }) {
         </p>
         <p className="small">{words.later}</p>
       </section>
-      {me.role === "admin" && <ForAdmins />}
+      {isAdmin(me.role) && <ForAdmins />}
     </>
   );
 }

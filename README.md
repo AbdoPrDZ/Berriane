@@ -32,10 +32,11 @@ database, and `.env.local` made from `.env.local.example`:
 ```sh
 npm run db
 npm run server
-npm run invite -- --admin
 ```
 
-The last one prints the link for the first administrator. `npm run dev` leads `/api/` to this server. `npm run test:server` and the tests of
+At its first start the server makes a super administrator from `SUPER_ADMIN_USERNAME` and `SUPER_ADMIN_PASSWORD`. When there is none and
+these are missing, it stops and says so. If no super administrator can sign in any more, `npm run invite -- --super-admin` prints a link for
+a new one. `npm run dev` leads `/api/` to this server. `npm run test:server` and the tests of
 the accounts in `npm run test:e2e` need `npm run db` too.
 
 ## Run it with Docker
@@ -43,12 +44,14 @@ the accounts in `npm run test:e2e` need `npm run db` too.
 Needs only Docker, not Node.js.
 
 ```sh
-cp .env.docker.example .env.docker    # then write DB_PASSWORD
+cp .env.docker.example .env.docker    # then write DB_PASSWORD and SUPER_ADMIN_*
 docker compose --env-file .env.docker up -d --build
-docker compose --env-file .env.docker exec server node server/invite.ts --admin
 ```
 
-`--env-file .env.docker` belongs to every command. The last one is only needed once: it prints the link that makes the first administrator.
+`--env-file .env.docker` belongs to every command. The first start makes the super administrator, who signs in at `/account/`. After that the
+password can be removed from the file. If the server does not start, `docker compose --env-file .env.docker logs server` says why. When no
+super administrator can sign in any more, `docker compose --env-file .env.docker exec server node server/invite.ts --super-admin` prints a
+link for a new one.
 
 The page is then at http://localhost:8090, only on this computer. Another port: `WEB_PUBLISHED_PORT` and `SITE` in `.env.docker`.
 `docker compose --env-file .env.docker down` stops it. After a change in the project, run the `up` command again.

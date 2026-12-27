@@ -20,8 +20,8 @@ Progress: [`../plans.progress/COMMUNITY_BACKEND.progress.md`](../plans.progress/
 | Tables | `people`, `links`, `sessions`, `events`, `migrations` |
 | Database for development | `docker/dev.yml`, started with `npm run db` |
 | Server tests | `tests/server/`, run with `npm run test:server` |
-| First administrator | `npm run invite -- --admin` |
-| Settings | `.env.local`, `.env.docker`: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `SITE`, `FIREBASE_PROJECT`, `FIREBASE_KEY`, `HOST`, `PORT`, `PROXIES` |
+| First super administrator | `SUPER_ADMIN_USERNAME`, `SUPER_ADMIN_PASSWORD`. If none can sign in: `npm run invite -- --super-admin` |
+| Settings | `.env.local`, `.env.docker`: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `SITE`, `FIREBASE_PROJECT`, `FIREBASE_KEY`, `HOST`, `PORT`, `PROXIES`, `SUPER_ADMIN_USERNAME`, `SUPER_ADMIN_PASSWORD` |
 
 ## Phase 1: Server and database
 
@@ -73,9 +73,10 @@ Files: `server/accounts.ts`, `server/app.ts`.
 - 4.2 For administrators: find people, change roles, archive, bring back.
 - 4.3 Protect the last administrator, also when two act at the same moment.
 - 4.4 Record what administrators do.
+- 4.5 The super administrator: the role, and the first one from the settings when the server starts (`002-super-admin.sql`).
 
 Tests: each route for administrators with each role and without an account; an archived person is out at once and cannot sign in, and the
-data stays; the last administrator stays.
+data stays; the last super administrator stays; an administrator cannot reach one; without one and without settings the server stops.
 
 Done when: no role reaches more than the blueprint says.
 

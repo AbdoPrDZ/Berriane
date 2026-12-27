@@ -1,5 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
-import type { Me } from "../data/account.ts";
+import { isAdmin, type Me } from "../data/account.ts";
 import { ask } from "../data/server.ts";
 import { signedOut, useAccount, whoAmI } from "../store/account.ts";
 import { Links } from "./Links.tsx";
@@ -43,7 +43,7 @@ function DashboardPage() {
 function Dashboard({ me }: { me: Me }) {
   const words = useAccountWords();
   const { busy, failed, run } = useTask();
-  const parts = PARTS.filter((one) => me.role === "admin" || !FOR_ADMINS.includes(one));
+  const parts = PARTS.filter((one) => isAdmin(me.role) || !FOR_ADMINS.includes(one));
   const asked = useSyncExternalStore(onHash, readHash);
   const part = parts.find((one) => one === asked) ?? "overview";
   // Whoever goes to another part begins with its title.
@@ -55,7 +55,7 @@ function Dashboard({ me }: { me: Me }) {
   const shown: Record<Part, () => ReactNode> = {
     overview: () => <Overview me={me} />,
     people: () => <People me={me} />,
-    links: () => <Links />,
+    links: () => <Links me={me} />,
     mine: () => <Mine key={me.id} me={me} />,
   };
   return (

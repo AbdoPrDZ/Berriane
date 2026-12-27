@@ -6,7 +6,7 @@ import {
   type ComponentProps,
   type ReactNode,
 } from "react";
-import { ROLES, type NewLink, type Role } from "../data/account.ts";
+import { mayManage, ROLES, type NewLink, type Role } from "../data/account.ts";
 import { ask, asFailed, type Failed } from "../data/server.ts";
 import { linkAddress, signedOut, useAccount, whoAmI } from "../store/account.ts";
 import { useAllTexts, useTexts, useWords } from "../store/texts.ts";
@@ -218,14 +218,15 @@ export function YourData({ google }: { google: boolean }) {
   );
 }
 
-export function RoleField({ initial }: { initial: Role }) {
+/** Only the roles that `by` may give. */
+export function RoleField({ initial, by }: { initial: Role; by: Role }) {
   const words = useAccountWords();
   const id = useId();
   return (
     <div className="field">
       <label htmlFor={id}>{words.role}</label>
       <select id={id} name="role" defaultValue={initial}>
-        {ROLES.map((role) => (
+        {ROLES.filter((role) => mayManage(by, role)).map((role) => (
           <option key={role} value={role}>
             {words[`role-${role}`]}
           </option>

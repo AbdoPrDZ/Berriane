@@ -2,9 +2,15 @@
 
 import { z } from "zod";
 
-export const ROLES = ["contributor", "auditor", "developer", "admin"] as const;
+/** From the one who may do least to the one who may do most. */
+export const ROLES = ["contributor", "auditor", "developer", "admin", "super-admin"] as const;
 export const role = z.enum(ROLES);
 export type Role = z.infer<typeof role>;
+/** A super administrator may do everything an administrator may. */
+export const isAdmin = (role: Role) => role === "admin" || role === "super-admin";
+/** Only super administrators make others, and change their accounts. */
+export const mayManage = (by: Role, role: Role) =>
+  by === "super-admin" || (by === "admin" && role !== "super-admin");
 
 /** Letters, numbers and signs, but nothing that cannot be seen or that turns the direction of the text. */
 export const personName = z
@@ -138,8 +144,8 @@ export type Trouble =
   | "taken"
   /** Too easy to guess. */
   | "weak"
-  /** There would be no administrator left. */
-  | "last-admin"
+  /** There would be no super administrator left. */
+  | "last-super-admin"
   /** Too many tries. `seconds` says how long to wait. */
   | "wait"
   /** Google sign-in is not set up, or Google cannot be reached. */

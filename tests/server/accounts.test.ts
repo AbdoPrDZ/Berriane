@@ -1,7 +1,7 @@
 import { generateKeyPair } from "jose";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { ROLES } from "../../src/data/account.ts";
-import { clean, createLink } from "../../server/accounts.ts";
+import { isAdmin, ROLES } from "../../src/data/account.ts";
+import { clean, createLink, ensureSuperAdmin } from "../../server/accounts.ts";
 import { buildApp } from "../../server/app.ts";
 import { connect, migrate } from "../../server/database.ts";
 import { googleReader } from "../../server/google.ts";
@@ -37,7 +37,7 @@ describe("server and database", () => {
   test("the tables are made once, also when two servers start together", async () => {
     const { sql, end } = await emptyDatabase();
     const made = await Promise.all([migrate(sql), migrate(sql)]);
-    expect(made.flat()).toEqual(["001-accounts.sql"]);
+    expect(made.flat()).toEqual(["001-accounts.sql", "002-super-admin.sql"]);
     expect(await migrate(sql)).toEqual([]);
     await end();
   });
@@ -348,7 +348,7 @@ describe("people and roles", () => {
       ["POST", "/links", { kind: "invitation", name: "Friend", role: "admin" }],
       ["DELETE", `/links/${target.id}`],
     ] as const;
-    for (const role of ROLES.filter((one) => one !== "admin")) {
+    for (const role of ROLES.filter((one) => !isAdmin(one))) {
       const { session } = await town.join(`curious.${role}`, role);
       for (const [method, url, body] of routes)
         expect(
@@ -394,7 +394,7 @@ describe("people and roles", () => {
     });
     const { body } = await own.call("GET", "/overview", { as });
     expect(body).toMatchObject({
-      roles: { contributor: 1, auditor: 0, developer: 0, admin: 1 },
+      roles: { contributor: 1, auditor: 0, developer: 0, admin: 1, "super-admin": 0 },
       archived: 1,
       links: 1,
     });
@@ -433,25 +433,56 @@ describe("people and roles", () => {
     expect(await town.sql`select 1 from people where google_id = 'google-gone'`).toHaveLength(1);
   });
 
-  test("the last administrator stays, also when two act at the same moment", async () => {
+  test("the last super administrator stays, also when two act at the same moment", async () => {
     const alone = await start();
-    const [a, b] = [await alone.join("first", "admin"), await alone.join("second", "admin")];
-    const body = { role: "contributor" };
+    const [a, b] = [
+      await alone.join("first", "super-admin"),
+      await alone.join("second", "super-admin"),
+    ];
+    const body = { role: "admin" };
     const both = await Promise.all([
       alone.call("PATCH", `/people/${b.id}`, { as: a.session, body }),
       alone.call("PATCH", `/people/${a.id}`, { as: b.session, body }),
     ]);
     expect(both.map((one) => one.status).sort()).toEqual([200, 403]);
+    // An administrator does not count.
     const [left, ...more] = await alone.sql<
       { id: string }[]
-    >`select id from people where role = 'admin'`;
+    >`select id from people where role = 'super-admin'`;
     expect(more).toEqual([]);
     const as = left!.id === a.id ? a.session : b.session;
-    expect((await alone.call("POST", "/me/archive", { as })).body.error).toBe("last-admin");
+    expect((await alone.call("POST", "/me/archive", { as })).body.error).toBe("last-super-admin");
     expect((await alone.call("PATCH", `/people/${left!.id}`, { as, body })).body.error).toBe(
-      "last-admin",
+      "last-super-admin",
     );
     await alone.end();
+  });
+
+  test("an administrator cannot reach super administrators, or become one", async () => {
+    const [top, admin] = [await town.join("top", "super-admin"), await town.join("mid", "admin")];
+    const person = await town.join("ordinary");
+    const as = admin.session;
+    const refused = [
+      ["PATCH", `/people/${top.id}`, { role: "contributor" }],
+      ["PATCH", `/people/${top.id}`, { archived: true }],
+      ["PATCH", `/people/${admin.id}`, { role: "super-admin" }],
+      ["PATCH", `/people/${person.id}`, { role: "super-admin" }],
+      ["POST", "/links", { kind: "password", person: top.id }],
+      ["POST", "/links", { kind: "invitation", name: "Friend", role: "super-admin" }],
+    ] as const;
+    for (const [method, url, body] of refused)
+      expect((await town.call(method, url, { as, body })).body.error).toBe("forbidden");
+    // A link for the password from before must not open the account of a super administrator.
+    const made = await town.call("POST", "/links", {
+      as,
+      body: { kind: "password", person: person.id },
+    });
+    const { secret } = made.body as unknown as { secret: string };
+    const url = `/people/${person.id}`;
+    const up = await town.call("PATCH", url, { as: top.session, body: { role: "super-admin" } });
+    expect(up.body.person).toMatchObject({ role: "super-admin" });
+    const body = { kind: "password", secret, password: "another fine sentence" };
+    expect((await town.call("POST", "/links/use", { body })).body.error).toBe("link");
   });
 
   test("a former administrator cannot come back with their own invitation", async () => {
@@ -465,5 +496,60 @@ describe("people and roles", () => {
     const url = `/people/${goes.id}`;
     await town.call("PATCH", url, { as: stays.session, body: { archived: true } });
     expect((await town.call("POST", "/links/use", using(secret, "again"))).body.error).toBe("link");
+  });
+});
+
+describe("the first super administrator", () => {
+  const given = { SUPER_ADMIN_USERNAME: "The.Owner", SUPER_ADMIN_PASSWORD: PASSWORD };
+
+  test("is made once from the settings, also when two servers start together", async () => {
+    const own = await start();
+    const made = await Promise.all([
+      ensureSuperAdmin(own.sql, given),
+      ensureSuperAdmin(own.sql, given),
+    ]);
+    expect(made.sort()).toEqual([false, true]);
+    const body = { username: "the.owner", password: PASSWORD };
+    const { body: answer } = await own.call("POST", "/session/local", { body });
+    expect(answer.me).toMatchObject({ role: "super-admin", known: "the.owner" });
+    // From now on the settings are neither needed nor looked at.
+    for (const [name, password] of [
+      ["", ""],
+      ["other", "x"],
+    ] as const) {
+      const later = { SUPER_ADMIN_USERNAME: name, SUPER_ADMIN_PASSWORD: password };
+      expect(await ensureSuperAdmin(own.sql, later)).toBe(false);
+    }
+    expect(await own.sql`select 1 from people`).toHaveLength(1);
+    await own.end();
+  });
+
+  test("without one the server does not start, and says why", async () => {
+    const own = await start();
+    // An ordinary administrator is not enough.
+    await own.join("taken.name", "admin");
+    const wrong = [
+      ["", "", "Set SUPER_ADMIN_USERNAME and SUPER_ADMIN_PASSWORD"],
+      ["owner", "", "Set SUPER_ADMIN_PASSWORD"],
+      ["", PASSWORD, "Set SUPER_ADMIN_USERNAME"],
+      ["a b", PASSWORD, "SUPER_ADMIN_USERNAME needs"],
+      ["owner", "tooshort", "SUPER_ADMIN_PASSWORD needs"],
+      ["owner", "password12345", "easy to guess"],
+      ["taken.name", PASSWORD, "Another account"],
+    ] as const;
+    for (const [name, password, why] of wrong) {
+      const trying = ensureSuperAdmin(own.sql, {
+        SUPER_ADMIN_USERNAME: name,
+        SUPER_ADMIN_PASSWORD: password,
+      });
+      const { message } = await trying.then(
+        () => new Error("it started"),
+        (error: Error) => error,
+      );
+      expect(message).toContain(why);
+      if (password) expect(message).not.toContain(password);
+    }
+    expect(await own.sql`select 1 from people where role = 'super-admin'`).toHaveLength(0);
+    await own.end();
   });
 });
