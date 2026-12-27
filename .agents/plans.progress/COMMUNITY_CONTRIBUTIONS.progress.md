@@ -17,6 +17,7 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 5 | The pages for everybody | done | 2026-12-27 | 2026-12-27 |
 | 6 | One application, and its look | in progress (waiting on the user) | 2026-12-27 | |
 | 7 | Name, language, sign and drone | in progress (waiting on the user) | 2026-12-27 | |
+| 8 | Smaller files | done | 2026-12-27 | 2026-12-27 |
 
 ## Phase 1: Server
 
@@ -119,14 +120,28 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 - [x] 7.3 The sign, and the sign at the beginning.
 - [x] 7.4 Telephones.
 - [x] 7.5 The drone.
-- [ ] Tests of the plan
+- [x] Tests of the plan
 - [ ] Done when: the owner has seen it, and somebody who speaks Tamazight of the M'zab has read `ber.json`.
-- [ ] Checks of "Every phase"
+- [x] Checks of "Every phase"
 
 ### Phase 7 notes
 
 - 2026-12-27: the words in `ber.json` were written by an AI and are close to the standard language and Kabyle. Nobody from the M'zab has read them.
 - 2026-12-27: the drone is made in code, so `figure.glb` and its tools are gone.
+
+## Phase 8: Smaller files
+
+- [x] 8.1 Photographs as WebP, with a preview.
+- [x] 8.2 Zipped models.
+- [x] 8.3 Files of the first version.
+- [x] Tests of the plan
+- [x] Done when: the tests pass, and it works in Docker.
+- [x] Checks of "Every phase"
+
+### Phase 8 notes
+
+- 2026-12-27: tried in the image of the server, without rights and without a disk to write on: a noisy JPEG of 867 kB became 299 kB in 2.9 seconds.
+- 2026-12-27: the files of the first version were only packed in a test, not on the VPS.
 
 ## Decisions and deviations log
 
@@ -139,6 +154,7 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 2026-12-27 | 6 | The whole page side moved into `ui/`: `src/`, `public/`, `town/`, `index.html`, `vite.config.ts` | Asked for by the owner |
 | 2026-12-27 | 6 | Two free design skills used (Modern UI Design, Landing Page Design) | The owner asked for a more modern look, with free skills only |
 | 2026-12-27 | 7 | Phase 7 added | Asked for by the owner: a new sign, Tamazight, the local name, a sign at the beginning, clearer telephones, the drone |
+| 2026-12-27 | 8 | Phase 8 added. `sharp` moved from the tools to the server | Asked for by the owner: smaller uploads and previews |
 
 ## Waiting on the user
 

@@ -41,6 +41,8 @@ User decisions, 2026-12-27:
     `BERRIANE.research.md`.
 17. **Tamazight is the fourth language.** Buttons and titles are translated, longer texts are shown in French until somebody translates them.
 18. **The sign is the old minaret before the sun, in a woven diamond.** It is woven on the screen on the first visit and on the way into the town.
+19. **What is sent is kept small, and photographs have a preview of low quality.** A photograph becomes WebP with at most 2560 points, and a second one with 480 for
+    lists. Models are zipped on the way and on the disk. The file as the camera made it is not kept.
 
 Choices made while designing (changeable without asking):
 
@@ -132,7 +134,7 @@ themselves lie in the folder `FILES`, under their id.
 
 | What | Limit |
 |---|---|
-| Photograph | 6 MB after the browser made it smaller, 8 in one contribution |
+| Photograph | 6 MB after the browser made it smaller, 8 in one contribution. Kept as WebP |
 | Model | 10 MB, 100,000 triangles. Above 20,000 it warns |
 | One address without an account | 40 files and 10 contributions in an hour |
 | One account | 120 files and 30 contributions in an hour |

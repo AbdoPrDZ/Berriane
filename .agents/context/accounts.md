@@ -36,6 +36,8 @@ Tables are brought up to date (`migrate`), then `ensureSuperAdmin` looks for a s
   both together. Its sentences are in English on purpose, because people give them back to the AI.
 - A model has the axes of the town, and its origin is `at` of its contribution: building it in means moving it there, onto the ground.
   The names of its materials begin with those of `world/materials/layers.ts`.
+- `server/pack.ts` makes files small: photographs as WebP, one after the other, and models zipped. `/api/files/<id>/small` is the preview. The page sends models with
+  `Content-Encoding: gzip`. `files.packed` is false for files of the first version, and the server packs those after it has started.
 - Files are given only to the team and the sender, never as a page. The server draws and runs nothing of them.
 - An accepted model is no source for how sure a landmark is. Rules 1, 2 and 8 of `AGENTS.md` hold for it, too.
 
@@ -45,7 +47,7 @@ Tables are brought up to date (`migrate`), then `ensureSuperAdmin` looks for a s
 - The site has to stand at the top of its address, not in a subfolder: all addresses begin with `/`.
 - Three web servers have limits for large files: nginx of the machine, nginx in Docker, and Fastify.
 - `.env` must not exist: docker compose reads it by itself. Development has `.env.local`, Docker `.env.docker` with `--env-file`.
-- What only the pages need belongs into `devDependencies`, or the image of the server doubles.
+- What only the pages need belongs into `devDependencies`, or the image of the server doubles. `sharp` is a real dependency, because the server draws the previews with it.
 - The address of a visitor goes through two web servers. The one with HTTPS has to send `X-Forwarded-For`, or all visitors share one limit.
 - `SITE` must be exactly the address in the browser. Otherwise every change is refused as "foreign". With https the cookie has another name.
 - `ui/src/site/google.ts` uses an inner name of Firebase, so the window of Google opens at once. Check it when `firebase` is updated.

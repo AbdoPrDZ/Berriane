@@ -165,7 +165,8 @@ function Languages({ className, short = false }: { className?: string; short?: b
           key={one}
           type="button"
           lang={one}
-          aria-label={LANGUAGES[one]}
+          // Whoever speaks to the computer says what they see.
+          aria-label={short ? `${SHORT[one]} ${LANGUAGES[one]}` : undefined}
           title={LANGUAGES[one]}
           aria-pressed={one === language}
           onClick={() => change({ language: one })}

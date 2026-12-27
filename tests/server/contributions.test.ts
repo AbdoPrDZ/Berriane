@@ -1,9 +1,11 @@
-import { readdir } from "node:fs/promises";
+import { readdir, writeFile } from "node:fs/promises";
+import { join as inFolder } from "node:path";
+import { gunzipSync, gzipSync } from "node:zlib";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { ROLES } from "../../ui/src/data/account.ts";
 import type { ForTeam } from "../../ui/src/data/contribution.ts";
-import { forgetFiles } from "../../server/files.ts";
+import { forgetFiles, packOld } from "../../server/files.ts";
 import { cleanJpeg } from "../../server/jpeg.ts";
 import { Limit } from "../../server/limit.ts";
 import { block } from "../support/glb.ts";
@@ -45,7 +47,11 @@ const send = async (more: object, as?: string) =>
     ip: ip(),
     ...(as && { as }),
   });
-const onDisk = async () => (await readdir(town.store.folder)).length;
+/** Each photograph also has a small one. */
+const onDisk = async () => {
+  const all = await readdir(town.store.folder);
+  return all.filter((name) => !name.includes(".small.")).length;
+};
 
 describe("files", () => {
   test("a photograph loses what the camera hid in it, and keeps its picture", async () => {
@@ -109,6 +115,94 @@ describe("files", () => {
     expect(both.map(({ status }) => status).sort()).toEqual([201, 404]);
   });
 
+  test("a photograph is made small, with a smaller one for lists", async () => {
+    // Something with as much in it as a wall in the sun.
+    const noise = { type: "gaussian", mean: 150, sigma: 25 } as const;
+    const large = await sharp({
+      create: { width: 3000, height: 2000, channels: 3, background: "#c96", noise },
+    })
+      .blur(1.5)
+      .jpeg({ quality: 88 })
+      .toBuffer();
+    const { session } = await town.join("sends.large", "auditor");
+    const files = [await give("photo", large)];
+    const { id } = (await send({ files })).body as unknown as { id: string };
+    const all = await town.call("GET", "/contributions", { as: session });
+    const [file] = (all.body.contributions as unknown as ForTeam[]).find(
+      (one) => one.id === id,
+    )!.files;
+    expect(file!.about).toEqual({ size: [2560, 1707] });
+    const [whole, small] = await Promise.all(
+      ["", "/small"].map((end) => town.call("GET", `/files/${file!.id}${end}`, { as: session })),
+    );
+    expect(await sharp(whole!.bytes).metadata()).toMatchObject({ width: 2560, height: 1707 });
+    expect(await sharp(small!.bytes).metadata()).toMatchObject({ width: 480, format: "webp" });
+    expect(whole!.bytes.length).toBeLessThan(large.length * 0.7);
+    expect(small!.bytes.length).toBeLessThan(whole!.bytes.length / 10);
+    expect(file!.bytes).toBe(whole!.bytes.length + small!.bytes.length);
+  });
+
+  test("a JPEG that cannot be drawn is refused", async () => {
+    const broken = Buffer.from(photo);
+    // The head is right, and the tables behind it are nonsense.
+    broken.fill(
+      0xaa,
+      broken.indexOf(Buffer.from([0xff, 0xdb])) + 5,
+      broken.indexOf(Buffer.from([0xff, 0xda])) - 2,
+    );
+    const before = await readdir(town.store.folder);
+    const answer = await town.call("POST", "/files/photo", { body: broken, ip: ip() });
+    expect(answer).toMatchObject({ status: 400, body: { error: "file" } });
+    expect(await readdir(town.store.folder)).toEqual(before);
+  });
+
+  test("a model travels zipped, and nothing huge hides in a small file", async () => {
+    const headers = { "content-encoding": "gzip" };
+    const post = (body: Uint8Array) =>
+      town.call("POST", "/files/model", { body, headers, ip: ip() });
+    const taken = await post(gzipSync(block()));
+    expect(taken.status).toBe(201);
+    const bomb = gzipSync(Buffer.alloc(200 * 1024 * 1024));
+    expect((await post(bomb)).body.error).toBe("large");
+    expect((await post(block())).body.error).toBe("file");
+    const { session } = await town.join("looks", "auditor");
+    const { secret } = taken.body as unknown as { secret: string };
+    const { id } = (await send({ kind: "model", files: [secret] })).body as unknown as {
+      id: string;
+    };
+    const [file] = await town.sql<
+      { id: string }[]
+    >`select id from files where contribution = ${id}`;
+    const zip = await town.call("GET", `/files/${file!.id}`, {
+      as: session,
+      headers: { "accept-encoding": "gzip, br" },
+    });
+    expect(zip.headers["content-encoding"]).toBe("gzip");
+    expect(gunzipSync(zip.bytes).equals(block())).toBe(true);
+    const plain = await town.call("GET", `/files/${file!.id}`, { as: session });
+    expect(plain.headers["content-encoding"]).toBeUndefined();
+    expect(plain.bytes.equals(block())).toBe(true);
+  });
+
+  test("files of the first version are still there, and are packed once", async () => {
+    const { session } = await town.join("was.early", "auditor");
+    const kinds = { photo: [photo, "jpg"], model: [block(), "glb"] } as const;
+    for (const [kind, [bytes, ending]] of Object.entries(kinds)) {
+      const secret = await give(kind as "photo", bytes);
+      const { id } = (await send({ kind: kind === "photo" ? "photos" : kind, files: [secret] }))
+        .body as unknown as { id: string };
+      const [file] = await town.sql<{ id: string }[]>`update files set packed = false
+        where contribution = ${id} returning id`;
+      await writeFile(inFolder(town.store.folder, `${file!.id}.${ending}`), bytes);
+      const seen = () => town.call("GET", `/files/${file!.id}/small`, { as: session });
+      expect((await seen()).bytes.equals(bytes)).toBe(true);
+      expect(await packOld(town.sql, town.store)).toEqual({ done: 1, left: 0 });
+      expect(await packOld(town.sql, town.store)).toEqual({ done: 0, left: 0 });
+      expect((await seen()).status).toBe(200);
+      expect(await readdir(town.store.folder)).not.toContain(`${file!.id}.${ending}`);
+    }
+  });
+
   test("one address may send so much in an hour, and somebody with an account more", async () => {
     const own = { body: photo, ip: "10.8.0.1" };
     const all = [];
@@ -148,15 +242,18 @@ describe("contributions", () => {
     const url = `/files/${one.files[0]!.id}`;
     const seen = await town.call("GET", url, { as: auditor.session });
     expect(seen.headers).toMatchObject({
-      "content-type": "image/jpeg",
+      "content-type": "image/webp",
       "x-content-type-options": "nosniff",
       "content-security-policy": "default-src 'none'; sandbox",
       "cache-control": "no-store",
     });
-    expect((await sharp(seen.bytes).metadata()).width).toBe(60);
+    expect(await sharp(seen.bytes).metadata()).toMatchObject({ width: 60, format: "webp" });
+    expect(seen.bytes.includes("Somebody Secret")).toBe(false);
     const other = await town.join("curious.guest");
     expect((await town.call("GET", url, { as: other.session })).status).toBe(404);
     expect((await town.call("GET", url)).status).toBe(401);
+    expect((await town.call("GET", `${url}/small`, { as: other.session })).status).toBe(404);
+    expect((await town.call("GET", `${url}/small`)).status).toBe(401);
   });
 
   test("a wrong form is refused", async () => {

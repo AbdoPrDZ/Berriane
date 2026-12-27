@@ -13,6 +13,8 @@ export const SORTS = ["town", "reference", "history"] as const;
 export type Sort = (typeof SORTS)[number];
 
 export const PHOTO_LIMITS = { bytes: 6 * 1024 * 1024, points: 2560, count: 8 };
+/** The longest side of the small photograph for lists, in points. Sharp enough for a narrow screen with fine points. */
+export const SMALL_PHOTO = 480;
 
 /** Text of several lines, without signs that cannot be seen or that turn its direction. */
 export const words = (most: number) =>

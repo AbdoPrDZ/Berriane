@@ -86,9 +86,14 @@ test("photographs go from anybody to the team", async ({ page, browser, baseURL 
   await expect(card).toContainText("Without an account");
   await expect(card).toContainText("Taken: 2025");
   // It was made smaller on the way.
-  await expect
-    .poll(() => card.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth))
-    .toBe(2560);
+  // The list has the small one, and the whole one comes when somebody looks at it.
+  const wide = (img: HTMLImageElement) => img.naturalWidth;
+  await expect.poll(() => card.locator("img").evaluate(wide)).toBe(480);
+  await card.locator(".thumbs button").click();
+  const large = auditor.getByRole("dialog").locator("img");
+  await expect.poll(() => large.evaluate(wide)).toBe(2560);
+  await auditor.keyboard.press("Escape");
+  await expect(auditor.getByRole("dialog")).toHaveCount(0);
   await fits(auditor);
   await auditor.context().close();
   expect(errors).toEqual([]);

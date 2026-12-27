@@ -118,7 +118,7 @@ export function Given({
                 className="block w-full overflow-hidden rounded-field bg-ink/9 shadow-card"
               >
                 <img
-                  src={givenFile(id)}
+                  src={givenFile(id, "small")}
                   loading="lazy"
                   alt={altOf(i)}
                   className="aspect-4/3 w-full object-cover transition duration-300 ease-soft hover:scale-105"
@@ -159,6 +159,8 @@ function Pictures({
 }) {
   const words = useAccountWords();
   const [i, setI] = useState(start);
+  const { id, about } = all[i]!;
+  const [wide, high] = "size" in about ? about.size : [];
   const turn = (by: number) => setI((old) => (old + by + all.length) % all.length);
   return (
     <Dialog title={title} size="large" onClose={onClose}>
@@ -170,10 +172,14 @@ function Pictures({
         }}
       >
         <img
-          key={i}
-          src={givenFile(all[i]!.id)}
+          key={id}
+          src={givenFile(id)}
           alt={altOf(i)}
-          className="mx-auto max-h-[62dvh] animate-rise rounded-field object-contain"
+          width={wide}
+          height={high}
+          // The small one stands there until the whole one has come.
+          style={{ backgroundImage: `url("${givenFile(id, "small")}")` }}
+          className="mx-auto h-auto max-h-[62dvh] w-auto max-w-full animate-rise rounded-field bg-[length:100%_100%]"
         />
         {all.length > 1 && (
           <div className="mt-4 flex items-center justify-center gap-4">

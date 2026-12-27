@@ -87,7 +87,7 @@ export async function start(site = SITE, key = "", limitGB = 1) {
   const call = async (
     method: "GET" | "POST" | "PATCH" | "DELETE",
     url: string,
-    { as, body, from = site, ip = "10.0.0.1" }: Call = {},
+    { as, body, from = site, ip = "10.0.0.1", headers }: Call = {},
   ) => {
     const answer = await app.inject({
       method,
@@ -97,6 +97,7 @@ export async function start(site = SITE, key = "", limitGB = 1) {
         ...(method !== "GET" && { origin: from }),
         ...(as && { cookie: `other=1; berriane=${as}` }),
         ...(body instanceof Uint8Array && { "content-type": "application/octet-stream" }),
+        ...headers,
       },
       ...(body !== undefined && { payload: body }),
     });
@@ -145,6 +146,7 @@ export async function start(site = SITE, key = "", limitGB = 1) {
 }
 
 interface Call {
+  headers?: Record<string, string>;
   as?: string;
   body?: object;
   from?: string;

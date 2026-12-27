@@ -18,7 +18,12 @@ async function begin(page: Page) {
   await page.goto("/town/#walk=-72,-77,97,0");
   await uncovered(page);
   await expect(page.locator("html[data-mode=walk]")).toBeAttached({ timeout: 20_000 });
+  // On a touch screen the buttons are hidden while somebody walks.
+  const show = page.getByRole("button", { name: "Show the buttons" });
+  const isHidden = await show.isVisible();
+  if (isHidden) await show.click();
   await page.getByRole("button", { name: "Own eyes" }).click();
+  if (isHidden) await page.getByRole("button", { name: "Hide the buttons" }).click();
   await doing(page, "idle");
   return errors;
 }

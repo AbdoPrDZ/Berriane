@@ -40,9 +40,10 @@ import {
 import * as accounts from "./accounts.ts";
 import * as contributions from "./contributions.ts";
 import type { Database } from "./database.ts";
-import { readFile, takeFile, TYPE, type Store } from "./files.ts";
+import { readFile, takeFile, type Store } from "./files.ts";
 import type { GoogleReader } from "./google.ts";
 import { Limit } from "./limit.ts";
+import { unzip } from "./pack.ts";
 import { followLink } from "./position.ts";
 import * as everybody from "./public.ts";
 import { Refused } from "./refusal.ts";
@@ -302,29 +303,34 @@ export function buildApp({ sql, store, readGoogle, settings, logger = false }: P
       },
       async (request, reply) => {
         if (!Buffer.isBuffer(request.body)) throw new Refused("file");
+        const isZipped = kind === "model" && request.headers["content-encoding"] === "gzip";
+        const file = isZipped ? await unzip(request.body) : request.body;
+        const taken = await takeFile(sql, store, kind, file);
         reply.code(201);
-        return takeFile(sql, store, kind, request.body);
+        return taken;
       },
     );
-  app.get("/api/files/:id", async (request, reply) => {
-    const me = await signedIn(request);
-    const { id } = read(byId, request.params);
-    const kind = await contributions.visibleFile(sql, me, id);
-    const { stream, bytes } = await readFile(store, id, kind);
-    return (
-      reply
-        .type(TYPE[kind])
-        .header("content-length", bytes)
-        // Whatever is in it, it is never a page of ours.
-        .header("content-security-policy", "default-src 'none'; sandbox")
-        .header("x-content-type-options", "nosniff")
-        .header(
-          "content-disposition",
-          kind === "model" ? `attachment; filename="${id}.glb"` : "inline",
-        )
-        .send(stream)
-    );
-  });
+  for (const small of [false, true])
+    app.get(`/api/files/:id${small ? "/small" : ""}`, async (request, reply) => {
+      const me = await signedIn(request);
+      const file = await contributions.visibleFile(sql, me, read(byId, request.params).id);
+      const takesZip = /\bgzip\b/.test(String(request.headers["accept-encoding"]));
+      const { stream, type, bytes, zipped } = await readFile(store, file, { small, takesZip });
+      if (bytes !== undefined) reply.header("content-length", bytes);
+      if (zipped) reply.header("content-encoding", "gzip");
+      return (
+        reply
+          .type(type)
+          // Whatever is in it, it is never a page of ours.
+          .header("content-security-policy", "default-src 'none'; sandbox")
+          .header("x-content-type-options", "nosniff")
+          .header(
+            "content-disposition",
+            file.kind === "model" ? `attachment; filename="${file.id}.glb"` : "inline",
+          )
+          .send(stream)
+      );
+    });
 
   app.post("/api/position", async (request) => {
     countSent(request, await maybeSignedIn(request), "position");

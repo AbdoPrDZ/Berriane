@@ -4,7 +4,7 @@
 import { clean, ensureSuperAdmin } from "./accounts.ts";
 import { buildApp } from "./app.ts";
 import { connect, migrate } from "./database.ts";
-import { forgetFiles, prepare } from "./files.ts";
+import { forgetFiles, packOld, prepare } from "./files.ts";
 import { googleReader } from "./google.ts";
 import { readSettings } from "./settings.ts";
 
@@ -36,3 +36,9 @@ for (const signal of ["SIGINT", "SIGTERM"] as const)
   process.once(signal, () => void app.close().then(() => sql.end({ timeout: 5 })));
 
 await app.listen({ host: settings.HOST, port: settings.PORT });
+
+// Beside the work, because it can take minutes after the first start of this version.
+packOld(sql, store).then(
+  (packed) => packed.done + packed.left > 0 && app.log.info(packed, "older files made small"),
+  () => app.log.error("older files could not be made small"),
+);

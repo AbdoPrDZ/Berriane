@@ -135,18 +135,17 @@ export async function clear(sql: Database, store: Store, by: string, id: string)
       await tx`update contributions set cleared_at = now() where id = ${id} returning id`;
     if (!row) throw new Refused("missing");
     await tx`insert into events (who, what, contribution) values (${by}, 'contribution-cleared', ${id})`;
-    return tx<
-      { id: string; kind: FileOf["kind"] }[]
-    >`delete from files where contribution = ${id} returning id, kind`;
+    return tx<{ id: string }[]>`delete from files where contribution = ${id} returning id`;
   });
   await removeFiles(store, gone);
 }
 
 /** Only the team and the sender may see a file. Everybody else learns no more than that it is not there. */
-export async function visibleFile(sql: Database, me: Me, id: string): Promise<FileOf["kind"]> {
-  const [row] = await sql<{ kind: FileOf["kind"]; person: string | null }[]>`
-    select files.kind, contributions.person from files
+export async function visibleFile(sql: Database, me: Me, id: string) {
+  const [row] = await sql<
+    { id: string; kind: FileOf["kind"]; packed: boolean; person: string | null }[]
+  >`select files.id, files.kind, files.packed, contributions.person from files
     join contributions on contributions.id = files.contribution where files.id = ${id}`;
   if (!row || !(isTeam(me.role) || row.person === me.id)) throw new Refused("missing");
-  return row.kind;
+  return row;
 }

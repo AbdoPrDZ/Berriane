@@ -114,7 +114,7 @@ test("an administrator invites somebody, who joins, signs out and comes back", a
   await guest.goto("/dashboard/?lang=en");
   await expect(guest).toHaveURL(/\/account\/$/);
   // The language is only remembered when it is chosen.
-  await button(guest, "English").click();
+  await button(guest, "EN English").click();
   await signIn(guest, "عائشة", "not this one");
   await expect(guest.getByRole("alert")).toContainText("not right");
   await signIn(guest, "عائشة");

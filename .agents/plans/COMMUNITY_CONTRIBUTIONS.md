@@ -118,6 +118,18 @@ Done when: the owner has seen it on a computer and on a telephone.
 
 **Done when**: the owner has seen it, and somebody who speaks Tamazight of the M'zab has read `ber.json`.
 
+## Phase 8: Smaller files
+
+Files: `server/pack.ts` (new), `server/files.ts`, `server/migrations/005-packed-files.sql` (new), `ui/src/data/server.ts`, `ui/src/site/dashboard/Given.tsx`.
+
+- 8.1 Photographs as WebP, with a preview for lists.
+- 8.2 Models zipped on the way and on the disk.
+- 8.3 Files of the first version are packed once.
+
+Tests: `contributions.test.ts` (sizes, previews, broken pictures, a small file with a huge one in it, old files).
+
+Done when: the tests pass, and it works in Docker.
+
 ## Every phase
 
 - `npm run typecheck`, `lint`, `format:check`, `test`, `test:server`; with changes of the page `build` and the browser tests of accounts and contributions.
