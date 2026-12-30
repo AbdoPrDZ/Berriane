@@ -201,6 +201,20 @@ export function joined(spots: readonly Spot[], ground: Ground): Spot | undefined
   };
 }
 
+/** The number of the house that stands at a place somebody chose before, or "landmark" when that is one. */
+export function houseOf(at: Point, town: Known): number | "landmark" | undefined {
+  // The middle of a house with a corner cut out can lie in its neighbour.
+  const exact = town.houses.findIndex(({ ring }) => {
+    if (distance(ring[0]!, at) > BUILDINGS_LIMITS.long) return false;
+    const [x, z] = middleOf([ring]);
+    return x === at[0] && z === at[1];
+  });
+  if (exact >= 0) return exact;
+  if (spotAt(at, town, 0).landmark) return "landmark";
+  const around = town.houses.findIndex(({ ring }) => inside(at, ring));
+  return around < 0 ? undefined : around;
+}
+
 /** A building that was chosen before, from what is kept about it. */
 export function spotAgain(
   { landmark, at }: { landmark: string | null; at: Point },
@@ -208,11 +222,8 @@ export function spotAgain(
 ): Spot | undefined {
   const known = town.landmarks.find(({ id }) => id === landmark);
   if (known) return spotOfLandmark(known, town.sites, town.ground);
-  // The middle of a house with a corner cut out can lie in its neighbour.
-  const house = town.houses.find(({ ring }) => {
-    if (distance(ring[0]!, at) > BUILDINGS_LIMITS.long) return false;
-    const [x, z] = middleOf([ring]);
-    return x === at[0] && z === at[1];
-  });
-  return house ? spotOfHouse(house, town.ground) : spotAt(at, town, 0);
+  const house = houseOf(at, town);
+  return typeof house === "number"
+    ? spotOfHouse(town.houses[house]!, town.ground)
+    : spotAt(at, town, 0);
 }

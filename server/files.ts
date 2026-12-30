@@ -11,7 +11,7 @@ import { checkModel } from "../ui/src/data/glb.ts";
 import { FULL_DISK } from "../ui/src/data/public.ts";
 import type { Database } from "./database.ts";
 import { cleanJpeg } from "./jpeg.ts";
-import { packPhoto, zip } from "./pack.ts";
+import { packPhoto, unzip, zip } from "./pack.ts";
 import { Refused } from "./refusal.ts";
 import { hashSecret, makeSecret } from "./secrets.ts";
 
@@ -185,6 +185,17 @@ export async function readFile(
   const whole = createGunzip();
   file.on("error", (error) => whole.destroy(error));
   return { stream: file.pipe(whole), type, zipped: false };
+}
+
+/** A whole model, for the town. */
+export async function modelFile(
+  store: Store,
+  { id, packed }: { id: string; packed: boolean },
+): Promise<Buffer> {
+  const file = await readAll(pathOf(store, id, formOf("model", packed))).catch(() => {
+    throw new Refused("missing");
+  });
+  return packed ? unzip(file) : file;
 }
 
 /** First from the list and then from the disk, so nothing in the list is ever missing. */

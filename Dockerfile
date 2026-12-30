@@ -17,7 +17,9 @@ COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev --no-audit --no-fund
 COPY server server
 # What pages and server share.
-COPY ui/src/data/account.ts ui/src/data/contribution.ts ui/src/data/glb.ts ui/src/data/position.ts ui/src/data/public.ts ui/src/data/
+COPY ui/src/data/account.ts ui/src/data/contribution.ts ui/src/data/glb.ts ui/src/data/position.ts ui/src/data/public.ts \
+  ui/src/data/published.ts ui/src/data/shape.ts ui/src/data/simpler.ts ui/src/data/
+COPY ui/src/core/given.ts ui/src/core/pack.ts ui/src/core/
 # The volume for what people send takes its owner from here.
 RUN mkdir /files && chown node:node /files
 USER node

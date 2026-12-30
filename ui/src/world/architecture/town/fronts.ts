@@ -41,6 +41,7 @@ export function drawFronts(
 ): Solid {
   const to = new Builder();
   for (const i of which) {
+    to.begin(i);
     to.proof = proofOfHouse(houses[i]!);
     drawHouse(to, houses[i]!, houses, land);
   }

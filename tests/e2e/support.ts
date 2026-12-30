@@ -18,16 +18,22 @@ export const test = base.extend({
 export const uncovered = (page: Page) =>
   expect(page.locator("#cover")).toBeHidden({ timeout: 25_000 });
 
+/** These tests have no server behind the page. The town asks it for published models, and goes on without an answer. */
+const isExpected = (url: string) => new URL(url, "http://town").pathname === "/api/models";
+
 /** Everything the page complains about, from now on. */
 export function complaints(page: Page): string[] {
   const all: string[] = [];
   page.on("pageerror", (error) => all.push(error.message));
   page.on("console", (message) => {
-    if (message.type() === "error") all.push(message.text());
+    if (message.type() === "error" && !isExpected(message.location().url)) all.push(message.text());
   });
-  page.on("requestfailed", (request) => all.push(`failed: ${request.url()}`));
+  page.on("requestfailed", (request) => {
+    if (!isExpected(request.url())) all.push(`failed: ${request.url()}`);
+  });
   page.on("response", (answer) => {
-    if (answer.status() >= 400) all.push(`${answer.status()}: ${answer.url()}`);
+    if (answer.status() >= 400 && !isExpected(answer.url()))
+      all.push(`${answer.status()}: ${answer.url()}`);
   });
   return all;
 }

@@ -9,7 +9,7 @@ Reasons, roles, routes and tables: blueprints of [the accounts](../blueprints/CO
   notices. Each page is a program of its own that is loaded when needed. All of them have one HTML file (`ui/index.html`), and the
   web server gives it for every address it does not know. A new page needs only a line in `LOAD` of the router.
 - **`ui/src/site/home/scene.ts`** draws the flight of the home page: the real houses in a simple form, apart from the big program of the town.
-- **The town** (`town/`, `ui/src/main.tsx`) never asks the server and loads nothing of the others. A browser test checks this. `ui/src/base.css` is what all share.
+- **The town** (`town/`, `ui/src/main.tsx`) asks the server for one thing, the published models (`ui/src/data/given.ts`), at most 5 seconds long, and works without an answer. It loads nothing of the others. A browser test checks this. `ui/src/base.css` is what all share.
 - **`server/`**: `main.ts` starts, `app.ts` holds the routes, `accounts.ts` everything that touches the database. Node runs it without a compiler.
 - **`ui/src/data/account.ts`** is shared: forms, roles, and who may manage whom (`isAdmin`, `mayManage`). The server may only import files from
   `ui/src/data/` that the `Dockerfile` copies.
@@ -41,6 +41,10 @@ Tables are brought up to date (`migrate`), then `ensureSuperAdmin` looks for a s
 - `server/pack.ts` makes files small: photographs as WebP, one after the other, and models zipped. `/api/files/<id>/small` is the preview. The page sends models with
   `Content-Encoding: gzip`. `files.packed` is false for files of the first version, and the server packs those after it has started.
 - Files are given only to the team and the sender, never as a page. The server draws and runs nothing of them.
+- **Published models** (`server/published.ts`, table `published`): an auditor or administrator puts the model of an ordinary building into the town alone, never one
+  of a landmark. The server reads its triangles (`readShape`), makes two simpler forms (`simpler`) and keeps the three in the database. Only these three are
+  public, at `/api/models/`, under an id of their own. The file stays private. Publishing sets the contribution to "built", taking it out to "accepted".
+  While it is published nobody can decide it anew. "Remove the files" takes it out, too. The list is kept for 60 seconds in memory.
 - An accepted model is no source for how sure a landmark is. Rules 1, 2 and 8 of `AGENTS.md` hold for it, too.
 
 - The picture beside a name (`faces`) is in the database, not in the folder of the files: 256 points wide, drawn anew by the page and by `packFace`. Who may see it is

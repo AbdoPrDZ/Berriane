@@ -157,6 +157,27 @@ Tests: `request.test.ts`, `contributions.test.ts`, `contribute.spec.ts`.
 
 Done when: the tests pass, and the owner has tried it.
 
+## Phase 11: Models go into the town without a developer
+
+Needs phase 10. Design: "Published models" in the blueprint.
+
+Files: `server/migrations/009-published.sql`, `server/published.ts`, `ui/src/data/shape.ts`, `ui/src/data/simpler.ts`, `ui/src/data/published.ts`, `ui/src/world/given/`,
+`ui/src/ui/Given.tsx` (all new); `server/app.ts`, `server/contributions.ts`, `ui/src/data/contribution.ts`, `ui/src/data/worker.ts`, `ui/src/world/shapes/builder.ts`,
+`ui/src/world/architecture/`, `ui/src/lighting/Lighting.tsx`, `ui/src/world/Skyline.tsx`, `ui/src/camera/Rig.tsx`, `ui/src/site/dashboard/Review.tsx`, `docker/nginx.conf`, `Dockerfile`.
+
+- 11.1 Reading a GLB into the form of the town, and two simpler forms.
+- 11.2 Server: preview, publish, unpublish, the public list.
+- 11.3 The town: hide single houses in every level of detail, close the walls of their neighbours.
+- 11.4 The town: load, choose, draw and stop at given models.
+- 11.5 The mark, and the preview with its button.
+- 11.6 The dashboard.
+- 11.7 Limits, measured.
+
+Tests: `tests/unit/published.test.ts`; `tests/server/published.test.ts` (roles, landmarks, two for one building, private files stay private, clearing, limits);
+`tests/e2e/published.spec.ts` (preview, publish, seen by everybody, unpublish, the town without the server).
+
+Done when: the tests pass, `npm run measure` keeps its limits with many published models, and the owner has published one.
+
 ## Every phase
 
 - `npm run typecheck`, `lint`, `format:check`, `test`, `test:server`; with changes of the page `build` and the browser tests of accounts and contributions.

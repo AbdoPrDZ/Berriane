@@ -166,6 +166,12 @@ export type Trouble =
   | "full"
   /** Somebody else changed it in the meantime. */
   | "changed"
+  /** Another model stands in the town for one of these buildings. */
+  | "occupied"
+  /** A landmark is built in by a developer. */
+  | "landmark"
+  /** The model has too many triangles for the town. */
+  | "heavy"
   /** Google sign-in is not set up, or Google cannot be reached. */
   | "google"
   | "failed";

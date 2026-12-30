@@ -60,15 +60,16 @@ export const faceAddress = (id: string) => addressOf(`faces/${id}`).href;
 export const givenFile = (id: string, size: "whole" | "small" = "whole") =>
   addressOf(`files/${id}${size === "small" ? "/small" : ""}`).href;
 
-/** Asks the server. Only the pages beside the town do, and they stand one folder below it. */
+/** Asks the server. */
 export async function ask<Answer>(
   method: "GET" | "POST" | "PATCH" | "DELETE",
   path: string,
   body?: object,
+  patience = 20_000,
 ): Promise<Answer> {
   const answer = await fetch(addressOf(path), {
     method,
-    signal: AbortSignal.timeout(20_000),
+    signal: AbortSignal.timeout(patience),
     ...(body && { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
   }).catch(() => {
     throw new Failed("offline");

@@ -7,7 +7,7 @@ export type Database = postgres.Sql;
 export type Transaction = postgres.TransactionSql;
 
 /** Numbers of the locks, so two servers or two administrators do not get in each other's way. */
-export const LOCKS = { migrations: 1, admins: 2 } as const;
+export const LOCKS = { migrations: 1, admins: 2, published: 3 } as const;
 
 export type Place = Pick<Settings, "DB_HOST" | "DB_PORT" | "DB_NAME" | "DB_USER" | "DB_PASSWORD">;
 

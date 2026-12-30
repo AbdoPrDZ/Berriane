@@ -19,6 +19,7 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 7 | Name, language, sign and drone | in progress (waiting on the user) | 2026-12-27 | |
 | 8 | Smaller files | done | 2026-12-27 | 2026-12-27 |
 | 10 | Several buildings together | in progress (waiting on the user) | 2026-12-29 | |
+| 11 | Models go into the town without a developer | in progress | 2026-12-30 | |
 
 ## Phase 1: Server
 
@@ -163,7 +164,7 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 - [x] 10.2 Choosing them on the map and from the list.
 - [x] 10.3 One request and one model for all of them.
 - [x] 10.4 The dashboard names each of them.
-- [ ] Tests of the plan
+- [x] Tests of the plan
 - [ ] Done when: the tests pass, and the owner has tried it.
 - [ ] Checks of "Every phase"
 
@@ -172,6 +173,25 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 - 2026-12-29: compared with the neighbours that the data of the ksar names: every wall longer than half a metre is found, and one pair more.
 - 2026-12-30: on a slow computer some browser tests fail because of time, with the code from before this phase too: "the first visit begins with the sign", and those that wait 40 seconds for `data-quiet` (the town needs about 50 there, before and after this phase). Firefox and Docker were not checked.
 - 2026-12-30: a button that was clicked no longer keeps the space bar and the arrows from the drone.
+
+## Phase 11: Models go into the town without a developer
+
+- [x] 11.1 Reading a GLB into the form of the town, and two simpler forms.
+- [x] 11.2 Server: preview, publish, unpublish, the public list.
+- [x] 11.3 Hide single houses, close the walls of their neighbours.
+- [x] 11.4 Load, choose, draw and stop at given models.
+- [x] 11.5 The mark, and the preview with its button.
+- [x] 11.6 The dashboard.
+- [ ] 11.7 Limits, measured.
+- [x] Tests of the plan
+- [ ] Done when: the tests pass, the limits hold, and the owner has published one.
+- [ ] Checks of "Every phase"
+
+### Phase 11 notes
+
+- Checked on 2026-12-30: 63 server tests, the unit tests, and the browser tests of the town, the account, contributing and publishing in Chromium. On the slow
+  computer some need longer waits. "The first visit begins with the sign" fails there, as before this phase.
+- Not done yet: `npm run measure given` (11.7), Firefox, and the Docker build.
 
 ## Decisions and deviations log
 
@@ -189,8 +209,13 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 2026-12-27 | 9 | The code is under AGPL-3.0 | Chosen by the owner |
 | 2026-12-29 | 10 | Phase 10 added | Asked for by the owner: several buildings in one contribution, only when they share walls |
 | 2026-12-29 | 10 | The server only checks number and distance of the buildings | It knows no outlines. An auditor sees every contribution |
+| 2026-12-30 | 11 | Phase 11 added. Decisions 4 and 5 changed, decision 23 added, one line of "Out of scope" removed | Asked for by the owner, after seeing the design |
+| 2026-12-30 | 11 | Assumed: an auditor publishes alone | The owner was asked and has not answered. Unpublishing is quick |
+| 2026-12-30 | – | The project is called آت برقان, At Bergane, At Bergan. Tamazight keeps At Ibergan | Asked for by the owner for the three languages |
 
 ## Waiting on the user
+
+- Say whether an auditor may publish alone, or an administrator has to confirm.
 
 - Set the day until which the server is paid: dashboard, "Server".
 

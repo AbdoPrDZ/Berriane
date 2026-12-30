@@ -19,6 +19,7 @@ import {
 } from "../ui/src/data/contribution.ts";
 import type { Database, Transaction } from "./database.ts";
 import { removeFiles, type Store } from "./files.ts";
+import { takeOut } from "./published.ts";
 import { Refused } from "./refusal.ts";
 import { hashSecret } from "./secrets.ts";
 
@@ -39,6 +40,7 @@ interface Row {
   note: string;
   created_at: Date;
   files: FileOf[];
+  published: boolean;
 }
 
 const asContribution = (row: Row): Contribution => ({
@@ -56,11 +58,16 @@ const asContribution = (row: Row): Contribution => ({
   created: row.created_at.toISOString(),
   files: row.files,
 });
-const forTeam = (row: Row): ForTeam => ({ ...asContribution(row), person: row.person_name });
+const forTeam = (row: Row): ForTeam => ({
+  ...asContribution(row),
+  person: row.person_name,
+  published: row.published,
+});
 
 const columns = (sql: Database | Transaction) => sql`contributions.*, people.name as person_name,
   coalesce((select json_agg(json_build_object('id', files.id, 'kind', files.kind, 'bytes', files.bytes,
-    'about', files.about) order by files.place) from files where files.contribution = contributions.id), '[]') as files`;
+    'about', files.about) order by files.place) from files where files.contribution = contributions.id), '[]') as files,
+  exists (select 1 from published where published.contribution = contributions.id) as published`;
 const from = (sql: Database | Transaction) =>
   sql`from contributions left join people on people.id = contributions.person`;
 
@@ -117,6 +124,9 @@ export const change = (
     const [row] = await tx<Row[]>`select * from contributions where id = ${id} for update`;
     if (!row) throw new Refused("missing");
     if (row.status !== before) throw new Refused("changed");
+    // What was published is taken out by those who may publish, and not beside them.
+    if ((await tx`select 1 from published where contribution = ${id}`).length > 0)
+      throw new Refused("forbidden");
     // Building it in does not sort it anew.
     const deciding = before !== "built" && to !== "built";
     await tx`update contributions set status = ${to}, note = ${note},
@@ -124,12 +134,14 @@ export const change = (
     if (to !== before)
       await tx`insert into events (who, what, contribution)
         values (${by.id}, ${`contribution-${to}`}, ${id})`;
-    const [changed] = await tx<
-      Row[]
-    >`select ${columns(tx)} ${from(tx)} where contributions.id = ${id}`;
-    return forTeam(changed!);
+    return oneForTeam(tx, id);
   });
 };
+
+export async function oneForTeam(tx: Transaction, id: string): Promise<ForTeam> {
+  const [row] = await tx<Row[]>`select ${columns(tx)} ${from(tx)} where contributions.id = ${id}`;
+  return forTeam(row!);
+}
 
 /** For pictures that may not be here at all. What was said about them stays. */
 export async function clear(sql: Database, store: Store, by: string, id: string) {
@@ -137,6 +149,7 @@ export async function clear(sql: Database, store: Store, by: string, id: string)
     const [row] =
       await tx`update contributions set cleared_at = now() where id = ${id} returning id`;
     if (!row) throw new Refused("missing");
+    await takeOut(tx, by, id);
     await tx`insert into events (who, what, contribution) values (${by}, 'contribution-cleared', ${id})`;
     return tx<{ id: string }[]>`delete from files where contribution = ${id} returning id`;
   });

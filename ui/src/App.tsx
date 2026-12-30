@@ -6,6 +6,7 @@ import { speak, useTexts } from "./store/texts.ts";
 import { useView } from "./store/view.ts";
 import { begin } from "./ui/begin.ts";
 import { Catch } from "./ui/Catch.tsx";
+import { GivenMarks, Preview } from "./ui/Given.tsx";
 import { LightPicker } from "./ui/LightPicker.tsx";
 import { Message } from "./ui/Message.tsx";
 import { ModePicker } from "./ui/ModePicker.tsx";
@@ -124,12 +125,14 @@ function Page({ ready }: { ready: boolean }) {
       <SidePanel />
       <Names />
       <Marks />
+      <GivenMarks />
       <div className="low">
         {map && !hasThumb && <TownMap />}
         <LightPicker className="lights" />
       </div>
       <Nearby />
       <TouchFly />
+      <Preview />
     </Uncovered>
   );
 }

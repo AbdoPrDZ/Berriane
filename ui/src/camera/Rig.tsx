@@ -1,6 +1,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import type { PerspectiveCamera } from "three";
+import { fences } from "../world/given/replaced.ts";
 import type { Ground } from "../core/ground.ts";
 import { turnOf } from "../core/space.ts";
 import { StreetMap } from "../core/streets.ts";
@@ -132,8 +133,10 @@ export function Rig({ ground, streets }: { ground: Ground; streets: StreetFile }
     const askForWalls = () => {
       useView.setState({ noWalls: false });
       inBackground("obstacles", FILES).then(
-        ({ barriers, floors }) => {
+        (obstacles) => {
           if (gone) return;
+          const { barriers, floors } = obstacles;
+          fences.know(obstacles);
           const paths = new Paths(ground, new Walls(barriers), floors);
           mover.know(paths, new StreetMap(streets.streets));
           if (later) mover.open(later);

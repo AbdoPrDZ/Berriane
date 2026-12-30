@@ -106,7 +106,7 @@ test("shows the name of the town while it loads", async ({ page }) => {
   });
   await page.goto("/town/", { waitUntil: "domcontentloaded" });
   await expect(cover(page)).toBeVisible();
-  await expect(cover(page)).toContainText("آت إبرڨان");
+  await expect(cover(page)).toContainText("آت برقان");
   await expect(page.locator("canvas[data-engine]")).toHaveCount(0);
   go();
   await uncovered(page);

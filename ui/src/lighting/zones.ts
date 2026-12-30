@@ -20,6 +20,7 @@ import { drawLandmarks } from "../world/landmarks/draw.ts";
 import { boxOf } from "../core/shapes.ts";
 import type { Quarter } from "../core/houses.ts";
 import { drawSimple } from "../world/architecture/town/simple.ts";
+import type { Solid } from "../world/shapes/builder.ts";
 import type { Town } from "../world/town.ts";
 import { drawGardens } from "../world/vegetation/gardens.ts";
 
@@ -34,17 +35,32 @@ export interface Prepared {
   land: Heights;
 }
 
+/** What stands there instead of ordinary houses. */
+export interface Instead {
+  /** Numbers of houses: those of the ksar first, then those outside. */
+  gone: ReadonlySet<number>;
+  shapes: Pick<Solid, "position" | "index">[];
+}
+
 /** Everything that does not depend on the hour. */
-export function prepare(zone: Zone, town: Town, outside: readonly Quarter[]): Prepared {
+export function prepare(
+  zone: Zone,
+  town: Town,
+  outside: readonly Quarter[],
+  { gone, shapes }: Instead = { gone: new Set(), shapes: [] },
+): Prepared {
   const { ground, houses, designs, given, grove } = town;
   const at = (x: number, z: number) => ground.at(x, z);
   const heights = groundHeights(ZONES[zone], at);
   const bare = heights.floor.slice();
   if (zone !== "valley") {
-    const all = drawHouses([...houses.keys()], houses, designs, at, 2, given);
+    const which = [...houses.keys()].filter((i) => !gone.has(i));
+    for (const { position, index } of shapes) build(heights, position, index);
+    const all = drawHouses(which, houses, designs, at, 2, given);
     build(heights, all.position, all.index);
     const { x0, z0, nx, nz, step } = ZONES[zone];
     const near = outside.flatMap(({ ring }, i) => {
+      if (gone.has(houses.length + i)) return [];
       const box = boxOf(ring);
       return box.x1 > x0 && box.x0 < x0 + nx * step && box.z1 > z0 && box.z0 < z0 + nz * step
         ? [i]

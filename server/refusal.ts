@@ -17,6 +17,9 @@ const STATUS: Record<Trouble, number> = {
   position: 422,
   full: 507,
   changed: 409,
+  occupied: 409,
+  landmark: 409,
+  heavy: 409,
   google: 503,
   failed: 500,
 };

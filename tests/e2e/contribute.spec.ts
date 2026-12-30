@@ -323,7 +323,7 @@ test("the first visit begins with the sign, and the next page does not", async (
   await page.goto("/", { waitUntil: "commit" });
   const sign = page.locator("#cover");
   await expect(sign).toBeVisible();
-  await expect(sign).toContainText("آت إبرڨان");
+  await expect(sign).toContainText("آت برقان");
   await page.waitForTimeout(1200);
   await expect(sign).toBeVisible();
   await expect(sign).toBeHidden({ timeout: 15_000 });

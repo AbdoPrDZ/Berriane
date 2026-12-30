@@ -30,7 +30,7 @@ The first visit begins with a flight over the town. Any key ends it, and "Places
 
 ## Work on the accounts
 
-Signing in, the dashboard, contributing, messages and the numbers on the home page need the server and its database. The town does not. With Docker for the
+Signing in, the dashboard, contributing, messages and the numbers on the home page need the server and its database. The town only gets published models from it, and works without them. With Docker for the
 database, and `.env.local` made from `.env.local.example`:
 
 ```sh
@@ -151,6 +151,7 @@ Copy `backups/` to another computer from time to time. It holds personal data, s
 | `npm run check:sources`                     | Finds published files that may not be published, or that have no known source. Every build runs it too    |
 | `npm run measure`                           | What a picture costs the graphics card, compared with the limits. Needs a build, and nothing else running |
 | `npm run measure route`, `flight`, `high`   | Only the way through the town, only the opening flight, or the way on the quality level "high"            |
+| `npm run measure given`                     | The way through a town in which hundreds of published models stand                                        |
 
 The development server also has three pages for the work on the town: `/dev/map` (streets, plots and landmarks from above), `/dev/compare`
 (a photograph over the model) and `/dev/landmark` (one landmark alone).
@@ -202,6 +203,23 @@ After a change in `assets/download/` or its `INDEX.md`, run `npm run check:sourc
 ## Changelog
 
 Newest first. A note says what to do before a new version runs on a server.
+
+### 2026-12-30, third version
+
+- An auditor can put the model of an ordinary building into the town without a developer: in the dashboard, "Look at it in the town, and publish". They see it
+  between its neighbours first. "Take it out of the town" brings the ordinary house back. Landmarks still need a developer.
+- Such a building has the mark "Contributed model, not verified" and the name to thank. A model may have at most 10,000 triangles for this.
+- The project has new names: آت برقان in Arabic, At Bergane in French, At Bergan in English.
+
+**Migration note:** `server/migrations/009-published.sql` adds the table `published`. The server runs it by itself at its next start, once. Nothing new has to
+be set in `.env.docker`. nginx in Docker has a new rule for the models, so `web` and `server` both have to be built anew. The commands do both. The daily copy
+holds the published models. Make a copy of the database first:
+
+```sh
+docker compose --env-file .env.docker exec -T postgres pg_dump -U berriane -d berriane --format=custom > backups/before-009.dump
+git pull
+docker compose --env-file .env.docker up -d --build
+```
 
 ### 2026-12-30, second version
 

@@ -5,6 +5,7 @@ import { inBackground } from "../../data/background.ts";
 import { FILES } from "../../data/load.ts";
 import { THROWS } from "../../lighting/layers.ts";
 import { shadeChanged } from "../../lighting/NearShade.tsx";
+import { cut } from "../given/replaced.ts";
 import { solid } from "../materials/solid.ts";
 import type { Solid } from "../shapes/builder.ts";
 import { detail } from "../detail.ts";
@@ -43,21 +44,27 @@ function Block({ tile }: { tile: Tile }) {
   const extent = useMemo(() => extentOf(middle.geometry), [middle]);
   const [fine, setFine] = useState<Mesh>();
   const [wanted, setWanted] = useState(false);
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    const stops = [
+      cut(middle.geometry.index!, tile.middle, "ksar"),
+      cut(far.geometry.index!, tile.far, "ksar"),
+    ];
+    return () => {
+      for (const stop of stops) stop();
       middle.geometry.dispose();
       far.geometry.dispose();
-    },
-    [middle, far],
-  );
+    };
+  }, [middle, far, tile]);
   useEffect(() => {
     if (!wanted) return;
     let left = false;
     let made: Mesh | undefined;
+    let stop = () => {};
     inBackground("tile", { files: FILES, key: tile.key }).then(
       (shape) => {
         if (left) return;
         setFine((made = meshOf(shape)));
+        stop = cut(made.geometry.index!, shape, "ksar");
         shadeChanged();
         redraw();
       },
@@ -67,6 +74,7 @@ function Block({ tile }: { tile: Tile }) {
     return () => {
       left = true;
       setFine(undefined);
+      stop();
       made?.geometry.dispose();
     };
   }, [wanted, tile.key, redraw]);

@@ -109,6 +109,11 @@ export function mayChange(role: Role, from: Status, to: Status): boolean {
   );
 }
 
+/** Whether somebody may put the model of an ordinary building into the town, and take it out again. */
+export const mayPublish = (role: Role) => role === "auditor" || isAdmin(role);
+/** What the page showed when the button was pressed. */
+export const publishContribution = z.strictObject({ from: z.enum(STATUSES) });
+
 export interface NewFile {
   /** Whoever has it may put the file into a contribution. */
   secret: string;
@@ -145,4 +150,6 @@ export interface Contribution {
 export interface ForTeam extends Contribution {
   /** Empty without an account. */
   person: string | null;
+  /** Its model stands in the town, put there without a developer. */
+  published: boolean;
 }

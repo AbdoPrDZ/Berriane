@@ -11,6 +11,7 @@ import { planOf, type Wall } from "./rules.ts";
 export function drawSimple(which: readonly number[], houses: readonly Quarter[]): Solid {
   const to = new Builder();
   for (const i of which) {
+    to.begin(i);
     to.proof = proofOfHouse(houses[i]!);
     drawHouse(to, houses[i]!, houses);
   }

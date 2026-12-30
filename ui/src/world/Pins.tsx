@@ -1,6 +1,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import { Matrix4, Vector3 } from "three";
+import { useGiven } from "../data/given.ts";
 import { usePage } from "../store/page.ts";
 import { hanging, pins, type Pin } from "../store/pins.ts";
 import { useTexts } from "../store/texts.ts";
@@ -10,7 +11,7 @@ import { useView } from "../store/view.ts";
 const ROOM = 4;
 const MORE = 10;
 /** What stands before the names. */
-const BARS = ".top .bar, .hint, .low > *, .panel, .nearby";
+const BARS = ".top .bar, .hint, .low > *, .panel, .nearby, .preview";
 
 interface Box {
   x0: number;
@@ -41,7 +42,7 @@ export function Pins() {
         redraw();
       });
     };
-    const stops = [usePage, useView, useTexts].map((store) => store.subscribe(look));
+    const stops = [usePage, useView, useTexts, useGiven].map((store) => store.subscribe(look));
     return () => {
       cancelAnimationFrame(later);
       for (const stop of stops) stop();

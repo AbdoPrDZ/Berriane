@@ -46,6 +46,7 @@ describe("server and database", () => {
       "006-server.sql",
       "007-buildings.sql",
       "008-faces.sql",
+      "009-published.sql",
     ]);
     expect(await migrate(sql)).toEqual([]);
     await end();

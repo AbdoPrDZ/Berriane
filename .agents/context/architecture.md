@@ -42,6 +42,19 @@ The shade of the town arrives a few seconds after the first picture. This is on 
   `world/Pace.tsx` lets a dense screen have all its points only once the camera stands still.
 - `finish/programs.ts` holds one invisible sample of every material that appears later, so its program is translated at the start.
 
+## Published models
+
+Models that people gave and an auditor published are no part of the build. `ui/src/world/given/` puts them in while the page runs:
+
+- `places.ts` (in a worker) finds the houses of each model and draws it. It also closes the walls that the neighbours had left out.
+- `choose.ts` says which are drawn and how finely, and keeps them under a common limit of triangles. Far away stands the ordinary house.
+- `replaced.ts` hides single houses in shapes that many houses share. `Solid.parts` says where each house begins, `cut` turns its triangles into points
+  and back. Whoever draws houses in a new way has to call `Builder.begin` and `cut`, or two buildings stand in one place. `fences` does the same for
+  the walls that stop a visitor.
+- `GivenBuildings.tsx` loads them and makes one drawing of all. An ordinary house goes only in the moment when its model is there.
+- `/town/?preview=<contribution>` shows one that is not published. Only an auditor or administrator gets it.
+- Houses are counted through the ksar first, then outside (`houses.length + i`).
+
 ## Limits
 
 The page has to run on integrated graphics (Intel UHD 630): the table "Quality levels" in the blueprint. `npm run measure` compares with it.

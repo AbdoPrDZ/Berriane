@@ -14,6 +14,8 @@ export interface Solid {
   look: Uint8Array;
   wall: Int16Array;
   index: Uint32Array;
+  /** Where each house begins: its number and the place in `index`, one after the other. Only for shapes of many houses. */
+  parts?: number[];
 }
 
 export const buffersOf = ({ position, normal, look, wall, index }: Solid) =>
@@ -54,6 +56,12 @@ export class Builder {
   private index: number[] = [];
   /** Where the shape of what comes next is from. */
   proof: Proof | undefined;
+  private readonly parts: number[] = [];
+
+  /** What comes next belongs to the house of this number, so it can be left out later. */
+  begin(house: number) {
+    this.parts.push(house, this.index.length);
+  }
 
   get triangles() {
     return this.index.length / 3;
@@ -166,6 +174,7 @@ export class Builder {
       look: new Uint8Array(this.look),
       wall: new Int16Array(this.wall),
       index: new Uint32Array(this.index),
+      ...(this.parts.length > 0 && { parts: this.parts }),
     };
   }
 }

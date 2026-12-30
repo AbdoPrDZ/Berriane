@@ -14,6 +14,7 @@ import { useView } from "../store/view.ts";
 import { Houses } from "./architecture/Houses.tsx";
 import { Quarters } from "./architecture/Quarters.tsx";
 import { setDetail } from "./detail.ts";
+import { GivenBuildings } from "./given/GivenBuildings.tsx";
 import { Landmarks } from "./landmarks/Landmarks.tsx";
 import { loadGrain } from "./materials/grain.ts";
 import { evidence } from "./materials/solid.ts";
@@ -90,6 +91,7 @@ export default function World({ onDrawn }: { onDrawn: () => void }) {
       {!ONLY && <Grove ground={data.ground} />}
       {!ONLY && <Houses />}
       {!ONLY && <Quarters />}
+      {!ONLY && <GivenBuildings />}
       <Steps {...data} />
       {!ONLY && <Road />}
       <Landmarks only={ONLY} />

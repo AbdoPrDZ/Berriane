@@ -76,7 +76,7 @@ test("an administrator invites somebody, who joins, signs out and comes back", a
 
   await page.getByRole("link", { name: "Invitations", exact: true }).click();
   await expect(title(page)).toBeFocused();
-  await expect(page).toHaveTitle("Invitations · At Ibergan");
+  await expect(page).toHaveTitle("Invitations · At Bergan");
   await button(page, "Invite").first().click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("For whom").fill("Aïcha");
@@ -278,7 +278,7 @@ for (const [language, dir] of [
     expect(errors).toEqual([]);
   });
 
-test("the town never asks the server, and leads to the account", async ({ page }) => {
+test("the town works without the server, and leads to the account", async ({ page }) => {
   test.setTimeout(90_000);
   const asked: string[] = [];
   page.on("request", (request) => {
@@ -288,7 +288,8 @@ test("the town never asks the server, and leads to the account", async ({ page }
   await page.goto("/town/?lang=en");
   await uncovered(page);
   await expect(page.locator(".top")).toBeVisible();
-  expect(asked).toEqual([]);
+  // Only for the models that people gave.
+  expect(asked.map((url) => new URL(url).pathname)).toEqual(["/api/models"]);
   await page.getByRole("link", { name: "Account", exact: true }).click();
   await expect(page.getByRole("alert")).toContainText("The town works without them");
   await page.unroute("**/api/**");

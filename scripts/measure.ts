@@ -2,6 +2,7 @@
 //   npm run build && npm run measure
 // `npm run measure route` or `npm run measure flight` does only one of its two parts. `npm run measure high` goes the
 // same route on the quality level "high". Its times only count on a computer with a graphics card of its own.
+// `npm run measure given` goes the route through a town in which every third house has a heavy published model.
 //
 // The limit of the screen is off. With it, the graphics card would save power and work slowly. Nothing else should
 // run beside it. The report is written to `test-results/measure.json`. The numbers belong to the computer they come
@@ -10,11 +11,46 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import type { Page } from "@playwright/test";
 import { cardOf, launch, serve } from "./lib/browser.ts";
+import { roughWall } from "../tests/support/glb.ts";
+import { packGiven } from "../ui/src/core/given.ts";
+import {
+  FORMS,
+  MOST_TRIANGLES,
+  type FormOf,
+  type PublishedModel,
+} from "../ui/src/data/published.ts";
+import { readShape } from "../ui/src/data/shape.ts";
+import { simpler } from "../ui/src/data/simpler.ts";
+import { spotOfHouse } from "../ui/src/data/spot.ts";
+import { ground, houses, outside } from "./lib/town.ts";
 import { listen, stir, type Picture } from "./lib/listen.ts";
 
 const root = join(import.meta.dirname, "..");
+/** With `npm run measure given` every third house has a published model of the heaviest kind. */
+const crowd = process.argv[2] === "given" ? crowded() : undefined;
+function crowded() {
+  const whole = readShape(roughWall(70));
+  const shapes = {
+    fine: whole,
+    middle: simpler(whole, MOST_TRIANGLES.middle),
+    far: simpler(whole, MOST_TRIANGLES.far),
+  };
+  const all = [...houses, ...outside].filter((_, i) => i % 3 === 0);
+  const triangles = Object.fromEntries(
+    FORMS.map((form) => [form, shapes[form].index.length / 3]),
+  ) as PublishedModel["triangles"];
+  const models = all.map((house, i): PublishedModel => {
+    const { at } = spotOfHouse(house, ground);
+    return { id: String(i), at, buildings: [at], credit: "", triangles, high: 6 };
+  });
+  const form = (id: string, form: FormOf) =>
+    gzipSync(packGiven([{ id, at: models[Number(id)]!.at, ...shapes[form] }]));
+  return { models, form };
+}
+
 const PORT = 4311;
 const PICTURES = 90;
 /** Seconds of the opening flight that are looked at together. */
@@ -61,8 +97,8 @@ const HIGH: typeof BASE = {
 const LEAST_SHARP = 0.8;
 
 const only = process.argv[2];
-if (only !== undefined && !["route", "flight", "high"].includes(only))
-  throw new Error(`There is no part "${only}", only "route", "flight" and "high"`);
+if (only !== undefined && !["route", "flight", "high", "given"].includes(only))
+  throw new Error(`There is no part "${only}", only "route", "flight", "high" and "given"`);
 const level = only === "high" ? "high" : "base";
 const LIMITS = level === "high" ? HIGH : BASE;
 
@@ -79,6 +115,15 @@ const broken: string[] = [];
 /** Opens the page as somebody who saw the opening flight before, or not. */
 async function open(flown: boolean): Promise<Page> {
   const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+  if (crowd) {
+    await context.route("**/api/models", (route) =>
+      route.fulfill({ json: { models: crowd.models } }),
+    );
+    await context.route("**/api/models/*/*", (route) => {
+      const [id, form] = new URL(route.request().url()).pathname.split("/").slice(-2);
+      return route.fulfill({ body: crowd.form(id!, form as FormOf) });
+    });
+  }
   const page = await context.newPage();
   page.on("pageerror", (error) => broken.push(error.message));
   await page.addInitScript(listen);
@@ -140,7 +185,10 @@ async function route(): Promise<{ stops: Stop[]; firstMB: number }> {
     if (name in READING && !(await page.locator(".panel").count())) await page.keyboard.press("/");
     // Time for the page to find its pace here.
     await page.waitForTimeout(1500);
-    await page.waitForFunction(() => document.documentElement.dataset.quiet !== "no");
+    // A slow computer works out the light for half a minute.
+    await page.waitForFunction(() => document.documentElement.dataset.quiet !== "no", undefined, {
+      timeout: 120_000,
+    });
     const pictures = await page.evaluate(async (amount) => {
       const { pictures } = window as unknown as { pictures: Picture[] };
       // What was drawn while something was still loading does not count.
@@ -203,7 +251,7 @@ try {
     stops.push(...found.stops);
     firstMB = found.firstMB;
   }
-  if (only !== "route" && only !== "high") stops.push(...(await flight()));
+  if (only === undefined || only === "flight") stops.push(...(await flight()));
   if (broken.length > 0) throw new Error(`The page has errors:\n${broken.join("\n")}`);
 
   const most = (what: "usual" | "slow" | "calls" | "triangles") =>

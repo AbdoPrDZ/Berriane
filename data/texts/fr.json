@@ -1,6 +1,6 @@
 {
   "ui": {
-    "town": "At Ibergan",
+    "town": "At Bergane",
     "move": "Façons de se déplacer",
     "overview": "Vue d’ensemble",
     "fly": "Voler",
@@ -91,7 +91,22 @@
     "more": "Plus",
     "home": "Accueil",
     "showButtons": "Afficher les boutons",
-    "hideButtons": "Masquer les boutons"
+    "hideButtons": "Masquer les boutons",
+    "givenMark": "Modèle offert, non vérifié",
+    "givenThanks": "Merci à {name}",
+    "preview": "Aperçu d’un modèle offert",
+    "previewWait": "Le modèle arrive …",
+    "previewReady": "Vous seul voyez ceci. Regardez-le de tous les côtés et comparez-le aux photographies. Si vous le publiez, tout le monde le voit dans la ville, avec la mention qu’il n’est pas vérifié.",
+    "previewPublished": "Tout le monde voit ce modèle dans la ville.",
+    "previewOffline": "Le modèle n’a pas pu être chargé. Réessayez depuis le tableau de bord.",
+    "previewNot": "Vous ne pouvez pas voir ceci, ou il n’existe plus. Êtes-vous connecté ?",
+    "previewHeavy": "Ce modèle a trop de triangles pour la ville. La limite est de {n}. Demandez-en un plus léger.",
+    "previewLandmark": "C’est un lieu remarquable. Un développeur l’intègre.",
+    "previewOccupied": "Un autre modèle occupe déjà l’un de ces bâtiments dans la ville. Retirez-le d’abord.",
+    "previewNoHouse": "Aucune maison ordinaire n’est connue à cet endroit, le modèle ne peut donc pas en remplacer une.",
+    "previewChanged": "Quelqu’un d’autre l’a modifié entre-temps. Rouvrez-le depuis le tableau de bord.",
+    "publish": "Publier dans la ville",
+    "unpublish": "Retirer de la ville"
   },
   "account": {
     "asking": "Un instant …",
@@ -172,8 +187,8 @@
     "openLinks": "Liens ouverts",
     "later": "Connaissez-vous un bâtiment de Berriane ? Donnez des photographies, ou un modèle 3D qu’une IA fait pour vous.",
     "can-contributor": "Vous pouvez envoyer des contributions et suivre leur suite.",
-    "can-auditor": "Vous vérifiez ce que les gens envoient, dites si c’est utilisable, et le classez.",
-    "can-developer": "Vous intégrez les contributions acceptées à la ville, et vous l’indiquez.",
+    "can-auditor": "Vous vérifiez ce que les gens envoient, dites si c’est utilisable, le classez, et publiez dans la ville les modèles de maisons ordinaires.",
+    "can-developer": "Vous intégrez les contributions acceptées à la ville, surtout les lieux remarquables, et vous l’indiquez.",
     "can-admin": "Vous invitez des personnes, choisissez leurs rôles et archivez des comptes.",
     "can-super-admin": "Vous faites tout ce que fait un administrateur. Seuls les super administrateurs en nomment d’autres et modifient leurs comptes.",
     "inUse": "Comptes actifs",
@@ -228,7 +243,12 @@
     "faceChange": "Changer ma photo",
     "faceRemove": "Retirer la photo",
     "faceNote": "Elle figure à côté de votre nom. Vous et les administrateurs la voyez. Si votre nom est montré à tous, votre photo l’est aussi.",
-    "event-face-removed": "Photo d’une personne retirée"
+    "event-face-removed": "Photo d’une personne retirée",
+    "trouble-occupied": "Un autre modèle occupe déjà l’un de ces bâtiments dans la ville. Retirez-le d’abord.",
+    "trouble-landmark": "C’est un lieu remarquable. Un développeur l’intègre.",
+    "trouble-heavy": "Ce modèle a trop de triangles pour la ville.",
+    "event-contribution-published": "Modèle publié dans la ville",
+    "event-contribution-unpublished": "Modèle retiré de la ville"
   },
   "contribute": {
     "title": "Contribuer",
@@ -342,7 +362,15 @@
     "legendGrove": "Palmeraie",
     "legendChosen": "Votre choix",
     "legendNext": "Peut être ajouté",
-    "oldTown": "Vieille ville"
+    "oldTown": "Vieille ville",
+    "previewInTown": "Le voir dans la ville, et publier",
+    "isPublished": "Tout le monde voit ce modèle dans la ville, avec la mention qu’il n’est pas vérifié.",
+    "unpublish": "Retirer de la ville",
+    "unpublishNote": "La maison ordinaire revient. Vous pourrez publier le modèle de nouveau.",
+    "unpublishSure": "Oui, le retirer",
+    "unpublished": "Le modèle est retiré de la ville.",
+    "tooHeavy": "Ce modèle a {n} triangles. Pour être publié sans développeur, il peut en avoir au plus {m}.",
+    "onlyDeveloper": "Il s’agit d’un lieu remarquable : seul un développeur peut l’intégrer à la ville."
   },
   "site": {
     "home": "Accueil",
@@ -375,7 +403,7 @@
     "how2": "Donnez ce que vous avez",
     "how2Text": "Des photographies, récentes ou anciennes, ou un modèle 3D. Aucun compte n’est nécessaire.",
     "how3": "Nous vérifions et intégrons",
-    "how3Text": "Un auditeur l’examine, et un développeur l’intègre à la ville. Avec un compte, vous pouvez suivre cela.",
+    "how3Text": "Un auditeur l’examine et place les maisons ordinaires dans la ville. Un développeur intègre les lieux remarquables. Avec un compte, vous pouvez suivre cela.",
     "more": "Lire le guide",
     "people": "Celles et ceux qui aident",
     "peopleNote": "Seules figurent ici les personnes qui ont accepté que leur nom soit visible. Beaucoup d’autres aident.",
@@ -896,7 +924,7 @@
     {
       "title": "Et ensuite",
       "text": [
-        "Un auditeur regarde tout et dit si c’est utilisable. Un développeur l’intègre ensuite à la ville.",
+        "Un auditeur regarde tout et dit si c’est utilisable. Le modèle d’une maison ordinaire peut entrer aussitôt dans la ville, avec la mention qu’il n’est pas vérifié. Un développeur intègre les lieux remarquables.",
         "Avec un compte, vous trouvez chaque étape sous « Mes envois », ainsi qu’un message de l’équipe. Sans compte, vous ne pouvez pas suivre."
       ]
     }
@@ -939,7 +967,7 @@
     {
       "title": "Pourquoi mon envoi n’est-il pas sur la page ?",
       "text": [
-        "Rien n’apparaît tout seul. Un auditeur vérifie, et un développeur l’intègre à la main. Tous sont bénévoles, cela peut donc prendre du temps."
+        "Rien n’apparaît tout seul. Un auditeur vérifie. Le modèle d’une maison ordinaire peut alors être publié rapidement. Un développeur intègre à la main les lieux remarquables. Tous sont bénévoles, cela peut donc prendre du temps."
       ]
     },
     {

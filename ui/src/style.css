@@ -710,6 +710,7 @@ main {
   pointer-events: none;
 }
 
+.given-pin,
 .name-pin,
 .mark-pin {
   position: absolute;
@@ -785,6 +786,67 @@ main {
 .mark-pin[aria-pressed="true"] {
   color: #fff;
   background: var(--brick);
+}
+
+/* A contributed building, and the last look at one before everybody sees it. */
+
+.given-pin {
+  position: fixed;
+  z-index: 1;
+  display: grid;
+  width: max-content;
+  max-width: 13rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px dashed var(--brick);
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ink);
+  background: rgb(255 252 245 / 0.92);
+  pointer-events: none;
+}
+
+.given-pin b {
+  font-weight: 600;
+}
+
+.preview {
+  position: fixed;
+  z-index: 2;
+  inset-block-end: max(0.9rem, env(safe-area-inset-bottom));
+  inset-inline-end: var(--edge);
+  width: min(23rem, 100% - 2 * var(--edge));
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--round);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  background: rgb(255 252 245 / 0.96);
+  box-shadow: var(--shade);
+}
+
+.preview h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.preview p {
+  margin: 0.3rem 0 0;
+}
+
+.preview button {
+  min-height: 2.75rem;
+  margin-block-start: 0.7rem;
+  padding: 0.4rem 1.2rem;
+  border: 0;
+  border-radius: calc(var(--round) - 0.25rem);
+  color: #fff;
+  background: var(--brick);
+  cursor: pointer;
+}
+
+.preview button:disabled {
+  opacity: 0.6;
 }
 
 /* Over the opening flight. */

@@ -102,7 +102,7 @@ password, `npm run invite -- --super-admin` on the server prints an invitation l
 |---|---|---|
 | Visitor, without an account | Explore the town | Send contributions, without seeing what becomes of them |
 | `contributor` | See, change and archive their own account | Send contributions, and follow their status and progress |
-| `auditor` | The same | Check what was sent, say whether it is valid, and sort it |
+| `auditor` | The same | Check what was sent, say whether it is valid, and sort it. Put models of ordinary buildings into the town |
 | `developer` | The same | Build accepted contributions into the project, and record how far this is |
 | `admin` | Also invite, change roles, archive and bring back accounts, and make links for forgotten passwords | Everything |
 | `super-admin` | The same as `admin`, and the only one who gives this role and changes accounts that have it | Everything |

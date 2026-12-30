@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import { isAdmin, type Me } from "../../data/account.ts";
-import { mayChange, SORTS, STATUSES, type ForTeam, type Status } from "../../data/contribution.ts";
+import {
+  mayChange,
+  mayPublish,
+  SORTS,
+  STATUSES,
+  type ForTeam,
+  type Status,
+} from "../../data/contribution.ts";
+import { MOST_TRIANGLES } from "../../data/published.ts";
 import { fromRoot } from "../../data/root.ts";
 import { ask, type Failed } from "../../data/server.ts";
 import { useAllTexts } from "../../store/texts.ts";
@@ -143,7 +151,7 @@ function Decide({
   const words = useAllTexts().contribute;
   const { busy, run } = useTask({ loud: true });
   const [to, setTo] = useState<Exclude<Status, "received">>();
-  const { status, id } = one;
+  const { status, id, published } = one;
   const LABELS = {
     accepted: status === "built" ? words.unbuild : words.accept,
     rejected: words.reject,
@@ -167,6 +175,20 @@ function Decide({
       tell(words.cleared);
     });
   };
+  const takeOut = async () => {
+    const sure = await isSure({
+      title: words.unpublish,
+      text: words.unpublishNote,
+      sure: words.unpublishSure,
+    });
+    if (!sure) return;
+    await run(async () => {
+      const answer = await ask<{ contribution: ForTeam }>("DELETE", `contributions/${id}/publish`);
+      onChange(answer.contribution);
+      tell(words.unpublished);
+    });
+  };
+  const isBuilder = mayPublish(me.role);
   return (
     <>
       {one.sort && (
@@ -174,8 +196,15 @@ function Decide({
           {words.sort}: <b>{words[`sort-${one.sort}`]}</b>
         </p>
       )}
+      {published && <p className="mt-3">{words.isPublished}</p>}
+      {isBuilder && !published && <InTown one={one} />}
       <Actions className="border-t border-line pt-4">
-        {ways.map((way) => (
+        {published && isBuilder && (
+          <Button look="quiet" busy={busy} onClick={() => void takeOut()}>
+            {words.unpublish}
+          </Button>
+        )}
+        {(published ? [] : ways).map((way) => (
           <Button
             key={way}
             look={way === "rejected" ? "quiet" : "main"}
@@ -202,6 +231,37 @@ function Decide({
         </Dialog>
       )}
     </>
+  );
+}
+
+/** The way to publish the model of an ordinary building, or why it is not open. */
+function InTown({ one }: { one: ForTeam }) {
+  const words = useAllTexts().contribute;
+  const about = one.files[0]?.about;
+  const model = about && "model" in about ? about.model : undefined;
+  if (one.status === "built" || !one.at || !model) return null;
+  if (one.landmark || one.buildings.some(({ landmark }) => landmark))
+    return <Small className="mt-3">{words.onlyDeveloper}</Small>;
+  const { triangles } = model;
+  if (triangles > MOST_TRIANGLES.fine)
+    return (
+      <Small className="mt-3">
+        {words.tooHeavy
+          .replace("{n}", String(triangles))
+          .replace("{m}", String(MOST_TRIANGLES.fine))}
+      </Small>
+    );
+  const [x, z] = one.at;
+  return (
+    <p className="mt-3">
+      <TextLink
+        href={fromRoot(`town/?preview=${one.id}#orbit=${x},${z},20,35,45`).href}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {words.previewInTown}
+      </TextLink>
+    </p>
   );
 }
 

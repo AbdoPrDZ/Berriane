@@ -7,6 +7,7 @@ import { FILES } from "../../data/load.ts";
 import { THROWS } from "../../lighting/layers.ts";
 import { beforeShade, shadeChanged } from "../../lighting/NearShade.tsx";
 import { hidden, showIf } from "../hidden.ts";
+import { cut } from "../given/replaced.ts";
 import { solid } from "../materials/solid.ts";
 import { detail } from "../detail.ts";
 import { nearFirst } from "../order.ts";
@@ -67,6 +68,8 @@ interface Tile {
   fronts: boolean;
   /** The fine form, while somebody is near. */
   fine?: Mesh | undefined;
+  /** Ends watching which houses of the fine form are gone. */
+  stop?: () => void;
   wanted: boolean;
 }
 
@@ -75,6 +78,7 @@ class Part {
   readonly group = new Group();
   private readonly tiles: Tile[];
   private readonly simple: BatchedMesh;
+  private readonly stops: (() => void)[] = [];
   /** For which answers of `hidden` the tiles were chosen last. */
   private turn = -1;
   private readonly redraw: () => void;
@@ -102,7 +106,10 @@ class Part {
       const middle = new Vector3((x0 + x1) / 2, (low + top) / 2, (z0 + z1) / 2);
       geometry.boundingSphere = new Sphere(middle, middle.distanceTo(new Vector3(x0, low, z0)));
       // The numbers of the tiles in the drawing are their places in the list.
-      mesh.addInstance(mesh.addGeometry(geometry));
+      const id = mesh.addGeometry(geometry);
+      mesh.addInstance(id);
+      const { start } = mesh.getGeometryRangeAt(id);
+      this.stops.push(cut(mesh.geometry.index!, shape, "outside", start));
       geometry.dispose();
     }
     mesh.matrixAutoUpdate = false;
@@ -144,6 +151,7 @@ class Part {
         mesh.layers.enable(THROWS);
         mesh.name = "fronts";
         tile.fine = mesh;
+        tile.stop = cut(mesh.geometry.index!, shape, "outside");
         this.group.add(mesh);
         this.changed();
       },
@@ -155,6 +163,7 @@ class Part {
   private forget(tile: Tile) {
     if (!tile.fine) return;
     this.group.remove(tile.fine);
+    tile.stop?.();
     tile.fine.geometry.dispose();
     tile.fine = undefined;
     this.changed();
@@ -184,8 +193,10 @@ class Part {
   }
 
   dispose() {
+    for (const stop of this.stops) stop();
     for (const tile of this.tiles) {
       tile.wanted = false;
+      tile.stop?.();
       tile.fine?.geometry.dispose();
     }
     this.simple.dispose();

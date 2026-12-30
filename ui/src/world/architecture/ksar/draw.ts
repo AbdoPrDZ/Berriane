@@ -63,6 +63,7 @@ export function drawHouses(
   const to = new Builder();
   for (const i of which) {
     const shape = given.get(i);
+    to.begin(i);
     to.proof = shape ? "given" : proofOfHouse(houses[i]!);
     if (shape) drawGiven(to, shape, houses[i]!, land, detail);
     else drawHouse(to, houses[i]!, designs[i]!, houses, given, land, detail);

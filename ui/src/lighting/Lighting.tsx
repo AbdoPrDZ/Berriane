@@ -7,6 +7,7 @@ import { progress } from "../store/progress.ts";
 import { useSettings } from "../store/settings.ts";
 import { useView } from "../store/view.ts";
 import { FILES } from "../data/load.ts";
+import { givenModels } from "../data/given.ts";
 import { light, setLight, skyTexture } from "../world/materials/light.ts";
 import { adapted, brightness } from "./eye.ts";
 import { ZONES, type Zone } from "./frames.ts";
@@ -80,17 +81,25 @@ export function Lighting() {
       },
     );
     const zones = (Object.keys(ZONES) as Zone[]).map((zone, i) =>
-      inBackground("light", { zone, preset, files: FILES }, { lane: i, gone: () => gone }).then(
-        ({ shade, around }) => {
-          if (gone) return;
-          setLight(i, shade, around);
-          known.current[i] = true;
-          if (!useView.getState().opening) eye.current.at.setScalar(Infinity);
-          redraw();
-        },
-        // Without it everything is drawn as if it stood in the open.
-        (error: unknown) => console.warn(error),
-      ),
+      givenModels
+        .then((models) =>
+          inBackground(
+            "light",
+            { zone, preset, files: FILES, models },
+            { lane: i, gone: () => gone },
+          ),
+        )
+        .then(
+          ({ shade, around }) => {
+            if (gone) return;
+            setLight(i, shade, around);
+            known.current[i] = true;
+            if (!useView.getState().opening) eye.current.at.setScalar(Infinity);
+            redraw();
+          },
+          // Without it everything is drawn as if it stood in the open.
+          (error: unknown) => console.warn(error),
+        ),
     );
     void Promise.all(zones).then(() => (progress.isLit = true));
     return () => {

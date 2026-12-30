@@ -11,8 +11,8 @@ const WORN: Partial<Record<Layer, number>> = { worn: 0.4, stone: 0.2 };
 
 export function drawGiven(
   to: Builder,
-  { at: [x, z], places, normals, surface, surfaces, index, always }: Given,
-  { top }: House,
+  { at: [x, z], places, normals, surface, surfaces, step, index, always }: Given,
+  { top }: Pick<House, "top">,
   land: (x: number, z: number) => number,
   detail: Detail,
 ) {
@@ -25,7 +25,7 @@ export function drawGiven(
   const corner = (i: number) => {
     const known = made.get(i);
     if (known !== undefined) return known;
-    const [east, up, south] = [0, 1, 2].map((k) => places[i * 3 + k]! / 1000) as Place;
+    const [east, up, south] = [0, 1, 2].map((k) => places[i * 3 + k]! * step) as Place;
     const normal = [0, 1, 2].map((k) => normals[i * 3 + k]! / 127) as Place;
     const place: Place = [x + east, ground + up, z + south];
     const flat = Math.abs(normal[1]) > 0.7;

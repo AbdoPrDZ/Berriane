@@ -2,6 +2,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect } from "react";
 import { Horizon } from "../core/horizon.ts";
 import { inBackground } from "../data/background.ts";
+import { givenModels } from "../data/given.ts";
 import { FILES } from "../data/load.ts";
 import { hidden } from "./hidden.ts";
 
@@ -15,16 +16,18 @@ export function Skyline() {
   const redraw = useThree(({ invalidate }) => invalidate);
   useEffect(() => {
     let left = false;
-    inBackground("roofs", FILES).then(
-      (roofs) => {
-        if (left) return;
-        hidden.horizon = new Horizon(roofs);
-        last.x = NaN;
-        redraw();
-      },
-      // Everything is drawn then.
-      (error: unknown) => console.warn(error),
-    );
+    givenModels
+      .then((models) => inBackground("roofs", { files: FILES, models }))
+      .then(
+        (roofs) => {
+          if (left) return;
+          hidden.horizon = new Horizon(roofs);
+          last.x = NaN;
+          redraw();
+        },
+        // Everything is drawn then.
+        (error: unknown) => console.warn(error),
+      );
     return () => {
       left = true;
       hidden.horizon = undefined;

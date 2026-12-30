@@ -17,7 +17,7 @@ interface Waiting {
 const TURNS: (keyof Jobs)[][] = [
   ["sky", "layers", "cover", "kinds"],
   ["ksar", "landmarks", "obstacles"],
-  ["tile", "fronts"],
+  ["tile", "fronts", "places", "given"],
   ["quarters", "roofs", "gardens", "road"],
   ["light"],
 ];
@@ -29,11 +29,24 @@ let workers: Worker[] | undefined;
 /** What each worker does now. */
 const doing: (Waiting | undefined)[] = [];
 let next = 0;
+/** What the page waits for before it can give out more work. */
+let awaited = 0;
+
+/** Lets the page count as busy until this has come. */
+export function awaitWith<Made>(coming: Promise<Made>): Promise<Made> {
+  awaited++;
+  tell();
+  return coming.finally(() => {
+    awaited--;
+    // Whoever waited for it gives out work first.
+    setTimeout(tell, 0);
+  });
+}
 
 /** Says on the page whether work is still going on. Tests and measurements wait for it. */
 function tell() {
   const all = [...queue, ...doing].filter((one) => one !== undefined);
-  document.documentElement.dataset.quiet = all.length ? "no" : "yes";
+  document.documentElement.dataset.quiet = all.length || awaited ? "no" : "yes";
   // The light takes longest, and the town can be seen without it.
   if (all.every(({ order }) => order.job === "light")) progress.town.happens();
 }

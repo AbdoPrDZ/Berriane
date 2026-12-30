@@ -1,6 +1,6 @@
 {
   "ui": {
-    "town": "At Ibergan",
+    "town": "At Bergan",
     "move": "Ways to move",
     "overview": "Overview",
     "fly": "Fly",
@@ -91,7 +91,22 @@
     "more": "More",
     "home": "Home page",
     "showButtons": "Show the buttons",
-    "hideButtons": "Hide the buttons"
+    "hideButtons": "Hide the buttons",
+    "givenMark": "Contributed model, not verified",
+    "givenThanks": "Thank you, {name}",
+    "preview": "Preview of a contributed model",
+    "previewWait": "The model is coming …",
+    "previewReady": "Only you see this. Look at it from all sides, and compare it with the photographs. If you publish it, everybody sees it in the town, with the mark that it is not verified.",
+    "previewPublished": "Everybody sees this model in the town.",
+    "previewOffline": "The model could not be loaded. Please try again from the dashboard.",
+    "previewNot": "You may not look at this, or it is not there any more. Are you signed in?",
+    "previewHeavy": "This model has too many triangles for the town. The limit is {n}. Please ask for a lighter one.",
+    "previewLandmark": "This is a landmark. A developer builds it in.",
+    "previewOccupied": "Another model stands in the town for one of these buildings. Take that one out first.",
+    "previewNoHouse": "No ordinary house is known at this place, so the model cannot take the place of one.",
+    "previewChanged": "Somebody else changed this in the meantime. Please open it again from the dashboard.",
+    "publish": "Publish in the town",
+    "unpublish": "Take it out of the town"
   },
   "account": {
     "asking": "One moment …",
@@ -172,8 +187,8 @@
     "openLinks": "Open links",
     "later": "Do you know a building in Berriane? Give photographs of it, or a 3D model that an AI makes for you.",
     "can-contributor": "You can send contributions, and follow what becomes of them.",
-    "can-auditor": "You check what people send, say whether it can be used, and sort it.",
-    "can-developer": "You build accepted contributions into the town, and mark them.",
+    "can-auditor": "You check what people send, say whether it can be used, sort it, and publish models of ordinary houses in the town.",
+    "can-developer": "You build accepted contributions into the town, most of all landmarks, and mark them.",
     "can-admin": "You invite people, choose their roles, and archive accounts.",
     "can-super-admin": "You do everything an administrator does. Only super administrators choose others, and change their accounts.",
     "inUse": "Accounts in use",
@@ -228,7 +243,12 @@
     "faceChange": "Change my picture",
     "faceRemove": "Remove the picture",
     "faceNote": "It stands beside your name. You and the administrators see it. If your name is shown to everybody, your picture is shown with it.",
-    "event-face-removed": "Picture of a person removed"
+    "event-face-removed": "Picture of a person removed",
+    "trouble-occupied": "Another model stands in the town for one of these buildings. Take that one out first.",
+    "trouble-landmark": "This is a landmark. A developer builds it in.",
+    "trouble-heavy": "This model has too many triangles for the town.",
+    "event-contribution-published": "Model published in the town",
+    "event-contribution-unpublished": "Model taken out of the town"
   },
   "contribute": {
     "title": "Contribute",
@@ -342,7 +362,15 @@
     "legendGrove": "Palm grove",
     "legendChosen": "Your choice",
     "legendNext": "Can be added",
-    "oldTown": "Old town"
+    "oldTown": "Old town",
+    "previewInTown": "Look at it in the town, and publish",
+    "isPublished": "Everybody sees this model in the town, with the mark that it is not verified.",
+    "unpublish": "Take it out of the town",
+    "unpublishNote": "The ordinary house comes back. You can publish the model again later.",
+    "unpublishSure": "Yes, take it out",
+    "unpublished": "The model is out of the town.",
+    "tooHeavy": "This model has {n} triangles. To be published without a developer it may have at most {m}.",
+    "onlyDeveloper": "This is about a landmark, so only a developer can build it into the town."
   },
   "site": {
     "home": "Home",
@@ -375,7 +403,7 @@
     "how2": "Give what you have",
     "how2Text": "Photographs, new or old, or a 3D model. No account is needed.",
     "how3": "We check it and build it in",
-    "how3Text": "An auditor looks at it, and a developer builds it into the town. With an account you can follow this.",
+    "how3Text": "An auditor looks at it and puts ordinary houses into the town. Landmarks are built in by a developer. With an account you can follow this.",
     "more": "Read the guide",
     "people": "People who help",
     "peopleNote": "Only those stand here who said that everybody may see their name. Many more help.",
@@ -891,7 +919,7 @@
     {
       "title": "What happens next",
       "text": [
-        "An auditor looks at everything and says whether it can be used. A developer then builds it into the town.",
+        "An auditor looks at everything and says whether it can be used. The model of an ordinary house can go into the town at once, with a mark that it is not verified. Landmarks are built in by a developer.",
         "With an account you find each step under “What I sent”, and words from the team. Without an account you cannot follow it."
       ]
     }
@@ -934,7 +962,7 @@
     {
       "title": "Why is what I sent not on the page?",
       "text": [
-        "Nothing appears by itself. An auditor checks it, and a developer builds it in by hand. All of them are volunteers, so it can take a while."
+        "Nothing appears by itself. An auditor checks it. The model of an ordinary house can then be published quickly. Landmarks are built in by a developer by hand. All of them are volunteers, so it can take a while."
       ]
     },
     {

@@ -2,14 +2,10 @@
 
 import { expect, type Page } from "@playwright/test";
 import sharp from "sharp";
-import { barriers, test, uncovered } from "./support.ts";
+import { barriers, complaints, test, uncovered } from "./support.ts";
 
 async function open(page: Page, address = "/town/?lang=en") {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  page.on("console", (message) => {
-    if (message.type() === "error") errors.push(message.text());
-  });
+  const errors = complaints(page);
   await page.goto(address);
   await uncovered(page);
   await expect(page.locator(".top")).toBeVisible();

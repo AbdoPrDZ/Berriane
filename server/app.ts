@@ -6,7 +6,7 @@ import Fastify, {
   type FastifyRequest,
   type FastifyServerOptions,
 } from "fastify";
-import { ZodError, type z } from "zod";
+import { z, ZodError } from "zod";
 import {
   byId,
   changeMe,
@@ -28,7 +28,9 @@ import {
   changeContribution,
   findContributions,
   isTeam,
+  mayPublish,
   PHOTO_LIMITS,
+  publishContribution,
   sendContribution,
 } from "../ui/src/data/contribution.ts";
 import { MODEL_LIMITS } from "../ui/src/data/glb.ts";
@@ -39,6 +41,7 @@ import {
   sendMessage,
   type PublicNumbers,
 } from "../ui/src/data/public.ts";
+import { FORMS, type PublishedList } from "../ui/src/data/published.ts";
 import * as accounts from "./accounts.ts";
 import * as contributions from "./contributions.ts";
 import type { Database } from "./database.ts";
@@ -47,6 +50,7 @@ import type { GoogleReader } from "./google.ts";
 import { cleanJpeg } from "./jpeg.ts";
 import { Limit } from "./limit.ts";
 import { packFace, unzip } from "./pack.ts";
+import * as published from "./published.ts";
 import { followLink } from "./position.ts";
 import * as everybody from "./public.ts";
 import { Refused } from "./refusal.ts";
@@ -304,8 +308,13 @@ export function buildApp({ sql, store, readGoogle, settings, logger = false }: P
   });
 
   /** Everybody asks for these on the home page, so they are only counted once in a minute. */
-  const told: { numbers?: PublicNumbers; until: number } = { until: 0 };
-  app.decorate("forget", () => void (told.until = 0));
+  const told: {
+    numbers?: PublicNumbers;
+    until: number;
+    models?: PublishedList;
+    modelsUntil: number;
+  } = { until: 0, modelsUntil: 0 };
+  app.decorate("forget", () => void (told.until = told.modelsUntil = 0));
   app.get("/api/public", async () => {
     if (!told.numbers || told.until < Date.now()) {
       told.numbers = await everybody.publicNumbers(sql, store);
@@ -427,7 +436,64 @@ export function buildApp({ sql, store, readGoogle, settings, logger = false }: P
   app.delete("/api/contributions/:id/files", async (request, reply) => {
     const me = await admin(request);
     await contributions.clear(sql, store, me.id, read(byId, request.params).id);
+    app.forget();
     return reply.code(204).send();
+  });
+
+  /** Before anything is read, because making a preview costs work. */
+  const publisher = async (request: FastifyRequest): Promise<Me> => {
+    const me = await signedIn(request);
+    if (!mayPublish(me.role)) throw new Refused("forbidden");
+    return me;
+  };
+  const askForm = byId.extend({ form: z.enum(FORMS) });
+  app.get("/api/contributions/:id/preview", async (request) => {
+    const me = await publisher(request);
+    const { id } = read(byId, request.params);
+    const { model, status } = await published.preview(sql, store, me, id);
+    return { model, status };
+  });
+  app.get("/api/contributions/:id/preview/:form", async (request, reply) => {
+    const me = await publisher(request);
+    const { id, form } = read(askForm, request.params);
+    const { forms } = await published.preview(sql, store, me, id);
+    return reply.type("application/octet-stream").send(forms[form]);
+  });
+  app.post("/api/contributions/:id/publish", async (request) => {
+    const me = await publisher(request);
+    const { id } = read(byId, request.params);
+    const { from } = read(publishContribution, request.body);
+    const contribution = await published.publish(sql, store, me, id, from);
+    app.forget();
+    return { contribution };
+  });
+  app.delete("/api/contributions/:id/publish", async (request) => {
+    const me = await publisher(request);
+    const contribution = await published.unpublish(sql, me, read(byId, request.params).id);
+    app.forget();
+    return { contribution };
+  });
+
+  app.get("/api/models", async (_, reply) => {
+    // Everybody who opens the town asks for it. A minute later a change is seen.
+    if (!told.models || told.modelsUntil < Date.now()) {
+      told.models = { models: await published.listPublished(sql) };
+      told.modelsUntil = Date.now() + 60_000;
+    }
+    reply.header("cache-control", "no-cache");
+    return told.models;
+  });
+  app.get("/api/models/:id/:form", async (request, reply) => {
+    const { id, form } = read(askForm, request.params);
+    const shape = await published.publishedForm(sql, id, form);
+    return (
+      reply
+        .type("application/octet-stream")
+        .header("x-content-type-options", "nosniff")
+        // The same id always has the same shape. Not for ever, because it can be taken out of the town.
+        .header("cache-control", "public, max-age=86400")
+        .send(shape)
+    );
   });
 
   return app;

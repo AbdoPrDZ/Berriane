@@ -258,4 +258,4 @@ The owner chose `assets/download/` instead of `/references`.
 "At" means "the people of". "Ibergan" are tents or cloth of camel hair, which the first inhabitants are said to have made. Others explain the name with a well,
 Bir Rayan. The sources are local and an encyclopedia. No scholarly work was looked at. "At Bergane" was not found.
 
-The site shows At Ibergan, آت إبرڨان and ⴰⵜ ⵉⴱⴻⵔⴳⴰⵏ as its name. The texts keep Berriane and بريان.
+The site shows آت برقان (Arabic), At Bergane (French), At Bergan (English), and ⴰⵜ ⵉⴱⴻⵔⴳⴰⵏ, At Ibergan (Tamazight) as its name. The owner chose the first three on 2026-12-30. OpenStreetMap has At Bergan. The Arabic Wikipedia is the nearest to the Arabic one. No source was found for At Bergane. The texts keep Berriane and بريان.

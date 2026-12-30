@@ -43,8 +43,9 @@ export interface Checked {
   };
 }
 
-type Matrix = number[];
+export type Matrix = number[];
 interface Node {
+  name?: string;
   mesh?: number;
   children?: number[];
   matrix?: Matrix;
@@ -52,7 +53,7 @@ interface Node {
   rotation?: number[];
   scale?: number[];
 }
-interface Gltf {
+export interface Gltf {
   asset?: { version?: string };
   scene?: number;
   scenes?: { nodes?: number[] }[];
@@ -65,8 +66,18 @@ interface Gltf {
       material?: number;
     }[];
   }[];
-  accessors?: { count?: number; min?: number[]; max?: number[] }[];
-  materials?: { name?: string }[];
+  accessors?: {
+    count?: number;
+    min?: number[];
+    max?: number[];
+    bufferView?: number;
+    byteOffset?: number;
+    componentType?: number;
+    type?: string;
+    sparse?: unknown;
+  }[];
+  bufferViews?: { byteOffset?: number; byteLength?: number; byteStride?: number }[];
+  materials?: { name?: string; pbrMetallicRoughness?: { baseColorFactor?: number[] } }[];
   buffers?: { uri?: string }[];
   images?: unknown[];
   animations?: unknown[];
@@ -76,7 +87,7 @@ interface Gltf {
 
 const ONLY = "Send one binary glTF 2.0 file (.glb).";
 
-function readGltf(file: Uint8Array): Gltf | string {
+export function readGltf(file: Uint8Array): Gltf | string {
   const view = new DataView(file.buffer, file.byteOffset, file.byteLength);
   if (file.byteLength < 20 || view.getUint32(0, true) !== 0x46546c67)
     return `This is no GLB file. ${ONLY}`;
@@ -101,14 +112,14 @@ function readGltf(file: Uint8Array): Gltf | string {
 const isNumbers = (value: unknown, count: number): value is number[] =>
   Array.isArray(value) && value.length === count && value.every((one) => Number.isFinite(one));
 
-const SAME: Matrix = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
-const times = (a: Matrix, b: Matrix): Matrix =>
+export const SAME: Matrix = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+export const times = (a: Matrix, b: Matrix): Matrix =>
   Array.from({ length: 16 }, (_, i) => {
     const [column, row] = [Math.floor(i / 4), i % 4];
     return [0, 1, 2, 3].reduce((sum, k) => sum + a[k * 4 + row]! * b[column * 4 + k]!, 0);
   });
 
-function matrixOf({ matrix, translation, rotation, scale }: Node): Matrix {
+export function matrixOf({ matrix, translation, rotation, scale }: Node): Matrix {
   if (isNumbers(matrix, 16)) return matrix;
   const [x, y, z] = isNumbers(translation, 3) ? translation : [0, 0, 0];
   const [a, b, c, d] = isNumbers(rotation, 4) ? rotation : [0, 0, 0, 1];

@@ -21,7 +21,9 @@ new source.
 
 ## Bring a given model into the town
 
-For a model that takes the place of one house of the ksar. A model of a landmark or of several buildings needs code of its own.
+The model of an ordinary building needs no developer: an auditor presses "Look at it in the town, and publish" in the dashboard (`accounts.md`).
+The steps here are for a model that is too heavy for that, or that should be a file of the page. They work for one house of the ksar. A model of a landmark
+needs code of its own.
 
 1. Look at the photographs of the contribution. Are the faces, number plates and names of people left out? Is it Berriane?
 2. Put the file into `data/given/` and describe it in `data/given.json`. `at` is the place the contribution names; the house there keeps its outline.
