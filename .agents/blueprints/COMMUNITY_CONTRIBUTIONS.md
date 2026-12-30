@@ -53,8 +53,8 @@ User decisions, 2026-12-27:
     each model in by hand does not scale, and an ordinary house needs no sources, marks or confidence levels of its own. This replaces the old line "putting an accepted
     model into the town by itself" under "Out of scope".
 
-Assumption, not a decision of the owner: **an auditor publishes alone**, without an administrator who confirms. The owner was asked and has not answered yet. It was chosen
-because unpublishing is quick. It is one rule, `mayPublish` in `ui/src/data/contribution.ts`.
+Decided by the owner on 2026-12-30: **an auditor publishes alone**, without an administrator who confirms. Taking a model out again is quick. It is one rule,
+`mayPublish` in `ui/src/data/contribution.ts`.
 
 Choices made while designing (changeable without asking):
 

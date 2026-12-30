@@ -211,11 +211,10 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 2026-12-29 | 10 | The server only checks number and distance of the buildings | It knows no outlines. An auditor sees every contribution |
 | 2026-12-30 | 11 | Phase 11 added. Decisions 4 and 5 changed, decision 23 added, one line of "Out of scope" removed | Asked for by the owner, after seeing the design |
 | 2026-12-30 | 11 | Assumed: an auditor publishes alone | The owner was asked and has not answered. Unpublishing is quick |
+| 2026-12-30 | 11 | Confirmed: an auditor publishes alone | Decided by the owner |
 | 2026-12-30 | – | The project is called آت برقان, At Bergane, At Bergan. Tamazight keeps At Ibergan | Asked for by the owner for the three languages |
 
 ## Waiting on the user
-
-- Say whether an auditor may publish alone, or an administrator has to confirm.
 
 - Set the day until which the server is paid: dashboard, "Server".
 
