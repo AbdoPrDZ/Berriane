@@ -7,7 +7,7 @@
     "fly": "Voler",
     "ownEyes": "Mes yeux (V)",
     "keysOverview": "Glissez pour tourner, molette pour approcher. Cliquez sur un bâtiment pour lire son histoire",
-    "keysWalk": "W A S D pour marcher, Maj pour courir (encore pour aller plus vite), Espace pour sauter, jusqu’à trois fois",
+    "keysWalk": "W A S D pour voler, Espace pour monter et C pour descendre, Maj pour aller plus vite (deux fois pour le turbo)",
     "keysFly": "W A S D pour voler, E et Q pour monter et descendre, Maj pour aller plus vite",
     "fingersOverview": "Glissez pour tourner, deux doigts pour avancer, touchez un bâtiment",
     "fingersWalk": "À gauche : avancer. À droite : regarder",
@@ -18,7 +18,8 @@
     "noWalls": "Les murs de la ville n’ont pas pu être chargés, on ne peut donc pas encore marcher.",
     "tryAgain": "Réessayer",
     "faster": "Plus vite",
-    "jump": "Sauter",
+    "up": "Monter",
+    "down": "Descendre",
     "light": "Lumière",
     "golden": "Heure dorée",
     "midday": "Midi",
@@ -232,7 +233,12 @@
     "noAccount": "Vous pouvez envoyer sans compte, mais vous ne pourrez pas suivre la suite.",
     "signFirst": "Se connecter d’abord",
     "place": "1. Quel bâtiment ?",
-    "placeNote": "Choisissez un lieu dans la liste, ou indiquez une maison sur le plan.",
+    "placeNote": "Choisissez un lieu dans la liste, ou indiquez une maison sur le plan. Les bâtiments qui partagent un mur peuvent être envoyés ensemble.",
+    "several": "Plusieurs bâtiments qui partagent des murs",
+    "severalNote": "Touchez un bâtiment, puis ses voisins. Ceux que l’on peut ajouter sont en bleu clair. Touchez de nouveau un bâtiment choisi pour le retirer. Jusqu’à {n} bâtiments.",
+    "apart": "Ce bâtiment ne partage aucun mur avec ceux que vous avez choisis. Choisissez-en un qui les touche, ou envoyez-le à part.",
+    "many": "C’est trop pour une seule contribution : au plus {n} bâtiments, et pas plus de {m} m de long ensemble. Envoyez les autres à part.",
+    "together": "Bâtiments qui partagent des murs : {n}",
     "landmark": "Lieu",
     "fromList": "Choisir dans la liste",
     "map": "Plan de la ville. Les flèches le déplacent, plus et moins changent sa taille, Entrée choisit ce qui est au milieu.",
@@ -332,6 +338,7 @@
     "legendHouse": "Maison",
     "legendGrove": "Palmeraie",
     "legendChosen": "Votre choix",
+    "legendNext": "Peut être ajouté",
     "oldTown": "Vieille ville"
   },
   "site": {
@@ -860,7 +867,7 @@
       "text": [
         "La première visite commence par un court survol. Une touche ou un appui l’arrête.",
         "Vu d’en haut : faites glisser pour tourner, utilisez la molette ou deux doigts pour vous approcher. Cliquez sur un bâtiment pour en savoir plus.",
-        "À pied : choisissez « Marcher ». Déplacez-vous avec W A S D ou les flèches, regardez avec la souris, et maintenez Maj pour courir. Sur un téléphone, un pouce marche et l’autre regarde.",
+        "Dans les rues : choisissez « Marcher » et pilotez un petit drone. W A S D ou les flèches le déplacent, Espace et C le font monter et descendre, la souris regarde autour, et Maj le rend plus rapide. Sur un téléphone, un pouce vole et l’autre regarde autour.",
         "Sous « Lieux », cherchez un endroit, et choisissez l’heure du jour avec la lumière."
       ]
     },

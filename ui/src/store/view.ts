@@ -33,7 +33,9 @@ interface View {
   /** Goes to a place: x, z, direction of view and how far down it looks. */
   stand: (at: [x: number, z: number, turn: number, tilt: number]) => void;
   /** Presses a key for the buttons on a touch screen. */
-  press: (key: "Space" | "ShiftLeft") => void;
+  press: (key: "ShiftLeft") => void;
+  /** Holds one, or lets it go. */
+  hold: (key: "Space" | "KeyC", yes: boolean) => void;
   again: () => void;
 }
 
@@ -54,5 +56,6 @@ export const useView = create<View>(() => ({
   skip: () => {},
   stand: () => {},
   press: () => {},
+  hold: () => {},
   again: () => {},
 }));

@@ -206,6 +206,59 @@ test("a house is chosen on the map, also with the keyboard", async ({ page }) =>
   await expect(said).not.toHaveText(before!);
 });
 
+test("several buildings that share walls are sent together", async ({ page, browser, baseURL }) => {
+  test.setTimeout(90_000);
+  const errors = await open(page, "/contribute/?lang=en#landmark=old-minaret");
+  const list = page.getByLabel("Landmark", { exact: true });
+  const chosen = page.locator(".buildings li");
+  const said = page.getByText(/^Chosen: /);
+  const trouble = page.getByRole("alert").filter({ hasText: /\w/ });
+  await page.getByLabel("Several buildings that share walls").check();
+  await expect(page.getByText("Can be added", { exact: true })).toBeVisible();
+  await list.selectOption("town-hall");
+  await expect(trouble).toContainText("shares no wall");
+  await expect(said).toHaveText("Chosen: Old minaret");
+  await list.selectOption("barbora-mosque");
+  await expect(trouble).toHaveCount(0);
+  await expect(said).toHaveText("Chosen: Buildings that share walls: 2");
+  await expect(chosen).toHaveCount(2);
+  await fits(page);
+  await chosen.nth(1).getByRole("button").click();
+  await expect(said).toHaveText("Chosen: Old minaret");
+  await list.selectOption("barbora-mosque");
+  await expect(chosen).toHaveCount(2);
+
+  await page.getByText("3D model", { exact: true }).click();
+  await button(page, "Show the request").click();
+  await expect(page.getByRole("dialog").locator("textarea")).toHaveValue(
+    /These are 2 buildings that share walls/,
+  );
+  await page.keyboard.press("Escape");
+  await page
+    .getByLabel("Choose the 3D model")
+    .setInputFiles({ name: "both.glb", mimeType: "model/gltf-binary", buffer: block() });
+  await expect(page.getByText("This file can be used.")).toBeVisible();
+  await page.getByLabel(/I made this/).check();
+  await button(page, "Send").click();
+  await expect(page.getByRole("dialog")).toContainText("Thank you!");
+
+  const auditor = await as(browser, baseURL!, "sees.both", "auditor");
+  await open(auditor, "/dashboard/?lang=en#review");
+  const card = auditor.locator("article").filter({ hasText: "Buildings that share walls: 2" });
+  await expect(card.locator(".buildings li")).toHaveCount(2);
+  await expect(card.locator(".buildings")).toContainText("Old minaret");
+  await card.getByRole("button", { name: "Look at it in 3D" }).click();
+  await expect(auditor.getByRole("dialog").locator(".model-view")).toHaveAttribute(
+    "aria-busy",
+    "false",
+    { timeout: 30_000 },
+  );
+  await auditor.keyboard.press("Escape");
+  await fits(auditor);
+  await auditor.context().close();
+  expect(errors).toEqual([]);
+});
+
 test("a position of a map leads to its building", async ({ page }) => {
   await open(page, "/contribute/?lang=en");
   await page.getByText("Position from Google Maps").click();

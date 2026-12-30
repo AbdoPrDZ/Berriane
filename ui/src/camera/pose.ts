@@ -26,7 +26,6 @@ export interface Wish {
   fast: boolean;
   /** Pressed just now, once for each press. */
   faster: boolean;
-  jump: boolean;
 }
 
 export const RAD = Math.PI / 180;

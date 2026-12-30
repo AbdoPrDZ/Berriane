@@ -43,13 +43,17 @@ export function sidesOf({ ring, beside }: Part, [x, z]: Point): Side[] {
   });
 }
 
-export interface AboutPlace {
+export interface AboutBuilding {
   /** All its names, the first one in English. Empty for an ordinary house. */
   names: readonly string[];
   /** "Mosque" */
   kind?: string;
   look?: string;
   uncertain?: readonly string[];
+}
+export interface AboutPlace {
+  /** One, or several that share walls, in the order of `of` in the parts of the spot. */
+  buildings: readonly AboutBuilding[];
   spot: Spot;
   /** Metres above the sea. */
   land: (x: number, z: number) => number;
@@ -71,14 +75,33 @@ const BESIDE: Record<Beside, string> = {
   open: "open ground",
 };
 
-function outline({ spot, land }: AboutPlace): string {
+const estimate = (high: number, levels: number | undefined) =>
+  `${number(high, 1)} m high today${levels ? `, with ${levels} ${levels === 1 ? "level" : "levels"}` : ""}`;
+
+/** Heights of several buildings, and which of their outlines are only estimates. */
+function eachHeight(parts: readonly Part[]): string {
+  const seen = new Set<number>();
+  const rows = parts.flatMap(({ of = 0, high, levels, sure }) => {
+    if (seen.has(of)) return [];
+    seen.add(of);
+    const basis = sure === false ? " Its outline was worked out by rule and not measured." : "";
+    return `- Building ${of + 1}: ${high === undefined ? "its height is not known. Work it out from the photographs." : `${estimate(high, levels)}, counted from y = 0.`}${basis}`;
+  });
+  return `Heights in our town:
+${rows.join("\n")}
+These heights are estimates. If my photographs show something else, they are right, and you tell me.`;
+}
+
+function outline({ buildings, spot, land }: AboutPlace): string {
   const { parts, at, high, levels, sure } = spot;
   if (parts.length === 0)
     return `We have no outline of this building. Work out its length and width from my photographs: doors are about 2.1 m high, and a storey about 3 m. Ask me for one side that I can measure with steps. Its front may look to any direction: ask me which one, then turn the model so that this is right (z points south).`;
   const foot = land(...at);
   const tables = parts.map((part, i) => {
-    const title =
-      parts.length > 1 || part.what ? `Part ${i + 1}${part.what ? `: ${part.what}` : ""}\n` : "";
+    const isPart = parts.length > 1 || part.what;
+    const title = isPart
+      ? `Part ${i + 1}${part.of === undefined ? "" : ` (building ${part.of + 1})`}${part.what ? `: ${part.what}` : ""}\n`
+      : "";
     const rows = sidesOf(part, at).map(({ from, to, long, looks, beside }, k) => {
       const ground = land(...part.ring[k]!) - foot;
       return `| ${k + 1} | ${point(from)} | ${point(to)} | ${number(long, 1)} m | ${looks} | ${number(ground, 1)} m |${beside ? ` ${BESIDE[beside]} |` : ""}`;
@@ -88,14 +111,18 @@ function outline({ spot, land }: AboutPlace): string {
 |---|---|---|---|---|---|${next && "---|"}
 ${rows.join("\n")}`;
   });
-  const height =
-    high === undefined
+  const isGroup = buildings.length > 1;
+  const height = isGroup
+    ? eachHeight(parts)
+    : high === undefined
       ? "Its height is not known. Work it out from the photographs."
-      : `In our town it is ${number(high, 1)} m high today${levels ? `, with ${levels} ${levels === 1 ? "level" : "levels"}` : ""}. This is an estimate. If my photographs show something else, they are right, and you tell me.`;
+      : `In our town it is ${estimate(high, levels)}. This is an estimate. If my photographs show something else, they are right, and you tell me.`;
   const basis =
     sure === false
       ? "This outline was worked out by rule and not measured. If the photographs clearly show another shape, tell me before you change it."
-      : "Keep this outline exactly. The building has to fit between its real neighbours and streets.";
+      : isGroup
+        ? "Keep these outlines exactly. The buildings have to fit to each other, and between their real neighbours and streets. An outline that was worked out by rule is named below: if the photographs clearly show another shape, tell me before you change it."
+        : "Keep this outline exactly. The building has to fit between its real neighbours and streets.";
   return `All numbers are metres. x points east and z points south, so north is -z. (0, 0) is the origin of the model. "Ground" is the height of the ground compared with y = 0.
 
 ${tables.join("\n\n")}
@@ -105,18 +132,27 @@ ${height}`;
 }
 
 export function requestFor(about: AboutPlace): string {
-  const { names, kind, look, uncertain = [], spot, file, language } = about;
+  const { buildings, spot, file, language } = about;
+  const isGroup = buildings.length > 1;
   const { lat, lon } = toDegrees({ x: spot.at[0], z: spot.at[1] });
-  const known = [
+  const place = `- Place: ${lat.toFixed(5)} N, ${lon.toFixed(5)} E, in Berriane, Ghardaïa Province, Algeria`;
+  const told = ({ names, kind, look, uncertain = [] }: AboutBuilding) => [
     names.length
       ? `- Name: ${names.join(" / ")}`
       : "- An ordinary house without a name of its own. Ask me what it is if that matters.",
     kind && `- Kind: ${kind}`,
-    `- Place: ${lat.toFixed(5)} N, ${lon.toFixed(5)} E, in Berriane, Ghardaïa Province, Algeria`,
+    !isGroup && place,
     look && `- What we know about its look: ${look}`,
     uncertain.length && `- What we do not know yet: ${uncertain.join(" ")}`,
-  ].filter(Boolean);
-  return `# Make a 3D model of a real building from my photographs
+  ];
+  const known = isGroup
+    ? [
+        `These are ${buildings.length} buildings that share walls. Make one model that holds all of them, each on its own outline. Where this text says "the building", it means each of them, and the origin is the middle of them all. Do not mix them up: ask me which photograph shows which building when you are not certain. Where two of them touch, make no faces that nobody can see.`,
+        place,
+        ...buildings.flatMap((one, i) => [`\nBuilding ${i + 1}:`, ...told(one)]),
+      ].filter(Boolean)
+    : told(buildings[0]!).filter(Boolean);
+  return `# Make a 3D model of ${isGroup ? "real buildings that stand side by side" : "a real building"} from my photographs
 
 I am giving you photographs of a real building in Berriane, a town in Algeria. Please make a 3D model of it for "Berriane", a free and voluntary project that rebuilds the real town in 3D in the browser. The model is put into the town as it is, so it has to follow the measures and rules below.
 
@@ -167,7 +203,7 @@ ${outline(about)}
   - metal: metal doors, grilles, railings
   - glass: panes
   Add the colour or use after it, for example: render-ochre, render-white, wood-door, metal-green.
-- Name each object after what it is, for example: walls, parapet, main-door, windows-north, minaret.
+- Name each object after what it is, for example: walls, parapet, main-door, windows-north, minaret.${isGroup ? " Begin each name with the number of its building, for example: building-2-walls." : ""}
 - Writing on the building: leave a plain board there, and tell me what stands on it.
 
 ## 6. How to give me the file

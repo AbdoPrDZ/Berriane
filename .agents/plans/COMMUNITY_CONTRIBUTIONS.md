@@ -143,6 +143,20 @@ Tests: `tests/server/disk.test.ts` (new), `contribute.spec.ts`, `account.spec.ts
 
 Done when: the tests pass, and the owner has set the day.
 
+## Phase 10: Several buildings together
+
+Files: `server/migrations/007-buildings.sql` (new), `server/contributions.ts`, `ui/src/data/contribution.ts`, `spot.ts`, `request.ts`, `ui/src/site/contribute/`,
+`ui/src/site/pages/Contribute.tsx`, `ui/src/site/dashboard/Given.tsx`, `Review.tsx`.
+
+- 10.1 Which buildings share a wall, and the form with several of them.
+- 10.2 Choosing them on the map and from the list.
+- 10.3 One request and one model for all of them.
+- 10.4 The dashboard names each of them.
+
+Tests: `request.test.ts`, `contributions.test.ts`, `contribute.spec.ts`.
+
+Done when: the tests pass, and the owner has tried it.
+
 ## Every phase
 
 - `npm run typecheck`, `lint`, `format:check`, `test`, `test:server`; with changes of the page `build` and the browser tests of accounts and contributions.

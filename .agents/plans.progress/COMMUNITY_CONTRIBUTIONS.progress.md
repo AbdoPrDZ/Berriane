@@ -18,6 +18,7 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 6 | One application, and its look | in progress (waiting on the user) | 2026-12-27 | |
 | 7 | Name, language, sign and drone | in progress (waiting on the user) | 2026-12-27 | |
 | 8 | Smaller files | done | 2026-12-27 | 2026-12-27 |
+| 10 | Several buildings together | in progress (waiting on the user) | 2026-12-29 | |
 
 ## Phase 1: Server
 
@@ -156,6 +157,22 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 
 - 2026-12-27: a full disk was only tried with a made-up one in the tests.
 
+## Phase 10: Several buildings together
+
+- [x] 10.1 Which buildings share a wall, and the form with several of them.
+- [x] 10.2 Choosing them on the map and from the list.
+- [x] 10.3 One request and one model for all of them.
+- [x] 10.4 The dashboard names each of them.
+- [ ] Tests of the plan
+- [ ] Done when: the tests pass, and the owner has tried it.
+- [ ] Checks of "Every phase"
+
+### Phase 10 notes
+
+- 2026-12-29: compared with the neighbours that the data of the ksar names: every wall longer than half a metre is found, and one pair more.
+- 2026-12-30: on a slow computer some browser tests fail because of time, with the code from before this phase too: "the first visit begins with the sign", and those that wait 40 seconds for `data-quiet` (the town needs about 50 there, before and after this phase). Firefox and Docker were not checked.
+- 2026-12-30: a button that was clicked no longer keeps the space bar and the arrows from the drone.
+
 ## Decisions and deviations log
 
 | Date | Phase | Change | Reason |
@@ -170,6 +187,8 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 2026-12-27 | 8 | Phase 8 added. `sharp` moved from the tools to the server | Asked for by the owner: smaller uploads and previews |
 | 2026-12-27 | 9 | Phase 9 added | Asked for by the owner: the state of the server for everybody, investors, open source, no files on a full disk |
 | 2026-12-27 | 9 | The code is under AGPL-3.0 | Chosen by the owner |
+| 2026-12-29 | 10 | Phase 10 added | Asked for by the owner: several buildings in one contribution, only when they share walls |
+| 2026-12-29 | 10 | The server only checks number and distance of the buildings | It knows no outlines. An auditor sees every contribution |
 
 ## Waiting on the user
 

@@ -2,7 +2,7 @@
 
 A 3D reconstruction of the real town of Berriane, in Ghardaïa Province, Algeria, for the browser.
 
-The town can be seen from above, flown over and walked through, in four kinds of light. Its landmarks can be found and read about in
+The town can be seen from above, flown over and visited street by street with a small drone, in four kinds of light. Its landmarks can be found and read about in
 Arabic, French and English. The page says what is documented and what is an approximation: the streets, the landmarks and most houses
 stand where they really are, but the look of ordinary houses follows rules taken from photographs. It is a reconstruction, not a copy.
 
@@ -108,7 +108,7 @@ The site runs like this at https://berriane.duckdns.org, on Ubuntu. nginx of the
 4. In Firebase, under Authentication, Settings, Authorized domains: add `berriane.duckdns.org`.
 5. Only the ports 22, 80 and 443 have to be open.
 
-A new version: `git pull`, then the `up` command again. The tables are brought up to date at the start.
+A new version: `git pull`, then the `up` command again. The tables are brought up to date at the start. Read the notes under [Changelog](#changelog) first.
 
 The daily copy in `backups/` holds the database, but not the photographs and models. This takes them out of their volume, too:
 
@@ -126,11 +126,10 @@ Copy `backups/` to another computer from time to time. It holds personal data, s
 | --------------------- | --------------------------------------------------------------------------- |
 | Drag, scroll          | Overview: turn, come nearer                                                 |
 | Click the picture     | Walking and flying: the view follows the mouse. Escape gives the mouse back |
-| W A S D or the arrows | Walk or fly                                                                 |
-| Shift                 | Hold it to run. Press it again and again for the next speeds, up to 30 m/s  |
-| Space                 | Jump. Again in the air: a long jump, then a somersault                      |
-| V, scroll             | Through the own eyes or from behind; how far behind                         |
-| E and Q               | Fly up and down                                                             |
+| W A S D or the arrows | Fly, with the drone in the streets or freely                                |
+| Shift                 | Hold it to go faster. With the drone, press it twice for the turbo (34 m/s) |
+| Space and C           | Up and down, also E and Q                                                   |
+| V, scroll             | Through the camera of the drone or from behind; how far behind              |
 | Escape                | Back to the overview                                                        |
 | / and I               | Search; read about the landmark that is near                                |
 
@@ -198,6 +197,26 @@ stands on: change `data/`, then `npm run geo`.
 | `assets/download/` | Collected photographs, maps and documents. Not in Git, because many may be looked at but not published |
 
 After a change in `assets/download/` or its `INDEX.md`, run `npm run check:sources -- --update`.
+
+## Changelog
+
+Newest first. A note says what to do before a new version runs on a server.
+
+### 2026-12-30
+
+- One contribution can cover 2 to 6 buildings that share walls. They get one request for the AI and one model together.
+- The visitor moves like a drone: it hovers, glides, leans into turns, goes up and down, and has three speeds. It no longer jumps.
+- A button that was clicked no longer keeps the space bar and the arrows for itself.
+
+**Migration note:** `server/migrations/007-buildings.sql` adds the column `buildings` to the table `contributions`. The server runs it by itself
+at its next start, once. Contributions that are there already stay as they are, with an empty list. Nothing new has to be set in
+`.env.docker`. Make a copy of the database first:
+
+```sh
+docker compose --env-file .env.docker exec -T postgres pg_dump -U berriane -d berriane --format=custom > backups/before-007.dump
+git pull
+docker compose --env-file .env.docker up -d --build
+```
 
 ## Whose work is in it
 

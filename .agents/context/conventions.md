@@ -27,6 +27,9 @@
 - **Vite** sometimes keeps an old copy of a file that a script changed. Save the file again.
 - **Browser tests look at `dist/`**, not at the code. Without a new build they test the old page.
 - **On a slow computer** the town needs longer than the 30 s of a browser test: `--workers=1 --timeout=120000`.
+  Some tests still fail there because of limits of their own: those that wait 40 s for `data-quiet`, and "the first visit begins with the sign".
+- **A clicked button** keeps the keyboard, and with it the space bar and the arrows. `camera/controls.ts` gives them back to the picture after a click
+  with the mouse, but not after one with the keyboard, and not inside `.panel`.
 - **Browser tests and `measure`** use the same build and graphics chip. Never run them at the same time.
 - In `#walk=` and `#orbit=` addresses `tilt` is positive downwards.
 - Pictures of other M'zab towns circulate as Berriane. `images/other-towns/` holds those that were found.

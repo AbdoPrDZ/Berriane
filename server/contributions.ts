@@ -4,6 +4,7 @@ import type { z } from "zod";
 import type { Me } from "../ui/src/data/account.ts";
 import {
   CONTRIBUTIONS_AT_ONCE,
+  type Building,
   isTeam,
   mayChange,
   type changeContribution,
@@ -27,6 +28,7 @@ interface Row {
   landmark: string | null;
   x: number | null;
   z: number | null;
+  buildings: Building[];
   words: string;
   taken: string;
   credit: string;
@@ -44,6 +46,7 @@ const asContribution = (row: Row): Contribution => ({
   kind: row.kind,
   landmark: row.landmark,
   at: row.x === null ? null : [row.x, row.z!],
+  buildings: row.buildings,
   words: row.words,
   taken: row.taken,
   credit: row.credit,
@@ -69,8 +72,8 @@ export async function send(
   return sql.begin(async (tx) => {
     const [x, z] = given.at ?? [null, null];
     const [made] = await tx<{ id: string }[]>`
-      insert into contributions (kind, landmark, x, z, words, taken, credit, person)
-      values (${given.kind}, ${given.landmark}, ${x}, ${z}, ${given.words}, ${given.taken}, ${given.credit}, ${person})
+      insert into contributions (kind, landmark, x, z, buildings, words, taken, credit, person)
+      values (${given.kind}, ${given.landmark}, ${x}, ${z}, ${tx.json(given.buildings)}, ${given.words}, ${given.taken}, ${given.credit}, ${person})
       returning id`;
     const kind = given.kind === "model" ? "model" : "photo";
     for (const [place, secret] of given.files.entries()) {

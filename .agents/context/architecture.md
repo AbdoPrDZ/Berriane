@@ -21,7 +21,8 @@ The shade of the town arrives a few seconds after the first picture. This is on 
   `floors`, `boards`, `marks` (uncertain parts), `views`. `registry.ts` connects it to its id in the database.
 - `ui/src/world/**/*.tsx`: the thin part that puts results into Three.js.
 - `ui/src/camera/move.ts` (`Mover`) holds how the visitor moves, without React. `Rig.tsx` connects it to the page and puts its functions into the
-  store `useView`. `ui/src/player/` is the person on foot.
+  store `useView`. `ui/src/player/` is the drone. The mode is still called `walk` in the code and in addresses.
+  `player.ts` holds its flight, `follow.ts` the view behind it, and `gear.ts` its three speeds. It keeps its height over the ground by itself.
 - `ui/src/store/`: Zustand. `settings` is kept in the browser, `page` is what is open, `view` is the camera, `texts` the language, `progress` is
   outside of React.
 - `ui/src/ui/`: panels, map, names. It never touches Three.js. Names over the town are HTML, moved by `world/Pins.tsx`.

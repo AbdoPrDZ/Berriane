@@ -118,10 +118,11 @@ function animate(
   seconds: number,
 ): boolean {
   const { place, flight, glow, burst, trail, under } = all;
-  const { at, heading } = player.view(between);
-  const { motion, velocity, foot, grounded } = player;
+  const pose = player.view(between);
+  const { at, heading } = pose;
+  const { motion, foot } = player;
   const calm = isCalm();
-  flight.frame({ at, heading, velocity, motion, grounded, calm }, seconds);
+  flight.frame(pose, calm, seconds);
   place.position.set(flight.at.x, flight.at.y, flight.at.z);
   place.rotation.set(flight.nose, heading, flight.side);
   const seen = follow.reach > NEAR;
@@ -140,7 +141,7 @@ function animate(
   under.frame(flight.at, foot, slopeAt(ground, at.x, at.z, foot));
   if (seen) person.now = { body: all.body, shade: all.shade, ...flight.at };
 
-  rest.since = motion === "idle" ? rest.since + seconds : 0;
+  rest.since = motion === "hover" ? rest.since + seconds : 0;
   const hangs = seen && !calm && rest.since < HANGS;
   return shines || bursts || flight.power < 1 || hangs || rest.since < 1;
 }

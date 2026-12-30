@@ -1,4 +1,4 @@
-// Somebody who walks through the town: the visitor and the camera that goes with them.
+// Somebody who goes through the town with the drone, and the camera that goes with it.
 
 import type { Point } from "../core/shapes.ts";
 import { turnOf } from "../core/space.ts";
@@ -27,7 +27,6 @@ export class Visit {
   /** How far the picture is between the last two steps, from 0 to 1. */
   between = 1;
   private waiting = 0;
-  private jump = false;
   private faster = false;
 
   constructor(paths: Paths, { at, turn, tilt, eyes }: Start) {
@@ -41,32 +40,25 @@ export class Visit {
   step(seconds: number, intent: Intent, look: Look, calm: boolean): boolean {
     const { player, follow } = this;
     const { at, heading, tilt, wide } = follow;
-    // One press is one jump, also when a slow picture holds several steps, and when a fast one holds none.
-    this.jump ||= intent.jump;
+    // One press is one speed more, also when a slow picture holds several steps, and when a fast one holds none.
     this.faster ||= intent.faster;
     this.waiting += Math.min(Math.max(seconds, 0), LONGEST);
     // A little less than a step counts as one: 1/120 twice must not leave a rounding error behind.
     while (this.waiting >= STEP - 1e-9) {
-      player.step({ ...intent, jump: this.jump, faster: this.faster }, follow.heading);
-      this.jump = this.faster = false;
+      player.step({ ...intent, faster: this.faster }, follow.heading);
+      this.faster = false;
       this.waiting = Math.max(0, this.waiting - STEP);
     }
     this.between = this.waiting / STEP;
-    this.see(seconds, look, calm);
+    this.see(seconds, look, calm, intent.move.x);
     const moved = Math.hypot(follow.at.x - at.x, follow.at.y - at.y, follow.at.z - at.z);
     const turned = Math.abs(follow.heading - heading) + Math.abs(follow.tilt - tilt);
-    return (
-      moved > RESTS ||
-      turned > RESTS ||
-      Math.abs(follow.wide - wide) > 0.001 ||
-      player.speed > 0 ||
-      !player.grounded
-    );
+    return moved > RESTS || turned > RESTS || Math.abs(follow.wide - wide) > 0.001 || !player.rests;
   }
 
-  private see(seconds: number, look: Look, calm: boolean) {
+  private see(seconds: number, look: Look, calm: boolean, aside = 0) {
     const { player } = this;
-    const visitor = { ...player.view(this.between), speed: player.speed, rush: player.rush };
+    const visitor = { ...player.view(this.between), foot: player.foot, rush: player.rush, aside };
     this.follow.frame(seconds, visitor, look, calm);
   }
 }

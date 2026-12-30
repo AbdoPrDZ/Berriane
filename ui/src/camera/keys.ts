@@ -11,10 +11,9 @@ export const NOTHING: Wish = {
   tilt: 0,
   fast: false,
   faster: false,
-  jump: false,
 };
 
-type Asks = Partial<Omit<Wish, "fast" | "faster" | "jump">>;
+type Asks = Partial<Omit<Wish, "fast" | "faster">>;
 const KEYS: Record<string, Asks> = {
   KeyW: { ahead: 1 },
   KeyS: { ahead: -1 },
@@ -31,6 +30,15 @@ const KEYS: Record<string, Asks> = {
   KeyR: { tilt: -1 },
   KeyF: { tilt: 1 },
 };
+/** For the drone of the visitor and for the free camera: up and down. */
+const RISES: Record<string, Asks> = {
+  Space: { up: 1 },
+  KeyC: { up: -1 },
+  KeyE: { up: 1 },
+  KeyQ: { up: -1 },
+  PageUp: { up: 1 },
+  PageDown: { up: -1 },
+};
 const MORE: Record<Mode, Record<string, Asks>> = {
   /** The arrows turn the town, and plus and minus bring it nearer. */
   overview: {
@@ -45,25 +53,16 @@ const MORE: Record<Mode, Record<string, Asks>> = {
     PageUp: { up: 1 },
     PageDown: { up: -1 },
   },
-  /** With the arrows somebody walks to all sides, as with the letters. */
-  walk: { ArrowLeft: { right: -1 }, ArrowRight: { right: 1 } },
-  fly: {
-    KeyE: { up: 1 },
-    KeyQ: { up: -1 },
-    Space: { up: 1 },
-    KeyC: { up: -1 },
-    PageUp: { up: 1 },
-    PageDown: { up: -1 },
-  },
+  /** With the arrows the drone goes to all sides, as with the letters. */
+  walk: { ...RISES, ArrowLeft: { right: -1 }, ArrowRight: { right: 1 } },
+  fly: RISES,
 };
 const FAST = ["ShiftLeft", "ShiftRight"];
-const JUMP = "Space";
 
 const asksOf = (key: string, mode: Mode): Asks | undefined => MORE[mode][key] ?? KEYS[key];
 
 /** Whether the page has something to do for a key. */
-export const isMoving = (key: string, mode: Mode) =>
-  asksOf(key, mode) !== undefined || (mode === "walk" && key === JUMP);
+export const isMoving = (key: string, mode: Mode) => asksOf(key, mode) !== undefined;
 export const isFast = (key: string) => FAST.includes(key);
 
 /** What all keys ask for together: those that are held, and those that were pressed since the last picture. */
@@ -78,6 +77,5 @@ export function wishOf(
       wish[what] = Math.min(1, Math.max(-1, wish[what] + by));
   wish.fast = FAST.some((key) => held.has(key));
   wish.faster = FAST.some((key) => pressed.has(key));
-  wish.jump = mode === "walk" && pressed.has(JUMP);
   return wish;
 }

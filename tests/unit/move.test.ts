@@ -5,6 +5,7 @@ import { Mover, type Mode } from "../../ui/src/camera/move.ts";
 import { START } from "../../ui/src/camera/orbit.ts";
 import { EYE, Paths } from "../../ui/src/core/walk.ts";
 import { Walls } from "../../ui/src/core/walls.ts";
+import { HOVER } from "../../ui/src/player/player.ts";
 import { obstaclesOf } from "../../ui/src/world/obstacles.ts";
 import { ground, ksar, streetMap, streets, town, outside, islands } from "../support/town.ts";
 
@@ -70,16 +71,16 @@ describe("the ways of moving", () => {
         settle(mover);
         const { at } = mover.walker!.player.view();
         expect(paths.isFree([at.x, at.z]), `${at.x}, ${at.z}`).toBe(true);
-        expect(at.y).toBeCloseTo(paths.heightAt([at.x, at.z]), 1);
+        expect(at.y).toBeCloseTo(paths.heightAt([at.x, at.z]) + HOVER, 0);
         expect(Math.hypot(at.x - x, at.z - z)).toBeLessThan(260);
-        // From behind the camera sees them, and through their own eyes it is where their eyes are.
+        // From behind the camera sees the drone, and otherwise it is where that has its own camera.
         const [ex, ey, ez] = mover.pose.eye;
         expect(Math.hypot(ex - at.x, ez - at.z)).toBeLessThan(5);
-        expect(ey).toBeGreaterThan(at.y + 1);
+        expect(ey).toBeGreaterThan(at.y - 0.3);
         mover.see(true);
         settle(mover);
         const eye = mover.pose.eye;
-        [at.x, at.y + EYE, at.z].forEach((v, i) => expect(eye[i]).toBeCloseTo(v, 1));
+        [at.x, at.y + EYE - HOVER, at.z].forEach((v, i) => expect(eye[i]).toBeCloseTo(v, 1));
         mover.see(false);
       }
   });

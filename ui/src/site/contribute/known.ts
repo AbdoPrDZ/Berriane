@@ -11,6 +11,7 @@ import {
   loadJson,
   loadStreets,
 } from "../../data/load.ts";
+import type { Contribution } from "../../data/contribution.ts";
 import type { LandmarkFile, StreetFile } from "../../data/schemas.ts";
 import type { Known, Spot } from "../../data/spot.ts";
 import type { Full } from "../../store/languages.ts";
@@ -74,5 +75,12 @@ export function usePlaceName(landmarks: readonly LandmarkFile["landmarks"][numbe
     const said = `⁦${lat.toFixed(5)}, ${lon.toFixed(5)}⁩`;
     return words[isHouse ? "house" : "spot"].replace("{at}", said);
   };
+}
+/** The same for everything somebody sent. Several buildings are counted, and `Given` names each of them. */
+export function useGivenName(landmarks: readonly LandmarkFile["landmarks"][number][]) {
+  const { together } = useAllTexts().contribute;
+  const placeName = usePlaceName(landmarks);
+  return ({ landmark, at, buildings }: Pick<Contribution, "landmark" | "at" | "buildings">) =>
+    buildings.length ? together.replace("{n}", String(buildings.length)) : placeName(landmark, at);
 }
 export const isHouse = ({ landmark, parts }: Spot) => !landmark && parts.length > 0;

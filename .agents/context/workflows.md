@@ -27,6 +27,7 @@ new source.
 ## Change the tables, a route or a role
 
 1. Tables: a new file with the next number in `server/migrations/`. Never change one that is on the VPS already: each runs only once.
+   Say in the changelog of `README.md` what it does and what the owner has to do before it runs.
 2. The form of what page and server send each other: `ui/src/data/account.ts`. New refusals and roles need their texts in three languages.
 3. A new route asks `signedIn` or `admin` first. Add it to the list in the test "only administrators reach their routes".
 4. `npm run db`, then `npm run test:server`. For the pages: build, then `npx playwright test account --project=chromium`.

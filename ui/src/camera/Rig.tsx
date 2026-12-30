@@ -127,6 +127,7 @@ export function Rig({ ground, streets }: { ground: Ground; streets: StreetFile }
         tell();
       },
       press: hands.press,
+      hold: hands.hold,
     });
     const askForWalls = () => {
       useView.setState({ noWalls: false });
@@ -179,7 +180,9 @@ export function Rig({ ground, streets }: { ground: Ground; streets: StreetFile }
     camera.position.set(x, y, z);
     camera.rotation.set(-tilt, -turn, -lean, "YXZ");
     camera.fov = wide;
-    camera.near = Math.min(6, Math.max(0.15, (y - ground.at(x, z)) * 0.06));
+    // The drone is always near, also high over the town.
+    const most = walker.now ? 0.6 : 6;
+    camera.near = Math.min(most, Math.max(0.15, (y - ground.at(x, z)) * 0.06));
     camera.far = 24_000;
     camera.updateProjectionMatrix();
   }, -2);

@@ -4,7 +4,7 @@ import { mayChange, SORTS, STATUSES, type ForTeam, type Status } from "../../dat
 import { fromRoot } from "../../data/root.ts";
 import { ask, type Failed } from "../../data/server.ts";
 import { useAllTexts } from "../../store/texts.ts";
-import { useLandmarks, usePlaceName } from "../contribute/known.ts";
+import { useGivenName, useLandmarks } from "../contribute/known.ts";
 import {
   Actions,
   Bones,
@@ -37,7 +37,7 @@ export function Review({ me }: { me: Me }) {
   });
   const [list, setList] = useState<List>();
   const [failed, setFailed] = useState<Failed>();
-  const placeName = usePlaceName(useLandmarks());
+  const givenName = useGivenName(useLandmarks());
   useEffect(() => {
     let gone = false;
     whileLoading(ask<List>("GET", `contributions?status=${status}&page=${page}`)).then(
@@ -87,7 +87,7 @@ export function Review({ me }: { me: Me }) {
           <Given
             key={one.id}
             one={one}
-            name={placeName(one.landmark, one.at)}
+            name={givenName(one)}
             more={
               <>
                 {" · "}
@@ -96,7 +96,7 @@ export function Review({ me }: { me: Me }) {
             }
           >
             <Where at={one.at} />
-            <Decide one={one} me={me} name={placeName(one.landmark, one.at)} onChange={changed} />
+            <Decide one={one} me={me} name={givenName(one)} onChange={changed} />
           </Given>
         ))}
       </div>

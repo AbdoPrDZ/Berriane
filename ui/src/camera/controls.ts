@@ -229,6 +229,17 @@ export function createControls(
     { signal },
   );
   window.addEventListener("keyup", (event) => held.delete(event.code), { signal });
+  // A button that was clicked would keep the space bar and the arrows. With the keyboard (detail 0) it keeps them.
+  window.addEventListener(
+    "click",
+    (event) => {
+      const has = document.activeElement;
+      if (!event.detail || mover.mode === "overview" || has?.closest(".panel")) return;
+      if (has?.matches("button, input[type=radio], input[type=checkbox]"))
+        page.focus({ preventScroll: true });
+    },
+    { signal },
+  );
   // A key that is let go in another window never tells this one.
   window.addEventListener("blur", forget, { signal });
 
@@ -248,8 +259,14 @@ export function createControls(
       return wish;
     },
     /** For the buttons on a touch screen. */
-    press: (key: "Space" | "ShiftLeft") => {
+    press: (key: "ShiftLeft") => {
       pressed.add(key);
+      redraw();
+    },
+    /** The same for keys that work for as long as a finger holds them. */
+    hold: (key: "Space" | "KeyC", yes: boolean) => {
+      if (yes) held.add(key);
+      else held.delete(key);
       redraw();
     },
     /** Another way of moving begins. */

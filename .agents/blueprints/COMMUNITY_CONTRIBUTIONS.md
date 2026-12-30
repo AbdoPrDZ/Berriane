@@ -46,6 +46,7 @@ User decisions, 2026-12-27:
 20. **Everybody sees how the server is**: how full its disk is, and until when it is paid. A super administrator sets that day. The home page asks for investors, and says that the
     project is open source, with a link to GitHub. The code is under AGPL-3.0 (`LICENSE`).
 21. **From 98% of the disk on nobody can send files.** Everything else goes on.
+22. **One contribution can be about several buildings, when they share walls** (2026-12-29). Each one has to touch another one that is chosen.
 
 Choices made while designing (changeable without asking):
 
@@ -61,6 +62,9 @@ Choices made while designing (changeable without asking):
   language of the person.
 - **The AI has two ways to give the file**: it writes the GLB itself if it can run programs. Otherwise it writes one web page with a button that saves the GLB.
 - **Sorting** has three words: for the town, only to look at, history.
+- **A shared wall** is at least 0.5 m long, with at most 0.6 m between the two outlines, because outlines of different maps never meet exactly. A building that stands inside another one
+  counts, too. At most 6 buildings, together not longer than 250 m. Only the page looks at the walls. The server knows no outlines and only checks number and distance.
+- **Several buildings are one model**, with its origin in the middle of them all.
 - **No drafts and no editing.** Whoever has something better sends it again.
 - **The home page is at `/`, and the town moved to `/town/`.** Old links to a view (`/#orbit=...`) lead there by themselves.
 - **Nobody's name is shown unless they say so.** A contributor also needs one accepted contribution, because otherwise anybody could write something into the
@@ -83,7 +87,7 @@ Choices made while designing (changeable without asking):
 ## How it goes
 
 1. "Contribute" in the town, or a link beside a landmark, opens `/contribute/`.
-2. The person chooses the place: a landmark from the list, or any house on the map.
+2. The person chooses the place: a landmark from the list, or any house on the map. With "Several buildings that share walls" the map shows which ones can be added.
 3. **Photographs**: choose up to 8, say when they were taken if known, write what they show, send.
 4. **3D model**: three steps. Copy the request. Give it to an AI with photographs of each side. Put the file it gives into the page, which shows it in 3D on the outline
    of the building, beside a person, and says whether it fits. Then send.
@@ -106,7 +110,7 @@ It holds, each part only when known:
 
 ### Tables
 
-`contributions`: `id`, `kind` (`photos`, `model`), `landmark` (id or empty), `x`, `z` (metres of the town; the origin of a model), `words`, `taken` (when, in own words), `credit`,
+`contributions`: `id`, `kind` (`photos`, `model`), `landmark` (id or empty), `x`, `z` (metres of the town; the origin of a model), `buildings` (each with landmark and place, when there are several), `words`, `taken` (when, in own words), `credit`,
 `person` (empty without an account), `status` (`received`, `accepted`, `rejected`, `built`), `sort` (`town`, `reference`, `history`), `note` for the person, `created_at`, `cleared_at`.
 
 `files`: `id`, `secret` (hash, until it belongs to a contribution), `contribution`, `kind` (`photo`, `model`), `bytes`, `about` (what the check found), `created_at`. The files

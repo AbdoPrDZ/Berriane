@@ -24,22 +24,37 @@ async function begin(page: Page) {
   if (isHidden) await show.click();
   await page.getByRole("button", { name: "Own eyes" }).click();
   if (isHidden) await page.getByRole("button", { name: "Hide the buttons" }).click();
-  await doing(page, "idle");
+  await doing(page, "hover");
   return errors;
 }
 
-test("walks, runs and jumps with the keyboard", async ({ page }) => {
+test("the space bar lifts the drone after a click on a button", async ({ page }) => {
+  await begin(page);
+  const eyes = page.getByRole("button", { name: "Own eyes" });
+  for (const one of [eyes, eyes, page.getByRole("radio", { name: "Sunset" })]) {
+    await one.click();
+    const { y } = await visitor(page);
+    await page.keyboard.down("Space");
+    await expect.poll(async () => (await visitor(page)).y).toBeGreaterThan(y + 0.3);
+    await page.keyboard.up("Space");
+  }
+});
+
+test("flies, rises and gets faster with the keyboard", async ({ page }) => {
   const errors = await begin(page);
   const start = await visitor(page);
   await page.keyboard.down("KeyW");
-  await doing(page, "walk");
+  await doing(page, "fly");
   await page.keyboard.down("ShiftLeft");
-  await doing(page, "run");
-  await page.keyboard.press("Space");
+  await doing(page, "fast");
+  await page.keyboard.down("Space");
   await expect.poll(async () => (await visitor(page)).y).toBeGreaterThan(start.y + 0.3);
-  await page.keyboard.up("ShiftLeft");
-  await page.keyboard.up("KeyW");
-  await doing(page, "idle");
+  for (const key of ["Space", "ShiftLeft", "KeyW"]) await page.keyboard.up(key);
+  await doing(page, "hover");
+  const { y } = await visitor(page);
+  await page.keyboard.down("KeyC");
+  await expect.poll(async () => (await visitor(page)).y).toBeLessThan(y - 0.3);
+  await page.keyboard.up("KeyC");
   // The view looks to the east.
   expect((await visitor(page)).x).toBeGreaterThan(start.x + 3);
   expect(errors).toEqual([]);
@@ -66,7 +81,7 @@ test("has every shader ready before a fast run through the town", async ({ page 
   // Along the main road, past trees, rocks and houses that were not there before.
   await page.goto("/town/#walk=-227,383,133,0");
   await page.keyboard.down("KeyW");
-  for (let step = 0; step < 3; step++) await page.keyboard.press("ShiftLeft", { delay: 40 });
+  for (let step = 0; step < 2; step++) await page.keyboard.press("ShiftLeft", { delay: 40 });
   await page.waitForTimeout(3000);
   await page.keyboard.up("KeyW");
   // Trees with broad leaves, palms, a yard, and a board with writing.
@@ -105,7 +120,7 @@ test("after one click the view follows the mouse, until Escape", async ({ page }
 test.describe("on a touch screen", () => {
   test.use({ hasTouch: true, viewport: { width: 900, height: 500 } });
 
-  test("walks with the stick, looks around and jumps", async ({ page, browserName }) => {
+  test("flies with the stick, looks around and rises", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "Playwright can move fingers only in Chromium");
     const errors = await begin(page);
     // Only the street is seen, until somebody asks for the buttons.
@@ -124,14 +139,17 @@ test.describe("on a touch screen", () => {
       });
     await touch("touchStart", [[150, 300]]);
     await touch("touchMove", [[150, 245]]);
-    await doing(page, "walk");
+    await doing(page, "fly");
     await expect.poll(async () => (await visitor(page)).x).toBeGreaterThan(start.x + 1);
     await touch("touchEnd", []);
-    await doing(page, "idle");
+    await doing(page, "hover");
 
-    await page.getByRole("button", { name: "Jump" }).tap();
-    await expect.poll(async () => (await visitor(page)).y).toBeGreaterThan(start.y + 0.3);
-    await doing(page, "idle");
+    const up = (await page.getByRole("button", { name: "Up", exact: true }).boundingBox())!;
+    const before = await visitor(page);
+    await touch("touchStart", [[up.x + up.width / 2, up.y + up.height / 2]]);
+    await expect.poll(async () => (await visitor(page)).y).toBeGreaterThan(before.y + 1);
+    await touch("touchEnd", []);
+    await doing(page, "hover");
 
     const { view } = await visitor(page);
     await touch("touchStart", [[600, 300]]);

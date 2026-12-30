@@ -726,6 +726,9 @@ Success criteria of the blueprint:
 | 2026-12-24 | 16 | The context has the default settings of its skill | The skill asks the owner, who wrote "continue till end". They can be changed in `.agents/context/config.md` |
 | 2026-12-25 | 16 | First commit. Walking works on the owner's computer | The owner said so. The look of the minaret, the Arabic texts and the walk through the town are still open |
 | 2026-12-26 | 16 | `Dockerfile`, `docker-compose.yml`, `.dockerignore` and `docker/nginx.conf` added | The owner asked for them. The image holds the same files as `npm run build`, runs without the rights of the administrator, and is only reached from this computer |
+| 2026-12-29 | 8 | The drone flies like those of Pr's Land: it hovers, leans, glides on, goes up and down, and has a turbo. Walking, jumps, slides and drifts are gone | The owner asked for it |
+| 2026-12-29 | 8 | Near the ground it keeps its height over the street by itself, unlike in Pr's Land | Berriane stands on a hill |
+| 2026-12-29 | 8 | The graves of the old cemetery are a solid block up to 5 m over the ground | The drone could rise over the wall and come down among them |
 
 ## Waiting on the user
 

@@ -3,8 +3,8 @@
 /** Seconds of one step of the movement. */
 export const STEP = 1 / 60;
 
-/** They walk, run, rush, or go even faster. */
-export type Gear = 0 | 1 | 2 | 3;
+/** The drone flies as usual, fast, or with the turbo. */
+export type Gear = 0 | 1 | 2;
 
 /** A shorter press of Shift is a tap: what it chose stays. After a longer one they are slow again. In seconds. */
 const TAP = 0.3;
@@ -34,7 +34,7 @@ export function createGear() {
       if (pressed) {
         // Who is faster already, by whatever they did, gets faster still.
         const now = chosen === 0 && pushed ? 1 : chosen;
-        chosen = sinceHeld < AGAIN ? 2 : now === 3 ? 0 : ((now + 1) as Gear);
+        chosen = sinceHeld < AGAIN ? 2 : now === 2 ? 0 : ((now + 1) as Gear);
         sinceHeld = Infinity;
         // A very short press, or a button on the screen, is up again already.
         down = runs && !pushed ? 0 : null;

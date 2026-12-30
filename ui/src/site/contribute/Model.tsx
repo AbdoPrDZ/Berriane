@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "re
 import { boxOf, type Point } from "../../core/shapes.ts";
 import { besideOutline, checkModel, type Checked } from "../../data/glb.ts";
 import { requestFor } from "../../data/request.ts";
-import type { Spot } from "../../data/spot.ts";
+import { joined, type Spot } from "../../data/spot.ts";
 import { useAllTexts, useTexts } from "../../store/texts.ts";
 import { Actions, Bone, Button, Small } from "../kit/basics.tsx";
 import { Dialog } from "../kit/Dialog.tsx";
@@ -35,12 +35,13 @@ function useEnglish(): English | undefined {
 
 export function MakeModel({
   town,
-  spot,
+  spots,
   model,
   onModel,
 }: {
   town: TownFiles;
-  spot: Spot;
+  /** At least one. */
+  spots: readonly Spot[];
   model: Model | undefined;
   onModel: (model: Model | undefined) => void;
 }) {
@@ -49,20 +50,26 @@ export function MakeModel({
   const english = useEnglish();
   const copy = useCopy();
   const [shows, setShows] = useState(false);
+  const spot = useMemo(() => joined(spots, town.ground)!, [spots, town]);
   const request = useMemo(() => {
     if (!english) return undefined;
-    const one = town.landmarks.find(({ id }) => id === spot.landmark);
-    const told = one && english.landmarks[one.id as keyof English["landmarks"]];
+    const buildings = spots.map(({ landmark }) => {
+      const one = town.landmarks.find(({ id }) => id === landmark);
+      const told = one && english.landmarks[one.id as keyof English["landmarks"]];
+      return {
+        names: one ? [one.name.en, one.name.ar, ...one.other] : [],
+        ...(one && { kind: english.categories[one.category as keyof English["categories"]] }),
+        ...(told && { look: told.look, uncertain: told.uncertain }),
+      };
+    });
     return requestFor({
-      names: one ? [one.name.en, one.name.ar, ...one.other] : [],
-      ...(one && { kind: english.categories[one.category as keyof English["categories"]] }),
-      ...(told && { look: told.look, uncertain: told.uncertain }),
+      buildings,
       spot,
       land: (x, z) => town.ground.at(x, z),
-      file: spot.landmark ?? `house_${spot.at.join("_")}`,
+      file: spot.landmark ?? `${spots.length > 1 ? "houses" : "house"}_${spot.at.join("_")}`,
       language: SPOKEN[language],
     });
-  }, [english, town, spot, language]);
+  }, [english, town, spots, spot, language]);
 
   return (
     <>

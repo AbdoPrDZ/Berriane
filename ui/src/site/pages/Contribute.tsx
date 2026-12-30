@@ -1,8 +1,18 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { Kind } from "../../data/contribution.ts";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { BUILDINGS_LIMITS, type Kind } from "../../data/contribution.ts";
 import type { PublicNumbers } from "../../data/public.ts";
 import { ask, Failed, give } from "../../data/server.ts";
-import { spotAt, spotOfLandmark, type Spot } from "../../data/spot.ts";
+import {
+  isSame,
+  joined,
+  joining,
+  refusalOf,
+  spotAt,
+  spotOfLandmark,
+  without,
+  type Refusal,
+  type Spot,
+} from "../../data/spot.ts";
 import { useAccount } from "../../store/account.ts";
 import { useAllTexts, useTexts } from "../../store/texts.ts";
 import { FindPlace } from "../contribute/FindPlace.tsx";
@@ -107,12 +117,20 @@ function askedSpot({ landmarks, sites, ground }: TownFiles): Spot | undefined {
 }
 /** Nobody knows where it stands. Photographs of it are welcome all the more. */
 const unplaced = (landmark: string): Spot => ({ landmark, at: [0, 0], parts: [] });
+const NONE: readonly Spot[] = [];
 
 function Give({ town, isFull, onDone }: { town: TownFiles; isFull: boolean; onDone: () => void }) {
   const words = useAllTexts().contribute;
   const language = useTexts((texts) => texts.language!);
   const placeName = usePlaceName(town.landmarks);
-  const [spot, setSpot] = useState(() => askedSpot(town));
+  const [spots, setSpots] = useState<readonly Spot[]>(() => {
+    const asked = askedSpot(town);
+    return asked ? [asked] : NONE;
+  });
+  /** Buildings are added instead of chosen anew. */
+  const [several, setSeveral] = useState(false);
+  const [refused, setRefused] = useState<Refusal>();
+  const spot = spots[0];
   const [kind, setKind] = useState<Kind>("photos");
   const [photos, setPhotos] = useState<readonly Photo[]>([]);
   const [model, setModel] = useState<Model>();
@@ -121,13 +139,21 @@ function Give({ town, isFull, onDone }: { town: TownFiles; isFull: boolean; onDo
   const { busy, failed, run } = useTask();
   /** What the server already has, so nothing is sent twice after a mistake. */
   const given = useRef(new Map<Blob, string>());
-  const choose = (next: Spot | undefined) => {
-    setSpot(next);
+  const choose = (next: Spot) => {
     setMissing(undefined);
+    setRefused(undefined);
+    // Only buildings with walls can be joined.
+    if (!several || !spot?.parts.length) return setSpots([next]);
+    if (spots.some((one) => isSame(one, next))) return setSpots(without(spots, next));
+    const why = refusalOf(spots, next);
+    if (why) setRefused(why);
+    else setSpots([...spots, next]);
   };
+  const next = useMemo(() => (several ? joining(spots, town) : NONE), [several, spots, town]);
   const landmarks = [...town.landmarks].sort((a, b) =>
     a.name[language].localeCompare(b.name[language], language),
   );
+  const nameOf = (one: Spot) => placeName(one.landmark, one.at, isHouse(one));
   const isPlaced =
     !spot?.landmark || town.landmarks.some(({ id, at }) => id === spot.landmark && at);
 
@@ -145,10 +171,12 @@ function Give({ town, isFull, onDone }: { town: TownFiles; isFull: boolean; onDo
           if (!given.current.has(file))
             given.current.set(file, await give(kind === "photos" ? "photo" : "model", file));
         }
+        const isGroup = spots.length > 1;
         await ask("POST", "contributions", {
           kind,
-          landmark: spot.landmark ?? null,
-          at: isPlaced ? spot.at : null,
+          landmark: isGroup ? null : (spot.landmark ?? null),
+          at: isPlaced ? joined(spots, town.ground)!.at : null,
+          buildings: isGroup ? spots.map(({ landmark = null, at }) => ({ landmark, at })) : [],
           ...text,
           files: files.map((file) => given.current.get(file)!),
           agreed: true,
@@ -172,10 +200,11 @@ function Give({ town, isFull, onDone }: { town: TownFiles; isFull: boolean; onDo
         <p>{words.placeNote}</p>
         <Select
           label={words.landmark}
-          value={spot?.landmark ?? ""}
+          value={(several ? spots.at(-1) : spot)?.landmark ?? ""}
           onChange={(event) => {
             const one = town.landmarks.find(({ id }) => id === event.target.value);
-            choose(one && (spotOfLandmark(one, town.sites, town.ground) ?? unplaced(one.id)));
+            if (one) choose(spotOfLandmark(one, town.sites, town.ground) ?? unplaced(one.id));
+            else if (!several) setSpots(NONE);
           }}
         >
           <option value="">{words.fromList}</option>
@@ -186,12 +215,57 @@ function Give({ town, isFull, onDone }: { town: TownFiles; isFull: boolean; onDo
           ))}
         </Select>
         <FindPlace onFind={(at) => choose(spotAt(at, town, 12))} />
-        <PickMap town={town} spot={isPlaced ? spot : undefined} onPick={choose} />
+        <Check
+          checked={several}
+          onChange={(event) => {
+            setSeveral(event.target.checked);
+            setRefused(undefined);
+            if (!event.target.checked) setSpots(spots.slice(0, 1));
+          }}
+        >
+          {words.several}
+        </Check>
+        {several && (
+          <p className="mb-3 text-sm text-soft">
+            {words.severalNote.replace("{n}", String(BUILDINGS_LIMITS.count))}
+          </p>
+        )}
+        <PickMap town={town} spots={isPlaced ? spots : NONE} next={next} onPick={choose} />
+        <Trouble
+          text={
+            refused &&
+            words[refused]
+              .replace("{n}", String(BUILDINGS_LIMITS.count))
+              .replace("{m}", String(BUILDINGS_LIMITS.long))
+          }
+        />
         <p role="status" className="mt-3 font-semibold">
-          {spot
-            ? words.chosen.replace("{name}", placeName(spot.landmark, spot.at, isHouse(spot)))
-            : words.nothingChosen}
+          {spots.length > 1
+            ? words.chosen.replace("{name}", words.together.replace("{n}", String(spots.length)))
+            : spot
+              ? words.chosen.replace("{name}", nameOf(spot))
+              : words.nothingChosen}
         </p>
+        {spots.length > 1 && (
+          <ul className="buildings mt-2 grid gap-2">
+            {spots.map((one) => (
+              <li
+                key={`${one.landmark} ${one.at.join()}`}
+                className="flex animate-rise items-center justify-between gap-2 rounded-field bg-sand ps-4"
+              >
+                <bdi>{nameOf(one)}</bdi>
+                <button
+                  type="button"
+                  aria-label={words.remove.replace("{name}", nameOf(one))}
+                  onClick={() => choose(one)}
+                  className="grid size-11 shrink-0 place-items-center rounded-field text-xl leading-none transition hover:bg-alarm hover:text-white"
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </Card>
 
       <Card>
@@ -210,7 +284,7 @@ function Give({ town, isFull, onDone }: { town: TownFiles; isFull: boolean; onDo
           {kind === "photos" ? (
             <Photos photos={photos} onChange={setPhotos} />
           ) : spot ? (
-            <MakeModel town={town} spot={spot} model={model} onModel={setModel} />
+            <MakeModel town={town} spots={spots} model={model} onModel={setModel} />
           ) : (
             <p className="font-semibold">{words.needPlace}</p>
           )}

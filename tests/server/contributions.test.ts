@@ -275,6 +275,34 @@ describe("contributions", () => {
     expect((await send(right)).status).toBe(201);
   });
 
+  test("several buildings that stand together arrive as one", async () => {
+    const buildings = [
+      { landmark: null, at: [10, 20] },
+      { landmark: "old-souk", at: [22.5, 20] },
+    ];
+    const { session } = await town.join("has.a.row");
+    const right = { landmark: null, at: [16, 20], buildings };
+    const wrong = [
+      { ...right, buildings: buildings.slice(1) },
+      { ...right, landmark: "town-hall" },
+      { ...right, at: null },
+      { ...right, buildings: [buildings[0], buildings[0]] },
+      { ...right, buildings: [...buildings, { landmark: null, at: [900, 20] }] },
+      {
+        ...right,
+        buildings: Array.from({ length: 7 }, (_, i) => ({ landmark: null, at: [i, 20] })),
+      },
+    ];
+    const files = [await give("photo", photo)];
+    for (const more of wrong)
+      expect((await send({ files, ...more }, session)).status, JSON.stringify(more)).toBe(400);
+    expect((await send({ files, ...right }, session)).status).toBe(201);
+    // A page that was opened before this existed sends no list.
+    expect((await send({ files: [await give("photo", photo)] }, session)).status).toBe(201);
+    const { body } = await town.call("GET", "/contributions/mine", { as: session });
+    expect(body.contributions).toMatchObject([{ buildings: [] }, right]);
+  });
+
   test("it goes from the sender through the auditor and the developer to the end", async () => {
     const people = {
       sender: await town.join("sender"),

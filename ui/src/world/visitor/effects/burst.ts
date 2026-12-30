@@ -10,7 +10,7 @@ import {
   Vector3,
 } from "three";
 import { clamp, ease, mix, type Vec3 } from "../../../core/space.ts";
-import { SPEED, type Player } from "../../../player/player.ts";
+import { FLIES, type Player } from "../../../player/player.ts";
 import { ORDER } from "../../order.ts";
 
 // What the air does around somebody very fast: thin lines of light that they go through, and a burst with waves that jumps away
@@ -23,17 +23,16 @@ const WAVES = { count: 3, after: 0.11, pieces: 48, lasts: 0.62 };
 /** A longer way than this between two pictures is a teleport. */
 const JUMP = 10;
 
-/** How far from the middle the lines begin and end, how large the waves get, and how high the middle is, in metres. */
+/** How far from the middle the lines begin and end, and how large the waves get, in metres. */
 interface Size {
   near: number;
   far: number;
   waves: number;
-  high: number;
   round: number;
 }
-const BEHIND: Size = { near: 0.65, far: 2.2, waves: 3, high: 0.95, round: 0 };
+const BEHIND: Size = { near: 0.65, far: 2.2, waves: 3, round: 0 };
 /** Through the own eyes. */
-const EYES: Size = { near: 0.8, far: 3.4, waves: 3.4, high: 0.95, round: 1 };
+const EYES: Size = { near: 0.8, far: 3.4, waves: 3.4, round: 1 };
 
 const metres = (value: number) => value.toFixed(2);
 
@@ -185,8 +184,6 @@ function shapeOf() {
 const TOP = { comes: 0.3, again: 0.1 };
 /** It begins so many metres ahead, and goes on with this part of the speed: otherwise it would be behind at once. */
 const RIDES = { ahead: 1.2, inside: 5, with: 0.82 };
-/** The wave of a somersault begins so far under the middle of the body, at the feet. */
-const FEET = 0.8;
 
 type Uniforms = Record<
   "uAt" | "uGoes" | "uLines" | "uRound" | "uBurstAt" | "uBurstGoes" | "uBurst",
@@ -205,7 +202,7 @@ export function createBurst() {
     surface.uniforms as unknown as Uniforms;
   const last = new Vector3(NaN);
   const [now, goes] = [new Vector3(), new Vector3(0, 0, 1)];
-  let [strong, hot, isTop, wasFlip] = [0, 0, false, false];
+  let [strong, hot, isTop] = [0, 0, false];
 
   function begin(at: Vector3, to: Vector3, large: number) {
     uBurstAt.value.copy(at);
@@ -215,15 +212,15 @@ export function createBurst() {
 
   return {
     mesh,
-    /** `at` are the feet of the visitor, and `eye` is the camera. */
+    /** `at` is the drone, and `eye` is the camera. */
     frame(player: Player, at: Vec3, eye: Vector3, ownEyes: boolean, seconds: number) {
       const size = ownEyes ? EYES : BEHIND;
-      now.set(at.x, at.y + size.high, at.z);
+      now.set(at.x, at.y, at.z);
       const by = now.distanceTo(last);
       const isNew = !(by < JUMP);
       if (isNew) strong = hot = 0;
       else if (by > 0.02) {
-        // It follows the way and not the nose: also in a drift and in a jump.
+        // It follows the way and not the nose: also when it goes to the side.
         goes.lerp(last.sub(now).divideScalar(-by), ease(14, seconds)).normalize();
         uRun.value += by;
       }
@@ -231,22 +228,16 @@ export function createBurst() {
       uBurst.value.x += seconds;
       if (!isNew) uBurstAt.value.addScaledVector(goes, by * RIDES.with);
 
-      const isFlip = player.motion === "flip";
-      const top = player.flash;
-      if (isFlip && !wasFlip) {
-        // A third jump pushes the air down.
-        const feet = now.clone();
-        feet.y -= FEET;
-        begin(feet, new Vector3(0, 1, 0), size.waves * 1.25);
-      } else if (top > TOP.comes && !isTop) {
+      const top = player.rush;
+      if (top > TOP.comes && !isTop) {
         isTop = true;
         const ahead = ownEyes ? RIDES.inside : RIDES.ahead;
         begin(now.clone().addScaledVector(goes, ahead), goes, size.waves);
       }
       if (top < TOP.again) isTop = false;
-      wasFlip = isFlip;
 
-      const fast = clamp((player.speed - SPEED.run) / (SPEED.flash - SPEED.run), 0, 1) ** 1.5;
+      const fast =
+        clamp((player.speed - FLIES.ahead[0]) / (FLIES.ahead[2] - FLIES.ahead[0]), 0, 1) ** 1.5;
       const wanted = isNew ? 0 : fast;
       strong = mix(strong, wanted, ease(wanted > strong ? 5 : 7, seconds));
       hot = mix(hot, top, ease(6, seconds));

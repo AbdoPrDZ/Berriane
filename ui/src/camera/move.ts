@@ -219,8 +219,8 @@ export class Mover {
 
   /** Goes on for so many seconds. Says whether another picture is needed. `isLit`: the light of the town is worked out. */
   step(time: number, wish: Wish, isLit = true): boolean {
-    const { ahead, right, up, turn, tilt, faster, jump } = wish;
-    const asks = faster || jump || [ahead, right, up, turn, tilt].some((one) => one !== 0);
+    const { ahead, right, up, turn, tilt, faster } = wish;
+    const asks = faster || [ahead, right, up, turn, tilt].some((one) => one !== 0);
     if (asks) this.release();
     if (this.flight) {
       this.last = this.flight.step(time, isLit);
@@ -238,7 +238,7 @@ export class Mover {
           byHand: this.byHand,
         };
         this.looked = { turn: 0, tilt: 0, zoom: 0 };
-        const intent = { move: { x: right, y: ahead }, run: wish.fast, faster, jump };
+        const intent = { move: { x: right, y: ahead }, rise: up, run: wish.fast, faster };
         moves = this.visit!.step(time, intent, look, this.atOnce) || moves;
       } else {
         this.flying = flown(this.flying!, wish, this.paths!, time);
@@ -276,8 +276,8 @@ export class Mover {
   private view(): Pose {
     if (this.fixed) return this.fixed;
     if (this.mode === "walk" && this.visit) {
-      const { at, heading, tilt, wide } = this.visit.follow;
-      return { eye: [at.x, at.y, at.z], turn: turnOf(heading), tilt, lean: 0, wide };
+      const { at, heading, tilt, lean, wide } = this.visit.follow;
+      return { eye: [at.x, at.y, at.z], turn: turnOf(heading), tilt, lean, wide };
     }
     if (this.mode === "fly" && this.flying) return poseOfFlight(this.flying);
     return poseOf(this.orbit, WIDE, (x, z) => this.ground.at(x, z));

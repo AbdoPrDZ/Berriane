@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { isAdmin, secret, type Role } from "./account.ts";
-import type { Checked } from "./glb.ts";
+import { MODEL_LIMITS, type Checked } from "./glb.ts";
 
 export const KINDS = ["photos", "model"] as const;
 export type Kind = (typeof KINDS)[number];
@@ -15,6 +15,9 @@ export type Sort = (typeof SORTS)[number];
 export const PHOTO_LIMITS = { bytes: 6 * 1024 * 1024, points: 2560, count: 8 };
 /** The longest side of the small photograph for lists, in points. Sharp enough for a narrow screen with fine points. */
 export const SMALL_PHOTO = 480;
+
+/** Several buildings in one contribution. They have to share walls, and one model has to hold them all. */
+export const BUILDINGS_LIMITS = { count: 6, long: MODEL_LIMITS.long };
 
 /** Text of several lines, without signs that cannot be seen or that turn its direction. */
 export const words = (most: number) =>
@@ -31,14 +34,23 @@ export const words = (most: number) =>
 /** The town lies within this many metres of the origin. */
 const metres = z.number().min(-4000).max(4000);
 
+const landmark = z
+  .string()
+  .regex(/^[a-z0-9-]{1,60}$/)
+  .nullable();
+const point = z.tuple([metres, metres]);
+
 export const sendContribution = z
   .strictObject({
     kind: z.enum(KINDS),
-    landmark: z
-      .string()
-      .regex(/^[a-z0-9-]{1,60}$/)
-      .nullable(),
-    at: z.tuple([metres, metres]).nullable(),
+    landmark,
+    /** For a model its origin. For several buildings the middle of them all. */
+    at: point.nullable(),
+    /** Every building, when there are several. Pages that were opened before this existed do not send it. */
+    buildings: z
+      .array(z.strictObject({ landmark, at: point }))
+      .max(BUILDINGS_LIMITS.count)
+      .default([]),
     words: words(2000),
     /** When a photograph was taken, in own words: "about 1980". */
     taken: words(60),
@@ -50,6 +62,19 @@ export const sendContribution = z
     website: z.string().max(200),
   })
   .refine(({ landmark, at }) => landmark !== null || at !== null, { path: ["at"] })
+  // The page looks at the walls, because only it knows the outlines. Here it is only sure that they stand close together.
+  .refine(
+    ({ landmark, at, buildings }) =>
+      buildings.length === 0 ||
+      (buildings.length > 1 &&
+        landmark === null &&
+        at !== null &&
+        new Set(buildings.map((one) => JSON.stringify(one))).size === buildings.length &&
+        buildings.every(({ at: [x, z] }) =>
+          [x - at[0], z - at[1]].every((off) => Math.abs(off) <= BUILDINGS_LIMITS.long / 2 + 1),
+        )),
+    { path: ["buildings"] },
+  )
   .refine(({ kind, files }) => kind === "photos" || files.length === 1, { path: ["files"] })
   .refine(({ files }) => new Set(files).size === files.length, { path: ["files"] });
 
@@ -94,12 +119,18 @@ export interface FileOf {
   bytes: number;
   about: { size: [number, number] } | Pick<Checked, "warnings" | "model">;
 }
+export interface Building {
+  landmark: string | null;
+  at: [number, number];
+}
 /** What the sender sees of their own. */
 export interface Contribution {
   id: string;
   kind: Kind;
   landmark: string | null;
   at: [number, number] | null;
+  /** Every building, when there are several that share walls. Otherwise empty. */
+  buildings: Building[];
   words: string;
   taken: string;
   credit: string;

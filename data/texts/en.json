@@ -7,7 +7,7 @@
     "fly": "Fly",
     "ownEyes": "Own eyes (V)",
     "keysOverview": "Drag to turn, scroll to come nearer. Click a building to read about it",
-    "keysWalk": "W A S D to walk, Shift to run (press again to go faster), Space to jump, up to three times",
+    "keysWalk": "W A S D to fly, Space for up and C for down, Shift to go faster (twice for the turbo)",
     "keysFly": "W A S D to fly, E and Q for up and down, Shift to go faster",
     "fingersOverview": "Drag to turn, two fingers to move, tap a building to read",
     "fingersWalk": "Left side: move. Right side: look around",
@@ -18,7 +18,8 @@
     "noWalls": "The walls of the town could not be loaded, so nobody can walk yet.",
     "tryAgain": "Try again",
     "faster": "Faster",
-    "jump": "Jump",
+    "up": "Up",
+    "down": "Down",
     "light": "Light",
     "golden": "Golden hour",
     "midday": "Midday",
@@ -232,7 +233,12 @@
     "noAccount": "You can send without an account, but then you cannot see what becomes of it.",
     "signFirst": "Sign in first",
     "place": "1. Which building?",
-    "placeNote": "Choose a landmark from the list, or point at any house on the map.",
+    "placeNote": "Choose a landmark from the list, or point at any house on the map. Buildings that share a wall can be sent together.",
+    "several": "Several buildings that share walls",
+    "severalNote": "Tap one building, then its neighbours. Those that can be added are light blue. Tap a chosen one again to take it out. Up to {n} buildings.",
+    "apart": "This building shares no wall with those you chose. Please choose one that touches them, or send it on its own.",
+    "many": "That is too much for one contribution: at most {n} buildings, together not longer than {m} m. Please send the others on their own.",
+    "together": "Buildings that share walls: {n}",
     "landmark": "Landmark",
     "fromList": "Choose from the list",
     "map": "Map of the town. The arrows move it, plus and minus change its size, and Enter chooses what is in the middle.",
@@ -332,6 +338,7 @@
     "legendHouse": "House",
     "legendGrove": "Palm grove",
     "legendChosen": "Your choice",
+    "legendNext": "Can be added",
     "oldTown": "Old town"
   },
   "site": {
@@ -855,7 +862,7 @@
       "text": [
         "The first visit begins with a short flight. Any key or a tap ends it.",
         "From above: drag to turn, and scroll or move two fingers to come nearer. Click a building to read about it.",
-        "On foot: choose “Walk”. Move with W A S D or the arrows, look around with the mouse, and hold Shift to run. On a telephone one thumb walks and the other looks around.",
+        "In the streets: choose “Walk” and fly a small drone. W A S D or the arrows move it, Space and C take it up and down, the mouse looks around, and Shift makes it faster. On a telephone one thumb flies and the other looks around.",
         "Under “Places” you can search for a landmark, and under “Light” choose the time of day."
       ]
     },

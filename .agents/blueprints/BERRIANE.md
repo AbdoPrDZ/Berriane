@@ -95,8 +95,8 @@ User decisions, 2026-12-24, given while the town is being built:
 
 26. **After one click the view follows the mouse**, without holding a button, as in Pr's Land. Escape gives the mouse back. Turning to the right
     turns the view to the right.
-27. **The visitor is a drone**, seen from behind: the one of the owner's Pr's Land, chosen on 2026-12-27 in place of its robot. The speeds, jumps and
-    effects stayed. It has its own folders, and the town does not depend on it.
+27. **The visitor is a drone**, seen from behind: the one of the owner's Pr's Land, chosen on 2026-12-27 in place of its robot. It has its own folders,
+    and the town does not depend on it. Since 2026-12-29 it also moves like the drones there, and no longer like a person who walks and jumps.
 
 Choices made while designing (changeable without asking):
 
@@ -325,8 +325,8 @@ The database is in English. What visitors read is in `data/texts/`, in three lan
 | `ui/src/world/landmarks/` | One module per landmark, chosen by its id |
 | `ui/src/world/signs/` | Boards: signs for lost places, direction boards, names on buildings |
 | `ui/src/lighting/` | Sun, sky, light of the surroundings, haze, presets, shadows |
-| `ui/src/player/` | How the visitor moves: speeds, jumps, slides, the camera behind them. Calculations, without React and Three.js |
-| `ui/src/world/visitor/` | The drone, made in code: its shape, how it hangs and leans in the air, and the light around it. Loaded when somebody walks |
+| `ui/src/player/` | How the drone of the visitor flies, and the camera behind it. Calculations, without React and Three.js |
+| `ui/src/world/visitor/` | The drone, made in code: its shape, its propellers, and the light around it. Loaded when somebody walks |
 | `ui/src/camera/` | Orbit, flight, keys, mouse and fingers, transitions, the opening flight |
 | `ui/src/store/` | What is open, the settings, the language, the way of moving |
 | `ui/src/ui/` | Panels, search, small map, settings, evidence view |
@@ -337,14 +337,16 @@ The database is in English. What visitors read is in `data/texts/`, in three lan
 
 - **Orbit** for the overview, **flight** with keys and mouse, **walking** with walls that cannot be crossed and a way back to the overview
   that always works.
-- **Walking** is seen from behind the visitor, or through their own eyes at 1.7 m (key V). Addresses that begin with `#walk=` open through
+- **Walking** is seen from behind the visitor, or through its own camera, which begins at 1.7 m (key V). Addresses that begin with `#walk=` open through
   the own eyes, because they are used to compare with photographs.
-- **The drone** hangs 1.18 m over the place where a visitor would have their feet (`flight.ts`). What it can pass is decided for those feet, not for its shape.
+- **The drone** begins 1.5 m over the street. Up to 9 m it keeps its height over the ground by itself, because Berriane stands on a hill. Higher up it stays level. It
+  goes from 0.55 to 62 m over the ground. It leans into its way, glides on, and comes back a little from a wall. It may pass wherever a person could, although its guards
+  are a little wider.
 - **On a touch screen only the street is seen while walking**, with one button that brings the bars back.
-- **Speeds are those of Pr's Land**: 6.2, 8.6, 21 and 30 metres a second. They are faster than people, because the town is large. Up to three jumps
-  follow each other.
-- **Walls block however high somebody jumps.** Nobody gets onto the houses, into courtyards or among graves: the old cemetery
-  is closed, and in the Ben Zeaker cemetery only the path and the ground without stones are open. Nobody looks into homes.
+- **Speeds are those of the drones of Pr's Land**: 9, 19 and 34 metres a second. Space goes up and C goes down.
+- **Walls and roofs stop the drone.** It can fly over houses, like the free flight, but houses are solid up to their roofs, so nobody gets into courtyards or looks into
+  homes. Graves are solid up to about 5 m over them, so nobody flies low over them or comes down among them. In the Ben Zeaker cemetery only the path and the ground
+  without stones are open.
 - **The mouse** turns the view after one click. The first Escape gives it back, the next one leads to the overview.
 - **The visitor throws a real shadow.** The town's shade is drawn once and kept, and only the points around the visitor are drawn each time.
 - **No sound**: Pr's Land has steps and wind, but sound is out of scope here.

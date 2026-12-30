@@ -36,6 +36,8 @@ Tables are brought up to date (`migrate`), then `ensureSuperAdmin` looks for a s
   both together. Its sentences are in English on purpose, because people give them back to the AI.
 - A model has the axes of the town, and its origin is `at` of its contribution: building it in means moving it there, onto the ground.
   The names of its materials begin with those of `world/materials/layers.ts`.
+- Several buildings in one contribution have to share walls: `shareWall` and `refusalOf` in `ui/src/data/spot.ts`. Then `buildings` holds each of them, `landmark` is empty, and `at`
+  is the middle of them all. For one building `buildings` is empty. The server knows no outlines, so it only checks number and distance.
 - `server/pack.ts` makes files small: photographs as WebP, one after the other, and models zipped. `/api/files/<id>/small` is the preview. The page sends models with
   `Content-Encoding: gzip`. `files.packed` is false for files of the first version, and the server packs those after it has started.
 - Files are given only to the team and the sender, never as a page. The server draws and runs nothing of them.

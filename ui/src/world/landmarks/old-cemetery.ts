@@ -56,6 +56,8 @@ const GRAVES: [x: number, z: number, long: number, wide: number, white: boolean]
   [-30.4, -256.9, 2.2, 0.8, false],
 ];
 const WALL = { high: 1.35, thick: 0.35 };
+/** Metres over its highest ground that stay free of drones. */
+const QUIET = 5;
 const GATE: Point = [-18.4, -255.6];
 
 export const oldCemetery: Make = (ground, sites) => {
@@ -206,6 +208,12 @@ export const oldCemetery: Make = (ground, sites) => {
       }
     },
     barriers: [
+      // Nobody flies low over the graves, or comes down among them.
+      {
+        ring: inset(inner, 0.4) ?? inner,
+        low: Math.min(...inner.map((p) => land(...p))) - 2,
+        high: Math.max(...inner.map((p) => land(...p))) + QUIET,
+      },
       box4(ROOM, footOf(ROOM) + 3),
       box4(ARCH, footOf(ARCH) + 3),
       box4(SOUTHERN, footOf(SOUTHERN) + 3),

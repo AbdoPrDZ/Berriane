@@ -9,6 +9,8 @@ import type { TownFiles } from "./known.ts";
 const SPANS = { least: 60, most: 3200, start: 700, chosen: 260 };
 /** Points around a landmark that still mean it, because a finger is not a needle. */
 const FINGER = 14;
+/** What could be added. */
+const NEXT = "#a9cbe0";
 
 interface Middle {
   x: number;
@@ -24,11 +26,15 @@ const kept = ({ x, z, span }: Middle): Middle => ({
 /** The town from above, with every house. Pointing at one chooses it. */
 export function PickMap({
   town,
-  spot,
+  spots,
+  next,
   onPick,
 }: {
   town: TownFiles;
-  spot: Spot | undefined;
+  /** What is chosen. */
+  spots: readonly Spot[];
+  /** What could be added to it. */
+  next: readonly Spot[];
   onPick: (spot: Spot) => void;
 }) {
   const {
@@ -46,6 +52,7 @@ export function PickMap({
 
   // What was chosen in the list comes into view.
   const [shown, setShown] = useState<Spot>();
+  const spot = spots.at(-1);
   if (spot && spot !== shown) {
     setShown(spot);
     const [x, z] = spot.at;
@@ -82,8 +89,8 @@ export function PickMap({
     };
   }, []);
   useEffect(() => {
-    if (size.wide) draw(page.current!, town, middle, spot, marked, names);
-  }, [town, middle, spot, size, marked, names]);
+    if (size.wide) draw(page.current!, town, middle, spots, next, marked, names);
+  }, [town, middle, spots, next, size, marked, names]);
 
   const grow = (by: number) => setMiddle((old) => kept({ ...old, span: old.span * by }));
   const pickAt = (p: Point) => onPick(spotAt(p, town, (FINGER * middle.span) / size.wide));
@@ -180,6 +187,7 @@ export function PickMap({
             ["#c69f6f", words.legendHouse],
             [COLOURS.grove, words.legendGrove],
             [COLOURS.chosen, words.legendChosen],
+            ...(next.length ? [[NEXT, words.legendNext] as const] : []),
           ] as const
         ).map(([colour, name]) => (
           <li key={name} className="flex items-center gap-1.5">
@@ -243,7 +251,7 @@ function namesOf(
 function write(
   to: CanvasRenderingContext2D,
   names: readonly Name[],
-  spot: Spot | undefined,
+  spots: readonly Spot[],
   onPage: (at: Point) => Point,
   { wide, high, span }: { wide: number; high: number; span: number },
 ) {
@@ -253,7 +261,7 @@ function write(
     [wide - 64, 0, wide, 112],
   ];
   const weight = (one: Name) =>
-    one.id !== undefined && one.id === spot?.landmark
+    one.id !== undefined && spots.some(({ landmark }) => landmark === one.id)
       ? 0
       : { area: 1, landmark: 2, street: 3 }[one.kind];
   to.textAlign = "center";
@@ -303,7 +311,8 @@ function draw(
   canvas: HTMLCanvasElement,
   { ground, streets, houses, landmarks }: TownFiles,
   { x, z, span }: Middle,
-  spot: Spot | undefined,
+  spots: readonly Spot[],
+  next: readonly Spot[],
   marked: boolean,
   names: readonly Name[],
 ) {
@@ -341,11 +350,21 @@ function draw(
     if (shows === "model") for (const ring of rings) trace(ring);
   to.fillStyle = "#a9603c";
   to.fill();
-  if (spot) {
-    to.beginPath();
-    for (const { ring } of spot.parts) trace(ring);
-    to.fillStyle = COLOURS.chosen;
-    to.fill();
+  to.beginPath();
+  for (const { parts } of next) for (const { ring } of parts) trace(ring);
+  to.fillStyle = NEXT;
+  to.fill();
+  to.lineWidth = 2 / scale;
+  to.strokeStyle = COLOURS.chosen;
+  to.stroke();
+  to.beginPath();
+  for (const { parts } of spots) for (const { ring } of parts) trace(ring);
+  to.fillStyle = COLOURS.chosen;
+  to.fill();
+  // The walls between them stay visible.
+  if (spots.length > 1) {
+    to.strokeStyle = "#fff";
+    to.stroke();
   }
 
   to.setTransform(sharp, 0, 0, sharp, 0, 0);
@@ -359,8 +378,8 @@ function draw(
     to.stroke();
   };
   for (const { at } of landmarks) if (at) dot([at[0], at[2]], false);
-  if (spot) dot(spot.at, true);
-  write(to, names, spot, ([px, pz]) => [(px - left) * scale, (pz - top) * scale], {
+  for (const { at } of spots) dot(at, true);
+  write(to, names, spots, ([px, pz]) => [(px - left) * scale, (pz - top) * scale], {
     wide,
     high,
     span,

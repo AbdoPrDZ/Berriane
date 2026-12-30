@@ -2,9 +2,9 @@ import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
 import type { Point } from "../../core/shapes.ts";
 import type { Contribution, FileOf } from "../../data/contribution.ts";
 import { givenFile } from "../../data/server.ts";
-import { spotAt, spotOfLandmark } from "../../data/spot.ts";
+import { spotAgain } from "../../data/spot.ts";
 import { useAllTexts } from "../../store/texts.ts";
-import { useLandmarks, usePlaceName, useTown } from "../contribute/known.ts";
+import { useGivenName, useLandmarks, usePlaceName, useTown } from "../contribute/known.ts";
 import { Measures, ringsOf, Sentences } from "../contribute/Model.tsx";
 import { Actions, Badge, Bone, Bones, Button, ButtonLink, Empty, Small } from "../kit/basics.tsx";
 import { Dialog } from "../kit/Dialog.tsx";
@@ -18,7 +18,7 @@ export function Sent() {
   const words = useAllTexts().contribute;
   const { asking } = useAccountWords();
   const { found, failed } = useAsked<{ contributions: Contribution[] }>("contributions/mine");
-  const placeName = usePlaceName(useLandmarks());
+  const givenName = useGivenName(useLandmarks());
   const start = <ButtonLink href={addressOf("contribute")}>{words.title}</ButtonLink>;
   if (!found) return failed ? <Trouble failed={failed} /> : <Bones label={asking} />;
   if (found.contributions.length === 0) return <Empty action={start}>{words.noneSent}</Empty>;
@@ -27,7 +27,7 @@ export function Sent() {
       <div className="mb-4">{start}</div>
       <div className="grid grid-cols-1 gap-4">
         {found.contributions.map((one) => (
-          <Given key={one.id} one={one} name={placeName(one.landmark, one.at)}>
+          <Given key={one.id} one={one} name={givenName(one)}>
             {one.status !== "rejected" && <Way status={one.status} />}
             {one.note && (
               <blockquote
@@ -79,7 +79,8 @@ export function Given({
 }) {
   const words = useAllTexts().contribute;
   const date = useDate();
-  const { status, kind, created, files } = one;
+  const { status, kind, created, files, buildings } = one;
+  const placeName = usePlaceName(useLandmarks());
   const [large, setLarge] = useState<number>();
   const photos = files.filter((file) => file.kind === "photo");
   const altOf = (i: number) =>
@@ -98,6 +99,15 @@ export function Given({
         {words[kind]} · {date(created)}
         {more}
       </Small>
+      {buildings.length > 0 && (
+        <ul className="buildings mt-3 list-disc ps-6">
+          {buildings.map(({ landmark, at }) => (
+            <li key={`${landmark} ${at.join()}`}>
+              <bdi>{placeName(landmark, at, true)}</bdi>
+            </li>
+          ))}
+        </ul>
+      )}
       {one.words && (
         <p className="mt-3 wrap-anywhere whitespace-pre-wrap" dir="auto">
           {one.words}
@@ -241,17 +251,15 @@ function GivenModel({ file, one, name }: { file: FileOf; one: Contribution; name
 
 const NONE: Point[][] = [];
 /** The town is only loaded for whoever wants to see a model. */
-function OnOutline({ file, one: { landmark, at } }: { file: Blob; one: Contribution }) {
+function OnOutline({ file, one: { landmark, at, buildings } }: { file: Blob; one: Contribution }) {
   const town = useTown();
   const rings = useMemo(() => {
     if (!town || !at) return NONE;
-    const known = town.landmarks.find(({ id }) => id === landmark);
-    const spot = known
-      ? spotOfLandmark(known, town.sites, town.ground)
-      : spotAt([at[0], at[1]], town, 0);
+    const all = buildings.length ? buildings : [{ landmark, at }];
     // The origin is the one it was made for, also when the outline of the town has changed since.
-    return spot ? ringsOf({ ...spot, at: [at[0], at[1]] }) : NONE;
-  }, [town, landmark, at]);
+    const parts = all.flatMap((each) => spotAgain(each, town)?.parts ?? []);
+    return ringsOf({ parts, at });
+  }, [town, landmark, at, buildings]);
   const wait = <Bone className="h-96" />;
   if (!town) return wait;
   return (
