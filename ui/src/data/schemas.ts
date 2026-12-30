@@ -102,6 +102,22 @@ export const corrections = z.strictObject({
 });
 export type Corrections = z.infer<typeof corrections>;
 
+/** `data/given.json`: models that people gave, each in the place of a house of the ksar. */
+const givenModel = z.strictObject({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  /** Where the origin of the model stands, inside the house. */
+  at: point,
+  /** Inside `data/given/`. */
+  file: text,
+  from: text,
+  levels: z.int().min(1).max(5),
+  /** Names of its small parts, which are only drawn from close by. */
+  near: z.array(text),
+  uncertain: text,
+});
+export type GivenModel = z.infer<typeof givenModel>;
+export const givenModels = z.strictObject({ about: text, models: z.array(givenModel) });
+
 /** `data/landmarks.json` */
 export const landmarkDatabase = z.strictObject({
   about: text,

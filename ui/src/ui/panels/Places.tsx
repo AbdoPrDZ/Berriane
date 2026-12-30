@@ -76,7 +76,7 @@ export function Places() {
 function BestViews() {
   const { ui, views: names } = useAllTexts();
   const { views, close } = usePage();
-  const canWalk = useView((view) => view.canWalk);
+  const canFly = useView((view) => view.canFly);
   if (!views) return null;
   const go = ({ above, stand }: Best) => {
     close();
@@ -102,7 +102,7 @@ function BestViews() {
         )}
         {views.best.map((one) => (
           <li key={one.id}>
-            <button type="button" disabled={!one.above && !canWalk} onClick={() => go(one)}>
+            <button type="button" disabled={!one.above && !canFly} onClick={() => go(one)}>
               {names[one.id]}
             </button>
           </li>

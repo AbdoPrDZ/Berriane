@@ -10,8 +10,8 @@ import type { Wish } from "./pose.ts";
 const LOOK = { mouse: 0.0024, drag: 0.005, touch: 0.007 };
 /** Some browsers tell of a jump of the mouse that never happened. No hand is so fast, in pixels. */
 const JUMP = 400;
-/** Pixels from the middle of the stick to a full walk, and to a run. */
-export const STICK = { least: 6, walk: 48, run: 78 };
+/** Pixels from the middle of the stick to the usual speed, and to a faster one. */
+export const STICK = { least: 6, full: 48, fast: 78 };
 /** The part of a touch screen, from the left, that is the stick. The rest looks around. */
 const STICK_SIDE = 0.45;
 /** The Escape that gives the mouse back is not a wish to leave, in milliseconds. */
@@ -126,7 +126,7 @@ export function createControls(
       const { left, width } = page.getBoundingClientRect();
       const stick =
         touch &&
-        mover.mode === "walk" &&
+        mover.mode === "fly" &&
         event.clientX - left < width * STICK_SIDE &&
         ![...fingers.values()].some((finger) => finger.stick);
       fingers.set(event.pointerId, { x: event.clientX, y: event.clientY, stick });
@@ -168,9 +168,9 @@ export function createControls(
         return;
       }
       const other = [...fingers].find(([id, one]) => id !== event.pointerId && !one.stick)?.[1];
-      if (other && mover.mode !== "walk") together(event, old, other);
+      if (other && mover.mode !== "fly") together(event, old, other);
       else if (
-        mover.mode !== "walk" &&
+        mover.mode !== "fly" &&
         event.pointerType === "mouse" &&
         (event.buttons & 6 || event.shiftKey)
       ) {
@@ -216,7 +216,7 @@ export function createControls(
         return;
       }
       if (isTyping(event)) return;
-      if (event.code === "KeyV" && mover.mode === "walk") {
+      if (event.code === "KeyV" && mover.mode === "fly") {
         if (!event.repeat) useView.getState().see(!mover.ownEyes);
         return;
       }
@@ -251,10 +251,10 @@ export function createControls(
       const { stick } = useView.getState();
       const push = stick ? Math.hypot(stick.dx, stick.dy) : 0;
       if (stick && push > STICK.least) {
-        const size = Math.min(1, push / STICK.walk) / push;
+        const size = Math.min(1, push / STICK.full) / push;
         wish.right = stick.dx * size;
         wish.ahead = -stick.dy * size;
-        wish.fast ||= push > STICK.run;
+        wish.fast ||= push > STICK.fast;
       }
       return wish;
     },
@@ -274,7 +274,7 @@ export function createControls(
       forget();
       if (mover.mode === "overview" && isLooking()) document.exitPointerLock();
       // Otherwise the button that was just pressed would keep the space bar for itself.
-      else if (mover.mode === "walk") page.focus({ preventScroll: true });
+      else if (mover.mode === "fly") page.focus({ preventScroll: true });
     },
     dispose() {
       listeners.abort();

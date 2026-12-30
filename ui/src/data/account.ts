@@ -70,6 +70,9 @@ export const findPeople = z.strictObject({
 });
 export const byId = z.strictObject({ id });
 
+/** The picture beside a name: a square with this many points on each side. Until it arrives it may have a few more bytes. */
+export const FACE = { points: 256, bytes: 512 * 1024 };
+
 /** How many accounts an administrator sees at a time. */
 export const PEOPLE_AT_ONCE = 50;
 
@@ -83,6 +86,8 @@ export interface Me {
   known: string;
   /** Whether everybody may see the name on the public pages. */
   public: boolean;
+  /** The id of the picture beside the name, if there is one. */
+  face: string | null;
 }
 /** What the page asks for first. Without `google` nobody can sign in that way. */
 export interface Session {

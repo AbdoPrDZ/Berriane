@@ -387,7 +387,7 @@ describe("the signs", () => {
 
 describe("the colours of what is known", () => {
   it("are told apart in every building", () => {
-    expect(PROOFS.map(proofNumber)).toEqual([1, 2, 3, 4, 5]);
+    expect(PROOFS.map(proofNumber)).toEqual([1, 2, 3, 4, 5, 6]);
     expect(proofNumber(undefined)).toBe(0);
     const looks = new Map(landmarks.map(({ id, look }) => [id, look]));
     for (const { id, shapes } of drawLandmarks(town, { looks })) {

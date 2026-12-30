@@ -48,7 +48,7 @@ export default function World({ onDrawn }: { onDrawn: () => void }) {
   const [failed, setFailed] = useState<Error>();
   const [drawn, setDrawn] = useState(false);
   const level = useSettings((settings) => settings.level);
-  const isSeen = useView(({ mode, ownEyes }) => mode === "walk" && !ownEyes);
+  const isSeen = useView(({ mode, ownEyes }) => mode === "fly" && !ownEyes);
   const [hasBody, setHasBody] = useState(false);
   if (isSeen && !hasBody) setHasBody(true);
 

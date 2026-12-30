@@ -7,6 +7,7 @@ const NAMES = {
   photographed: "evidencePhotographed",
   partly: "evidencePartly",
   plain: "evidencePlain",
+  given: "evidenceGiven",
   outline: "evidenceOutline",
   rule: "evidenceRule",
 } as const;

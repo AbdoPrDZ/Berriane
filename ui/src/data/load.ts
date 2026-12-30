@@ -23,6 +23,7 @@ export const FILES = {
   terrain: fileAddress("terrain.bin"),
   sites: fileAddress("sites.json"),
   buildings: fileAddress("buildings.bin"),
+  given: fileAddress("given.bin"),
   quarters: fileAddress("quarters.bin"),
   streets: fileAddress("streets.json"),
   plants: fileAddress("plants.bin"),

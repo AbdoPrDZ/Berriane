@@ -20,7 +20,7 @@ const LEVEL = { sure: 3, probable: 2, photographed: 3, partly: 2, unknown: 1 } a
 /** Everything that is known about a landmark, and what is not. */
 export function LandmarkPanel({ id }: { id: string }) {
   const facts = usePage((page) => page.facts);
-  const canWalk = useView((view) => view.canWalk);
+  const canFly = useView((view) => view.canFly);
   const language = useTexts((texts) => texts.language!);
   const texts = useAllTexts();
   const one = landmarkOf(facts, id);
@@ -53,8 +53,8 @@ export function LandmarkPanel({ id }: { id: string }) {
           </button>
         )}
         {one.before && (
-          <button type="button" disabled={!canWalk} onClick={() => goTo(id)}>
-            <Icon name="walk" />
+          <button type="button" disabled={!canFly} onClick={() => goTo(id)}>
+            <Icon name="fly" />
             {ui.standBefore}
           </button>
         )}

@@ -58,7 +58,7 @@ test("leads with the keyboard alone from the search to the door of the mosque", 
   const errors = await open(page);
   await page.keyboard.press("/");
   await expect(page.getByRole("searchbox")).toBeFocused();
-  // These letters would walk, fly and change the view elsewhere.
+  // These letters would fly and change the view elsewhere.
   await page.keyboard.type("wasdv i");
   await expect(page.getByRole("searchbox")).toHaveValue("wasdv i");
   await expect(page.locator("html[data-mode=overview]")).toBeAttached();
@@ -78,7 +78,7 @@ test("leads with the keyboard alone from the search to the door of the mosque", 
   await expect(before).toBeEnabled({ timeout: 20_000 });
   await before.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("html[data-mode=walk]")).toBeAttached();
+  await expect(page.locator("html[data-mode=fly]")).toBeAttached();
   const spot = () =>
     page.evaluate(() => (document.documentElement.dataset.at ?? "").split(" ").map(Number));
   await expect.poll(async () => (await spot()).length).toBe(3);
@@ -88,7 +88,7 @@ test("leads with the keyboard alone from the search to the door of the mosque", 
   // The first Escape closes the panel, and the next one leads back to the overview.
   await page.keyboard.press("Escape");
   await expect(page.locator(".panel")).toHaveCount(0);
-  await expect(page.locator("html[data-mode=walk]")).toBeAttached();
+  await expect(page.locator("html[data-mode=fly]")).toBeAttached();
   // Whoever stands before it can open the panel again.
   await expect(page.locator(".nearby")).toBeVisible();
   await page.keyboard.press("i");

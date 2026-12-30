@@ -5,13 +5,13 @@ import type { Orbit } from "../camera/orbit.ts";
 
 interface View {
   mode: Mode;
-  /** Whether it is known by now what stands in the way of somebody who walks or flies. */
-  canWalk: boolean;
+  /** Whether it is known by now what stands in the way of the drone. */
+  canFly: boolean;
   /** That could not be found out. `again` tries once more. */
   noWalls: boolean;
   /** The mouse belongs to the view: it turns without a button. */
   looks: boolean;
-  /** Somebody who walks sees through their own eyes. */
+  /** The visitor sees through the camera of the drone. */
   ownEyes: boolean;
   /** The opening flight is on. */
   opening: boolean;
@@ -41,7 +41,7 @@ interface View {
 
 export const useView = create<View>(() => ({
   mode: "overview",
-  canWalk: false,
+  canFly: false,
   noWalls: false,
   looks: false,
   ownEyes: false,

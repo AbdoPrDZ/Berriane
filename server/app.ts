@@ -13,6 +13,7 @@ import {
   changePerson,
   checkLink,
   findPeople,
+  FACE,
   isAdmin,
   googleSignIn,
   localSignIn,
@@ -41,10 +42,11 @@ import {
 import * as accounts from "./accounts.ts";
 import * as contributions from "./contributions.ts";
 import type { Database } from "./database.ts";
-import { hasRoom, readFile, takeFile, type Store } from "./files.ts";
+import { diskOf, hasRoom, readFile, takeFile, type Store } from "./files.ts";
 import type { GoogleReader } from "./google.ts";
+import { cleanJpeg } from "./jpeg.ts";
 import { Limit } from "./limit.ts";
-import { unzip } from "./pack.ts";
+import { packFace, unzip } from "./pack.ts";
 import { followLink } from "./position.ts";
 import * as everybody from "./public.ts";
 import { Refused } from "./refusal.ts";
@@ -130,7 +132,13 @@ export function buildApp({ sql, store, readGoogle, settings, logger = false }: P
 
   const sent = new Limit();
   /** In an hour, without and with an account. Somebody with one may send more: they are known. */
-  const MOST = { file: [40, 120], all: [10, 30], message: [5, 10], position: [30, 60] } as const;
+  const MOST = {
+    file: [40, 120],
+    all: [10, 30],
+    message: [5, 10],
+    position: [30, 60],
+    face: [0, 20],
+  } as const;
   const countSent = (request: FastifyRequest, me: Me | undefined, what: keyof typeof MOST) => {
     const [few, many] = MOST[what];
     if (me) sent.count(`${what} ${me.id}`, many);
@@ -216,6 +224,51 @@ export function buildApp({ sql, store, readGoogle, settings, logger = false }: P
     const { id } = await signedIn(request);
     await accounts.changeAccount(sql, id, id, { archived: true });
     return leave(reply).code(204).send();
+  });
+
+  app.post(
+    "/api/me/face",
+    {
+      bodyLimit: FACE.bytes,
+      // Before the picture is read.
+      onRequest: async (request) => {
+        countSent(request, await signedIn(request), "face");
+        if ((await diskOf(store)).isFull) throw new Refused("full");
+      },
+    },
+    async (request) => {
+      const { id } = await signedIn(request);
+      const photo = Buffer.isBuffer(request.body) && cleanJpeg(request.body);
+      if (!photo) throw new Refused("file");
+      const me = await accounts.changeFace(sql, id, await packFace(photo.bytes));
+      app.forget();
+      return { me };
+    },
+  );
+  app.delete("/api/me/face", async (request) => {
+    const { id } = await signedIn(request);
+    const me = await accounts.changeFace(sql, id, null);
+    app.forget();
+    return { me };
+  });
+  app.delete("/api/people/:id/face", async (request) => {
+    const me = await admin(request);
+    const person = await accounts.removeFace(sql, me.id, read(byId, request.params).id);
+    app.forget();
+    return { person };
+  });
+  app.get("/api/faces/:id", async (request, reply) => {
+    const me = await maybeSignedIn(request);
+    const picture = await everybody.readFace(sql, me, read(byId, request.params).id);
+    return (
+      reply
+        .type("image/webp")
+        .header("content-security-policy", "default-src 'none'; sandbox")
+        .header("x-content-type-options", "nosniff")
+        // Another picture gets another address. Only the own browser may keep it, and not for long, in case it is taken away.
+        .header("cache-control", "private, max-age=3600")
+        .send(picture)
+    );
   });
 
   app.get("/api/overview", async (request) => {

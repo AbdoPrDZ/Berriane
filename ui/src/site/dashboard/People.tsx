@@ -8,8 +8,19 @@ import {
   type Role,
 } from "../../data/account.ts";
 import { ask, type Failed } from "../../data/server.ts";
-import { Actions, Badge, Bones, Button, Empty, Field, Select, Small } from "../kit/basics.tsx";
+import {
+  Actions,
+  Badge,
+  Bones,
+  Button,
+  Card,
+  Empty,
+  Field,
+  Select,
+  Small,
+} from "../kit/basics.tsx";
 import { Dialog, isSure, useClose } from "../kit/Dialog.tsx";
+import { Face } from "../kit/Face.tsx";
 import {
   Form,
   read,
@@ -20,7 +31,6 @@ import {
   useTask,
 } from "../kit/tasks.tsx";
 import { tell } from "../kit/Toasts.tsx";
-import { Face } from "../pages/Home.tsx";
 import { whileLoading } from "../router.tsx";
 import { FreshLink } from "./Links.tsx";
 
@@ -117,7 +127,7 @@ function Row({ person, isMe, onOpen }: { person: Person; isMe: boolean; onOpen?:
   const date = useDate();
   const about = (
     <>
-      <Face name={person.name} />
+      <Face name={person.name} face={person.face} />
       <span className="min-w-0 grow">
         <b className="block truncate">
           <bdi>{person.name}</bdi> {isMe && <span className="text-soft">({words.you})</span>}
@@ -172,6 +182,24 @@ function Change({
       tell(words.saved);
       close();
     });
+  const face = person.face && (
+    <Card className="mb-4 flex flex-wrap items-center gap-4">
+      <Face name={person.name} face={person.face} className="size-20 text-3xl" />
+      <Button
+        look="quiet"
+        disabled={busy}
+        onClick={() =>
+          void run(async () => {
+            const answer = await ask<{ person: Person }>("DELETE", `people/${person.id}/face`);
+            onChange(answer.person);
+            tell(words.saved);
+          })
+        }
+      >
+        {words.faceRemove}
+      </Button>
+    </Card>
+  );
   const archive = async () => {
     const sure = await isSure({
       title: `${words.archive}: ${person.name}`,
@@ -184,6 +212,7 @@ function Change({
   if (person.archived)
     return (
       <>
+        {face}
         <p>{words.isArchived}</p>
         <Trouble failed={failed} />
         <Actions>
@@ -195,6 +224,7 @@ function Change({
     );
   return (
     <>
+      {face}
       <Form onSend={(form) => void change(read(form, "role"))}>
         <RoleField key={person.role} initial={person.role} by={me.role} />
         <Button type="submit" busy={busy}>

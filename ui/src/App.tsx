@@ -15,7 +15,7 @@ import { Opening } from "./ui/Opening.tsx";
 import { SidePanel } from "./ui/panels/SidePanel.tsx";
 import { ShowButtons } from "./ui/ShowButtons.tsx";
 import { Tools } from "./ui/Tools.tsx";
-import { TouchWalk } from "./ui/TouchWalk.tsx";
+import { TouchFly } from "./ui/TouchFly.tsx";
 import { TownMap } from "./ui/TownMap.tsx";
 import { hasWebGL2 } from "./ui/webgl.ts";
 
@@ -62,8 +62,8 @@ function Page({ ready }: { ready: boolean }) {
   const hasViews = usePage((page) => page.views !== undefined);
   const isOpening = useView((view) => view.opening);
   const [begun, setBegun] = useState(false);
-  // The left thumb walks where the map would be.
-  const hasThumb = useView((view) => view.touch && view.mode === "walk");
+  // The left thumb flies where the map would be.
+  const hasThumb = useView((view) => view.touch && view.mode === "fly");
   // The small screen belongs to the street, until somebody asks for the buttons.
   const [shown, setShown] = useState(false);
   const [failed, setFailed] = useState<Error>();
@@ -129,7 +129,7 @@ function Page({ ready }: { ready: boolean }) {
         <LightPicker className="lights" />
       </div>
       <Nearby />
-      <TouchWalk />
+      <TouchFly />
     </Uncovered>
   );
 }

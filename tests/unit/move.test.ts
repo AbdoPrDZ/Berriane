@@ -28,7 +28,7 @@ const keys = (mode: Mode, ...codes: string[]) => wishOf(new Set(codes), mode);
 describe("the ways of moving", () => {
   it("go from each one to each other one, and stand still in the end", () => {
     const mover = visitor();
-    for (const mode of ["walk", "fly", "overview", "fly", "walk", "overview"] as Mode[]) {
+    for (const mode of ["fly", "overview", "fly", "overview"] as Mode[]) {
       expect(mover.enter(mode), mode).toBe(true);
       expect(settle(mover), mode).toBeLessThan(6);
       expect(mover.mode).toBe(mode);
@@ -38,7 +38,7 @@ describe("the ways of moving", () => {
   it("change smoothly, and never lead through the ground", () => {
     const mover = visitor();
     settle(mover);
-    for (const mode of ["walk", "fly", "walk", "overview"] as Mode[]) {
+    for (const mode of ["fly", "overview", "fly", "overview"] as Mode[]) {
       mover.enter(mode);
       let [x, y, z] = mover.pose.eye;
       for (let i = 0; i < 150; i++) {
@@ -55,21 +55,21 @@ describe("the ways of moving", () => {
     const mover = visitor();
     mover.atOnce = true;
     mover.see(true);
-    mover.enter("walk");
+    mover.enter("fly");
     mover.step(1 / 60, NOTHING);
     const [x, y, z] = mover.pose.eye;
     expect(y).toBeCloseTo(paths.heightAt([x, z]) + EYE, 1);
   });
 
-  it("put a walker on a free street, wherever the visitor looks", () => {
+  it("put the drone over a free street, wherever the visitor looks", () => {
     const mover = visitor();
     for (let x = -300; x <= 400; x += 70)
       for (let z = -400; z <= 400; z += 80) {
         mover.show({ ...START, x, z });
         settle(mover);
-        if (!mover.enter("walk")) continue;
+        if (!mover.enter("fly")) continue;
         settle(mover);
-        const { at } = mover.walker!.player.view();
+        const { at } = mover.drone!.player.view();
         expect(paths.isFree([at.x, at.z]), `${at.x}, ${at.z}`).toBe(true);
         expect(at.y).toBeCloseTo(paths.heightAt([at.x, at.z]) + HOVER, 0);
         expect(Math.hypot(at.x - x, at.z - z)).toBeLessThan(260);
@@ -86,7 +86,7 @@ describe("the ways of moving", () => {
   });
 
   it("turn the view to the side of the hand, in every one of them", () => {
-    for (const mode of ["overview", "walk", "fly"] as Mode[]) {
+    for (const mode of ["overview", "fly"] as Mode[]) {
       const mover = visitor();
       mover.atOnce = true;
       mover.enter(mode);
@@ -105,7 +105,7 @@ describe("the ways of moving", () => {
 
   it("always lead back to the overview", () => {
     const mover = visitor();
-    for (const mode of ["walk", "fly"] as Mode[])
+    for (const mode of ["fly"] as Mode[])
       for (let seconds = 0; seconds < 4; seconds += 0.4) {
         // Also in the middle of a change, and while keys are pressed.
         mover.enter(mode);
@@ -124,7 +124,7 @@ describe("the ways of moving", () => {
     mover.pose.eye.forEach((v, i) => expect(v).toBeCloseTo(first.eye[i]!, 0));
   });
 
-  it("fly through no wall and no roof", () => {
+  it("fly through no wall and no roof, also at full speed", () => {
     const mover = visitor();
     for (let turn = 0; turn < 360; turn += 24) {
       mover.open(readAddress(`#eye=60,580,-60,${turn},55,50`)!);
@@ -137,20 +137,21 @@ describe("the ways of moving", () => {
     }
   });
 
-  it("read a place to walk from in the address", () => {
+  it("read a place to fly from in the address, also in an old one", () => {
+    expect(readAddress("#walk=-60,-75,100,5")).toEqual(readAddress("#fly=-60,-75,100,5"));
     const mover = visitor();
-    mover.open(readAddress("#walk=-60,-75,100,5")!);
+    mover.open(readAddress("#fly=-60,-75,100,5")!);
     const { eye, turn, tilt } = mover.pose;
-    expect(mover.mode).toBe("walk");
+    expect(mover.mode).toBe("fly");
     expect(eye[0]).toBeCloseTo(-60);
     expect(eye[2]).toBeCloseTo(-75);
     expect(turn).toBeCloseTo((100 * Math.PI) / 180);
     expect(tilt).toBeCloseTo((5 * Math.PI) / 180);
   });
 
-  it("wait with walking until the walls are known", () => {
+  it("wait with flying until the walls are known", () => {
     const mover = new Mover(ground);
-    expect(mover.enter("walk")).toBe(false);
+    expect(mover.enter("fly")).toBe(false);
     expect(mover.mode).toBe("overview");
   });
 });

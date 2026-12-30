@@ -3,6 +3,7 @@
 import { FRAMES, makeCover, makeKinds, type CoverInput } from "../core/cover.ts";
 import { Ground } from "../core/ground.ts";
 import { roofsOf } from "../core/horizon.ts";
+import { readGiven } from "../core/given.ts";
 import { readHouses, readQuarters, type Quarter } from "../core/houses.ts";
 import { readGrove } from "../core/plants.ts";
 import type { Sites } from "../core/sites.ts";
@@ -29,6 +30,7 @@ export interface Files {
   terrain: string;
   sites: string;
   buildings: string;
+  given: string;
   quarters: string;
   streets: string;
   plants: string;
@@ -51,14 +53,15 @@ function once<T>(load: (files: Files) => Promise<T>) {
 }
 
 /** The town as every job here needs it. */
-const town = once<Town>(async ({ terrain, sites, buildings, plants }) => {
-  const [ground, all, houses, grove] = await Promise.all([
+const town = once<Town>(async ({ terrain, sites, buildings, given, plants }) => {
+  const [ground, all, houses, shapes, grove] = await Promise.all([
     loadBytes(terrain),
     json<Sites>(sites),
     loadBytes(buildings),
+    loadBytes(given),
     loadBytes(plants),
   ]);
-  return townOf(Ground.from(ground), all, readHouses(houses), readGrove(grove));
+  return townOf(Ground.from(ground), all, readHouses(houses), readGrove(grove), readGiven(shapes));
 });
 /** The houses outside the ksar. */
 const quarters = once<Quarter[]>(async (files) => readQuarters(await loadBytes(files.quarters)));

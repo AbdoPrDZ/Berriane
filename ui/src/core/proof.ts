@@ -1,6 +1,6 @@
 // Where the shape of a building comes from. The evidence view colours the town with it.
 
-export const PROOFS = ["photographed", "partly", "plain", "outline", "rule"] as const;
+export const PROOFS = ["photographed", "partly", "plain", "given", "outline", "rule"] as const;
 export type Proof = (typeof PROOFS)[number];
 
 /** As on the screen. Blue to yellow also differs for people who see few colours. */
@@ -8,6 +8,7 @@ export const PROOF_COLOURS: Record<Proof, string> = {
   photographed: "#1f5f8b",
   partly: "#35a79c",
   plain: "#d1495b",
+  given: "#8a63b8",
   outline: "#e8dcc4",
   rule: "#e3a72f",
 };

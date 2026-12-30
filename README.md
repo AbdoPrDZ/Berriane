@@ -26,7 +26,7 @@ gives `ui/index.html` for every address it does not know, like `docker/nginx.con
 `node scripts/zarbiya.ts` weaves the pattern behind the pages.
 
 The first visit begins with a flight over the town. Any key ends it, and "Places" plays it again. An address can name a view, for example
-`#orbit=70,-137,135,13,60` (place, direction, tilt and distance) or `#walk=-85,-76,97,-3`, and a light: `?light=sunset`.
+`#orbit=70,-137,135,13,60` (place, direction, tilt and distance) or `#fly=-85,-76,97,-3`, and a light: `?light=sunset`.
 
 ## Work on the accounts
 
@@ -122,16 +122,16 @@ Copy `backups/` to another computer from time to time. It holds personal data, s
 
 ## Move around
 
-| Keys                  | Does                                                                        |
-| --------------------- | --------------------------------------------------------------------------- |
-| Drag, scroll          | Overview: turn, come nearer                                                 |
-| Click the picture     | Walking and flying: the view follows the mouse. Escape gives the mouse back |
-| W A S D or the arrows | Fly, with the drone in the streets or freely                                |
-| Shift                 | Hold it to go faster. With the drone, press it twice for the turbo (34 m/s) |
-| Space and C           | Up and down, also E and Q                                                   |
-| V, scroll             | Through the camera of the drone or from behind; how far behind              |
-| Escape                | Back to the overview                                                        |
-| / and I               | Search; read about the landmark that is near                                |
+| Keys                  | Does                                                            |
+| --------------------- | --------------------------------------------------------------- |
+| Drag, scroll          | Overview: turn, come nearer                                     |
+| Click the picture     | Flying: the view follows the mouse. Escape gives the mouse back |
+| W A S D or the arrows | Fly with the drone                                              |
+| Shift                 | Hold it to go faster. Press it twice for the turbo (34 m/s)     |
+| Space and C           | Up and down, also E and Q                                       |
+| V, scroll             | Through the camera of the drone or from behind; how far behind  |
+| Escape                | Back to the overview                                            |
+| / and I               | Search; read about the landmark that is near                    |
 
 ## Check it
 
@@ -143,6 +143,7 @@ Copy `backups/` to another computer from time to time. It holds personal data, s
 | `npm run test:e2e`                          | Tests of the finished page in a real browser. Needs a build, and once `npx playwright install chromium`   |
 | `npm run test:firefox`                      | The same in Firefox. Needs once `npx playwright install firefox`                                          |
 | `npm run geo`                               | Makes the ground and the streets from the collected maps. Needs `assets/download/`                        |
+| `npm run given`                             | Brings the models that people gave (`data/given.json`) into the town. Needs no downloads                  |
 | `npm run facts`                             | Makes only the landmarks and texts of the page from `data/`. Needs no downloads                           |
 | `npm run assets`                            | Makes the pictures of the surfaces, the photographs and the letters. Needs `assets/download/`             |
 | `npm run photos`                            | Finds the camera of the photographs in `data/photos.json` and measures with them                          |
@@ -171,7 +172,7 @@ the graphics card
 
 Most changes need no download. Names, texts, history and confidence of a landmark: change `data/`, then `npm run facts`. The shape of a
 landmark or the look of houses: change the code, and the page shows it at once. Streets, plots, the grove, or the ground a landmark
-stands on: change `data/`, then `npm run geo`.
+stands on: change `data/`, then `npm run geo`. A model that somebody gave: `data/given/`, then `npm run given`.
 
 `npm run geo` needs four files in `assets/download/`:
 
@@ -201,6 +202,25 @@ After a change in `assets/download/` or its `INDEX.md`, run `npm run check:sourc
 ## Changelog
 
 Newest first. A note says what to do before a new version runs on a server.
+
+### 2026-12-30, second version
+
+- People can add a picture of themselves under "My account". It stands beside their name. They and the administrators see it, and everybody does when the
+  name is shown on the home page. Administrators can remove a picture under "People".
+- There are two ways to move: "Overview" and "Fly". "Fly" is the drone. The old "Walk" button and the free camera are gone. Links with `#walk=` still work.
+- The first building that somebody gave stands in the town: the house with the painted shops at x -123.7, z 93. "How sure?" shows it in a colour of its own,
+  because nobody has compared it with photographs yet.
+
+**Migration note:** `server/migrations/008-faces.sql` adds the table `faces` and the column `face` to the table `people`. The server runs it by
+itself at its next start, once. The pictures are in the database, so the daily copy holds them. Nothing new has to be set in `.env.docker`.
+nginx in Docker lets the pictures through, and the given building is a file of the page, so `web` has to be built anew, too. The commands do both.
+Whoever comes from a version before 007 gets both migrations at once. Make a copy of the database first:
+
+```sh
+docker compose --env-file .env.docker exec -T postgres pg_dump -U berriane -d berriane --format=custom > backups/before-008.dump
+git pull
+docker compose --env-file .env.docker up -d --build
+```
 
 ### 2026-12-30
 

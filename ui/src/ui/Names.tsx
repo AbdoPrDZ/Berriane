@@ -34,7 +34,7 @@ export function Names() {
   const { facts, panel } = usePage();
   const wanted = useSettings((settings) => settings.names);
   // Somebody in the streets would see the names through the walls.
-  const isOutside = useView((view) => view.mode !== "walk");
+  const isOutside = useView((view) => view.mode !== "fly");
   const chosen = chosenIn(panel);
   if (!facts || !isOutside) return null;
   return (

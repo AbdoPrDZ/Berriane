@@ -26,19 +26,19 @@ const ROUTE = {
   "from the east": "#orbit=120,-40,260,9,520",
   "low over the ksar": "#orbit=60,-120,20,20,140",
   "from high above": "#orbit=0,300,350,55,2600",
-  "walking in the market street": "#walk=-29,-8,0,0",
-  "walking over the square": "#walk=-72,-77,97,0",
-  "the main road": "#walk=-227,383,133,0",
+  "in the market street": "#fly=-29,-8,0,0",
+  "over the square": "#fly=-72,-77,97,0",
+  "the main road": "#fly=-227,383,133,0",
   // Nowhere else do so many houses with fronts stand around a visitor.
-  "the densest new quarter": "#walk=-383,485,150,0",
+  "the densest new quarter": "#fly=-383,485,150,0",
 };
 /** At these stops the visitor is seen from behind, with their body and its shadow. */
-const BEHIND = { "behind the visitor, main road": "#walk=-227,383,133,1" };
+const BEHIND = { "behind the visitor, main road": "#fly=-227,383,133,1" };
 
 /** At these stops a panel is open as well. The map and the names are there at every stop. */
 const READING = {
   "reading, over the ksar": "#orbit=60,-120,20,20,141",
-  "reading, in the souk": "#walk=-72,-77,97,1",
+  "reading, in the souk": "#fly=-72,-77,97,1",
 };
 
 /** Quality level "base" of the blueprint, for integrated graphics. */

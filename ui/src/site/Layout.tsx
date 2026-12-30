@@ -8,6 +8,7 @@ import { useAllTexts, useWords } from "../store/texts.ts";
 import { Icon } from "../ui/icons.tsx";
 import { Bone, Button, ButtonLink, Card, classes } from "./kit/basics.tsx";
 import { Dialog, isSure, Questions, useClose } from "./kit/Dialog.tsx";
+import { Face } from "./kit/Face.tsx";
 import { Logo } from "./kit/Logo.tsx";
 import { useTask } from "./kit/tasks.tsx";
 import { tell, Toasts } from "./kit/Toasts.tsx";
@@ -273,7 +274,14 @@ function Me() {
   if (page !== "dashboard")
     return (
       <ButtonLink look="light" href={addressOf("dashboard")} className={SMALL}>
-        <Sign icon="account">{words.dashboard}</Sign>
+        {me.face ? (
+          <>
+            <Face name={me.name} face={me.face} className="size-7 text-base" />
+            <span className="max-sm:sr-only">{words.dashboard}</span>
+          </>
+        ) : (
+          <Sign icon="account">{words.dashboard}</Sign>
+        )}
       </ButtonLink>
     );
   return (

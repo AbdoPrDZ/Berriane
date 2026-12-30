@@ -143,6 +143,8 @@ used.
 
 `sessions`: hash of the secret, person, until when it works.
 
+`faces`: the picture beside a name, a small square. `people.face` names it. Another picture gets another id, and the old one is deleted.
+
 `events`: what administrators did: who, what, to whom, when. Holds ids, no names or addresses.
 
 Links and sessions are kept only as hashes, so nobody can sign in with a stolen copy of the database. The picture of the Google account and
@@ -165,6 +167,9 @@ What is for `admin` is for `super-admin` too.
 | `POST /api/me/archive` | Account | Archives the own account |
 | `GET /api/overview` | `admin` | Counts accounts and open links, and tells the last 15 events |
 | `GET /api/people` | `admin` | Finds accounts, 50 at a time |
+| `POST /api/me/face`, `DELETE /api/me/face` | Signed in | Another picture beside the name, or none |
+| `GET /api/faces/:id` | Its owner, `admin`, and everybody if the person is named on the home page | The picture |
+| `DELETE /api/people/:id/face` | `admin` | Takes away a picture that should not be there |
 | `PATCH /api/people/:id` | `admin` | Changes the role, archives, or brings back |
 | `GET`, `POST /api/links`, `DELETE /api/links/:id` | `admin` | Lists open links, makes one, or takes it back |
 

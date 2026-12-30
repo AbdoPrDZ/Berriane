@@ -1,4 +1,4 @@
-import type { Refusal } from "./account.ts";
+import type { Me, Refusal } from "./account.ts";
 import { fromRoot } from "./root.ts";
 
 /** What can go wrong: what the server says, or that it, or the window of Google, did not come. */
@@ -26,16 +26,15 @@ async function zipped(file: Blob): Promise<Blob | undefined> {
 }
 
 /** Sends one file. A slow line may need minutes for it. */
-export async function give(kind: "photo" | "model", file: Blob): Promise<string> {
-  const small = kind === "model" ? await zipped(file) : undefined;
-  const answer = await fetch(addressOf(`files/${kind}`), {
+async function send<Answer>(path: string, body: Blob, isZipped = false): Promise<Answer> {
+  const answer = await fetch(addressOf(path), {
     method: "POST",
     signal: AbortSignal.timeout(5 * 60_000),
     headers: {
       "content-type": "application/octet-stream",
-      ...(small && { "content-encoding": "gzip" }),
+      ...(isZipped && { "content-encoding": "gzip" }),
     },
-    body: small ?? file,
+    body,
   }).catch(() => {
     throw new Failed("offline");
   });
@@ -43,10 +42,19 @@ export async function give(kind: "photo" | "model", file: Blob): Promise<string>
   if (answer.status === 413) throw new Failed("large");
   const said = (await answer.json().catch(() => {
     throw new Failed("offline");
-  })) as { secret: string } & Partial<Refusal>;
+  })) as Answer & Partial<Refusal>;
   if (!answer.ok) throw new Failed(said.error ?? "offline", said.seconds);
-  return said.secret;
+  return said;
 }
+export async function give(kind: "photo" | "model", file: Blob): Promise<string> {
+  const small = kind === "model" ? await zipped(file) : undefined;
+  const { secret } = await send<{ secret: string }>(`files/${kind}`, small ?? file, !!small);
+  return secret;
+}
+
+/** The own picture beside the name. */
+export const giveFace = (file: Blob) => send<{ me: Me }>("me/face", file);
+export const faceAddress = (id: string) => addressOf(`faces/${id}`).href;
 
 /** Where a file of a contribution can be loaded, by those who may see it. Photographs also have a small one for lists. */
 export const givenFile = (id: string, size: "whole" | "small" = "whole") =>

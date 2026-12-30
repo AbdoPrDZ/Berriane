@@ -1,4 +1,4 @@
-// Where somebody begins to walk.
+// Where the drone begins to fly.
 
 import type { Point } from "../core/shapes.ts";
 import { distance, pointsOn } from "../core/shapes.ts";

@@ -45,6 +45,7 @@ describe("server and database", () => {
       "005-packed-files.sql",
       "006-server.sql",
       "007-buildings.sql",
+      "008-faces.sql",
     ]);
     expect(await migrate(sql)).toEqual([]);
     await end();
@@ -353,6 +354,7 @@ describe("people and roles", () => {
       ["GET", "/overview"],
       ["GET", "/people"],
       ["PATCH", `/people/${target.id}`, { role: "admin" }],
+      ["DELETE", `/people/${target.id}/face`],
       ["GET", "/links"],
       ["POST", "/links", { kind: "invitation", name: "Friend", role: "admin" }],
       ["DELETE", `/links/${target.id}`],

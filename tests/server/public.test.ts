@@ -81,8 +81,8 @@ test("the numbers count, and only those are named who want to be", async () => {
     built: 0,
   });
   expect(found.people).toEqual([
-    { name: "Aïcha", role: "contributor", accepted: 1 },
-    { name: "open.developer", role: "developer", accepted: 0 },
+    { name: "Aïcha", role: "contributor", accepted: 1, face: null },
+    { name: "open.developer", role: "developer", accepted: 0, face: null },
   ]);
 
   await town.call("PATCH", "/me", { as: giver.session, body: { public: false } });

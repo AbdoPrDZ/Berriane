@@ -4,22 +4,18 @@ import { useTexts, useWords, type Texts } from "../store/texts.ts";
 import { useView } from "../store/view.ts";
 import { Icon } from "./icons.tsx";
 
-const MODES: Mode[] = ["overview", "walk", "fly"];
+const MODES: Mode[] = ["overview", "fly"];
 type Word = keyof Texts["ui"];
-const KEYS = { overview: "keysOverview", walk: "keysWalk", fly: "keysFly" } satisfies Record<
-  Mode,
-  Word
->;
+const KEYS = { overview: "keysOverview", fly: "keysFly" } satisfies Record<Mode, Word>;
 const FINGERS = {
   overview: "fingersOverview",
-  walk: "fingersWalk",
   fly: "fingersFly",
 } satisfies Record<Mode, Word>;
 
-/** The three ways to move through the town. */
+/** The two ways to move through the town. */
 export function ModePicker() {
   const words = useWords();
-  const { mode, canWalk, noWalls, again, enter, looks, ownEyes, see, touch } = useView();
+  const { mode, canFly, noWalls, again, enter, looks, ownEyes, see, touch } = useView();
   /** On a telephone the words about moving go away by themselves, and do not come back. */
   const [read, setRead] = useState<Mode[]>([]);
   const mouse =
@@ -32,14 +28,14 @@ export function ModePicker() {
             key={one}
             type="button"
             aria-pressed={one === mode}
-            disabled={!canWalk && one !== "overview"}
+            disabled={!canFly && one !== "overview"}
             onClick={() => enter(one)}
           >
             <Icon name={one} />
             <span>{words[one]}</span>
           </button>
         ))}
-        {mode === "walk" && (
+        {mode === "fly" && (
           <button
             type="button"
             className="eyes"
@@ -62,10 +58,10 @@ export function ModePicker() {
       ) : read.includes(mode) ? null : (
         <p
           className="hint"
-          key={mode + String(canWalk) + String(useTexts.getState().language)}
+          key={mode + String(canFly) + String(useTexts.getState().language)}
           onAnimationEnd={() => setRead([...read, mode])}
         >
-          {canWalk ? words[(touch ? FINGERS : KEYS)[mode]] + mouse : words.walkSoon}
+          {canFly ? words[(touch ? FINGERS : KEYS)[mode]] + mouse : words.flySoon}
         </p>
       )}
     </div>

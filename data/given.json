@@ -1,0 +1,23 @@
+{
+  "about": "Models that people gave and an administrator accepted. Each replaces the drawn house that stands at its place. After a change here run: node scripts/given.ts",
+  "models": [
+    {
+      "id": "painted-shops",
+      "at": [-123.7, 93],
+      "file": "painted-shops.glb",
+      "from": "Given on the page Contribute, file 0dcc36ae-896e-419b-82f5-0008a50f1ce7",
+      "levels": 3,
+      "near": [
+        "wall-paintings",
+        "ksar-picture",
+        "flower-pots",
+        "meter-boxes",
+        "vents",
+        "vent-cage",
+        "pipes",
+        "sign-board"
+      ],
+      "uncertain": "Its look and its height are those of the model. Nobody of the project has compared them with photographs yet."
+    }
+  ]
+}

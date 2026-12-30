@@ -21,8 +21,19 @@ export interface Tile {
   reach: number;
 }
 
-export const drawTile = ({ houses, designs, ground }: Town, key: string, detail: Detail): Solid =>
-  drawHouses(tilesOf(houses).get(key) ?? [], houses, designs, (x, z) => ground.at(x, z), detail);
+export const drawTile = (
+  { houses, designs, ground, given }: Town,
+  key: string,
+  detail: Detail,
+): Solid =>
+  drawHouses(
+    tilesOf(houses).get(key) ?? [],
+    houses,
+    designs,
+    (x, z) => ground.at(x, z),
+    detail,
+    given,
+  );
 
 export const drawKsar = (town: Town): Tile[] =>
   [...tilesOf(town.houses)].map(([key, which]) => {

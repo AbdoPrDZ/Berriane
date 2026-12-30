@@ -9,7 +9,7 @@ import { Walls } from "../core/walls.ts";
 import { inBackground } from "../data/background.ts";
 import { FILES } from "../data/load.ts";
 import type { StreetFile } from "../data/schemas.ts";
-import { walker, type Visit } from "../player/visit.ts";
+import { drone, type Visit } from "../player/visit.ts";
 import { usePage } from "../store/page.ts";
 import { select } from "../store/select.ts";
 import { isCalm, onCalm, useSettings } from "../store/settings.ts";
@@ -77,19 +77,19 @@ export function Rig({ ground, streets }: { ground: Ground; streets: StreetFile }
       isThere: (right, up) => under(right, up) !== undefined,
     });
     controls.current = hands;
-    /** A place to walk from, asked for before the walls are known. */
+    /** A place to fly from, asked for before the walls are known. */
     let later: Asked | undefined;
     let gone = false;
     const tell = () => {
-      const { mode, canWalk, ownEyes } = mover;
+      const { mode, canFly, ownEyes } = mover;
       if (mode !== useView.getState().mode) hands.changed();
-      useView.setState({ mode, canWalk, ownEyes });
+      useView.setState({ mode, canFly, ownEyes });
       document.documentElement.dataset.mode = mode;
       redraw();
     };
     const look = () => {
       const asked = readAddress(location.hash);
-      later = asked && "walk" in asked && !mover.canWalk ? asked : undefined;
+      later = asked && "fly" in asked && !mover.canFly ? asked : undefined;
       if (asked && !later) mover.open(asked);
       tell();
     };
@@ -123,7 +123,7 @@ export function Rig({ ground, streets }: { ground: Ground; streets: StreetFile }
         tell();
       },
       stand: ([x, z, turn, tilt]) => {
-        mover.walkAt([x, z], turn, tilt);
+        mover.flyAt([x, z], turn, tilt);
         tell();
       },
       press: hands.press,
@@ -157,7 +157,7 @@ export function Rig({ ground, streets }: { ground: Ground; streets: StreetFile }
       away.abort();
       forget();
       hands.dispose();
-      walker.now = undefined;
+      drone.now = undefined;
     };
   }, [mover, ground, streets, page, redraw]);
 
@@ -166,22 +166,22 @@ export function Rig({ ground, streets }: { ground: Ground; streets: StreetFile }
     if (mover.step(Math.min(time, 0.05), controls.current?.read() ?? NOTHING, progress.isLit))
       redraw();
     tellOpening(mover.opening, names.current);
-    walker.now = mover.walker;
-    const here = walker.now?.player.view().at;
+    drone.now = mover.drone;
+    const here = drone.now?.player.view().at;
     moved({
       x: here?.x ?? mover.pose.eye[0],
       z: here?.z ?? mover.pose.eye[2],
       turn: mover.pose.turn,
       middle: mover.middle,
     });
-    if (walker.now) tellWhere(walker.now);
+    if (drone.now) tellWhere(drone.now);
     const { eye, turn, tilt, lean, wide } = mover.pose;
     const [x, y, z] = eye;
     camera.position.set(x, y, z);
     camera.rotation.set(-tilt, -turn, -lean, "YXZ");
     camera.fov = wide;
     // The drone is always near, also high over the town.
-    const most = walker.now ? 0.6 : 6;
+    const most = drone.now ? 0.6 : 6;
     camera.near = Math.min(most, Math.max(0.15, (y - ground.at(x, z)) * 0.06));
     camera.far = 24_000;
     camera.updateProjectionMatrix();

@@ -1,7 +1,7 @@
 // What everybody may see: numbers, how the server is, and the names of those who want to be seen. And the messages that people write to the project.
 
 import type { z } from "zod";
-import type { Role } from "../ui/src/data/account.ts";
+import { isAdmin, type Me } from "../ui/src/data/account.ts";
 import {
   MESSAGES_AT_ONCE,
   type changeServer,
@@ -42,6 +42,24 @@ export async function payServer(
   });
 }
 
+/**
+ * Who is named on the home page. Somebody without a task and without an accepted contribution could write anything into their name, or
+ * show any picture, so nobody would check it.
+ */
+const isNamed = (sql: Database) => sql`people.public and people.archived_at is null
+  and (people.role <> 'contributor' or exists (select 1 from contributions
+    where contributions.person = people.id and contributions.status in ('accepted', 'built')))`;
+
+/** The picture beside a name, for its owner, administrators, and everybody else if the person is named on the home page. */
+export async function readFace(sql: Database, me: Me | undefined, id: string): Promise<Buffer> {
+  const [row] = await sql<{ picture: Buffer }[]>`
+    select faces.picture from faces join people on people.face = faces.id
+    where faces.id = ${id} and (people.id = ${me?.id ?? null}::uuid
+      or ${me !== undefined && isAdmin(me.role)} or (${isNamed(sql)}))`;
+  if (!row) throw new Refused("missing");
+  return row.picture;
+}
+
 export async function publicNumbers(sql: Database, store: Store): Promise<PublicNumbers> {
   const [[numbers], people, server] = await Promise.all([
     sql<Omit<PublicNumbers, "people" | "server">[]>`select
@@ -51,12 +69,10 @@ export async function publicNumbers(sql: Database, store: Store): Promise<Public
       (select count(*)::int from people where role = 'developer' and archived_at is null) as developers,
       (select count(*)::int from contributions where status <> 'rejected') as received,
       (select count(*)::int from contributions where status = 'built') as built`,
-    // Somebody without a task and without an accepted contribution could write anything into their name, so nobody would check it.
-    sql<{ name: string; role: Role; accepted: number }[]>`
-      select people.name, people.role, count(contributions.id)::int as accepted from people
+    sql<PublicNumbers["people"]>`
+      select people.name, people.role, people.face, count(contributions.id)::int as accepted from people
       left join contributions on contributions.person = people.id and contributions.status in ('accepted', 'built')
-      where people.public and people.archived_at is null group by people.id
-      having people.role <> 'contributor' or count(contributions.id) > 0
+      where ${isNamed(sql)} group by people.id
       order by count(contributions.id) desc, people.created_at limit 500`,
     serverState(sql, store),
   ]);

@@ -8,6 +8,7 @@ import { Building, Choosing, Giving } from "../home/Drawings.tsx";
 import { Flight } from "../home/Flight.tsx";
 import { Lit, Rolled, useScrolled, useSeen, Words } from "../home/motion.tsx";
 import { Actions, Bone, ButtonLink, Card, classes, Small, TextLink } from "../kit/basics.tsx";
+import { Face } from "../kit/Face.tsx";
 import { ServerNow } from "../kit/ServerNow.tsx";
 import { addressOf } from "../router.tsx";
 
@@ -168,7 +169,7 @@ function Helpers({ people }: { people: PublicNumbers["people"] }) {
       </h2>
       <p className="mb-10 max-w-2xl text-lg">{site.peopleNote}</p>
       <ul className="helpers grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {people.map(({ name, role, accepted }, i) => (
+        {people.map(({ name, role, accepted, face }, i) => (
           <li
             key={i}
             style={{ transitionDelay: seen ? `${(i % 12) * 60}ms` : "0ms" }}
@@ -177,7 +178,7 @@ function Helpers({ people }: { people: PublicNumbers["people"] }) {
               !seen && "translate-y-12 scale-90 opacity-30",
             )}
           >
-            <Face name={name} />
+            <Face name={name} face={face} />
             <div className="min-w-0">
               <b className="block truncate text-lg">
                 <bdi>{name}</bdi>
@@ -269,13 +270,3 @@ function Call() {
     </section>
   );
 }
-
-/** The first letter of a name. We have no pictures of people. */
-export const Face = ({ name }: { name: string }) => (
-  <span
-    aria-hidden
-    className="grid size-12 flex-none place-items-center rounded-full bg-brick/12 font-names text-xl font-semibold text-brick transition duration-500 ease-spring group-hover:scale-110 group-hover:bg-brick group-hover:text-white"
-  >
-    {[...name][0]?.toUpperCase()}
-  </span>
-);

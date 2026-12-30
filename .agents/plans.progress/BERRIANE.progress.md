@@ -729,6 +729,8 @@ Success criteria of the blueprint:
 | 2026-12-29 | 8 | The drone flies like those of Pr's Land: it hovers, leans, glides on, goes up and down, and has a turbo. Walking, jumps, slides and drifts are gone | The owner asked for it |
 | 2026-12-29 | 8 | Near the ground it keeps its height over the street by itself, unlike in Pr's Land | Berriane stands on a hill |
 | 2026-12-29 | 8 | The graves of the old cemetery are a solid block up to 5 m over the ground | The drone could rise over the wall and come down among them |
+| 2026-12-30 | – | The free camera and the name "Walk" are gone. "Fly" is the drone | Asked for by the owner. `ui/src/camera/fly.ts` was removed, and `#walk=` still works as an old name of `#fly=` |
+| 2026-12-30 | – | The first given model stands in the town, in the place of the house at x -123.7, z 93. New kind of evidence: "given" | Asked for by the owner. The house keeps its outline, and its height is now that of the model. The photographs of the contribution were not compared, so nothing was raised to "photographed" |
 
 ## Waiting on the user
 

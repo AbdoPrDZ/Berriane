@@ -1,5 +1,6 @@
 // Draws the houses of the ksar in three levels of detail, in tiles.
 
+import type { Given } from "../../../core/given.ts";
 import type { House } from "../../../core/houses.ts";
 import { proofOfHouse } from "../../../core/proof.ts";
 import { centreOf, cornersOf, distance, inset, type Point } from "../../../core/shapes.ts";
@@ -24,6 +25,7 @@ import {
   type Detail,
   type Face,
 } from "../../shapes/masonry.ts";
+import { drawGiven } from "./given.ts";
 import type { Design, Front, Hole } from "./rules.ts";
 
 /** Metres along the side of a tile. All houses of a tile are drawn at once. */
@@ -55,11 +57,15 @@ export function drawHouses(
   designs: readonly Design[],
   land: Heights,
   detail: Detail,
+  /** Shapes that somebody gave, by the number of their house. */
+  given: ReadonlyMap<number, Given> = new Map(),
 ): Solid {
   const to = new Builder();
   for (const i of which) {
-    to.proof = proofOfHouse(houses[i]!);
-    drawHouse(to, houses[i]!, designs[i]!, houses, land, detail);
+    const shape = given.get(i);
+    to.proof = shape ? "given" : proofOfHouse(houses[i]!);
+    if (shape) drawGiven(to, shape, houses[i]!, land, detail);
+    else drawHouse(to, houses[i]!, designs[i]!, houses, given, land, detail);
   }
   return to.finish();
 }
@@ -69,6 +75,7 @@ function drawHouse(
   house: House,
   design: Design,
   all: readonly House[],
+  given: ReadonlyMap<number, Given>,
   land: Heights,
   detail: Detail,
 ) {
@@ -83,7 +90,9 @@ function drawHouse(
     const b = ring[(i + 1) % ring.length]!;
     if (beside[i]! >= 0) {
       // The edge of the neighbour is rounded off, so the wall begins a little deeper.
-      const low = Math.max(foot, all[beside[i]!]!.top - SOFT * 1.5);
+      // A given shape may have a part that is lower than its top, so nothing is left out beside it.
+      const next = beside[i]!;
+      const low = given.has(next) ? foot : Math.max(foot, all[next]!.top - SOFT * 1.5);
       if (edge > low)
         to.upright(a, b, low, edge, paint, { foot: house.floor, tall: top - house.floor, along });
     }

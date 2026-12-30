@@ -50,7 +50,7 @@ User decisions, 2026-12-24, from the brief:
 6. **Order of building**: terrain, footprint of the ksar, main mosque and minaret, important old buildings, streets, surrounding
    houses, palm groves, modern town, details.
 7. **Approximations are told apart from verified structures.**
-8. **The visitor can** orbit, fly freely, walk in the streets, move smoothly between views, click landmarks and read about them,
+8. **The visitor can** orbit, fly through the streets with a drone, move smoothly between views, click landmarks and read about them,
    search for places, and see where they are on a small map. An opening flight ends at the minaret.
 9. **It works**: no broken imports, missing files, placeholders or dead controls.
 
@@ -97,6 +97,7 @@ User decisions, 2026-12-24, given while the town is being built:
     turns the view to the right.
 27. **The visitor is a drone**, seen from behind: the one of the owner's Pr's Land, chosen on 2026-12-27 in place of its robot. It has its own folders,
     and the town does not depend on it. Since 2026-12-29 it also moves like the drones there, and no longer like a person who walks and jumps.
+    Since 2026-12-30 it is the only way to fly: the owner took away the free camera and the name "Walk".
 
 Choices made while designing (changeable without asking):
 
@@ -262,6 +263,7 @@ Two questions are answered for every landmark and every house:
 An ordinary house has a `sure` position if its own outline exists, a `probable` one if its plot was filled in, and an `unknown` look, because
 it comes from the rules. Single palms, walls, wells, channels,
 weirs and stones in the grove, the depth of the wadi beds, and covered passages without a source are approximations.
+A house whose model somebody gave has a colour of its own, "given": its look comes from a person, and nobody has compared it with photographs.
 
 The visitor sees both answers, the uncertain details and the sources in the panel of a landmark. An evidence view colours the whole town.
 An "About" page says in plain words what is not known. The result is called a reconstruction, not a digital twin.
@@ -295,6 +297,7 @@ ui/public/assets/              what the browser loads
 |---|---|
 | `terrain.bin` | Ground heights and material weights, finer around the ksar and its grove, with the wadi beds cut in |
 | `buildings.bin` | Houses of the ksar: plot, neighbours, heights, evidence |
+| `given.bin` | Buildings whose model somebody gave, each in the place of a house |
 | `quarters.bin` | Houses outside the ksar, also with kind and zone. Tile by tile, the nearest first |
 | `streets.json` | Centre lines, widths, surface |
 | `sites.json` | The ground of each landmark |
@@ -335,16 +338,16 @@ The database is in English. What visitors read is in `data/texts/`, in three lan
 
 ### Moving around
 
-- **Orbit** for the overview, **flight** with keys and mouse, **walking** with walls that cannot be crossed and a way back to the overview
+- **Orbit** for the overview, **flying** the drone with keys, mouse and touch, with walls that cannot be crossed and a way back to the overview
   that always works.
-- **Walking** is seen from behind the visitor, or through its own camera, which begins at 1.7 m (key V). Addresses that begin with `#walk=` open through
+- **Flying** is seen from behind the drone, or through its own camera, which begins at 1.7 m (key V). Addresses that begin with `#fly=` open through
   the own eyes, because they are used to compare with photographs.
 - **The drone** begins 1.5 m over the street. Up to 9 m it keeps its height over the ground by itself, because Berriane stands on a hill. Higher up it stays level. It
   goes from 0.55 to 62 m over the ground. It leans into its way, glides on, and comes back a little from a wall. It may pass wherever a person could, although its guards
   are a little wider.
-- **On a touch screen only the street is seen while walking**, with one button that brings the bars back.
+- **On a touch screen only the street is seen while flying**, with one button that brings the bars back.
 - **Speeds are those of the drones of Pr's Land**: 9, 19 and 34 metres a second. Space goes up and C goes down.
-- **Walls and roofs stop the drone.** It can fly over houses, like the free flight, but houses are solid up to their roofs, so nobody gets into courtyards or looks into
+- **Walls and roofs stop the drone.** It can fly over houses, but houses are solid up to their roofs, so nobody gets into courtyards or looks into
   homes. Graves are solid up to about 5 m over them, so nobody flies low over them or comes down among them. In the Ben Zeaker cemetery only the path and the ground
   without stones are open.
 - **The mouse** turns the view after one click. The first Escape gives it back, the next one leads to the overview.
@@ -356,7 +359,7 @@ The database is in English. What visitors read is in `data/texts/`, in three lan
 - **Between two places** the camera rises over the roofs, so it never goes through a house.
 - **Search** finds landmarks by every spelling in the database, in Arabic, French and English letters.
 - **The small map** shows the plan of the town, the landmarks, the position, the direction of view and north.
-- Everything works with the keyboard, and with touch: a stick on the left side to walk, the right side to look around.
+- Everything works with the keyboard, and with touch: a stick on the left side to fly, the right side to look around.
 
 ## Quality levels
 

@@ -1,6 +1,7 @@
 import { isAdmin, ROLES, type Happened, type Me, type Numbers } from "../../data/account.ts";
 import { useAllTexts } from "../../store/texts.ts";
 import { Actions, Bones, ButtonLink, Card, Small, Title } from "../kit/basics.tsx";
+import { Face } from "../kit/Face.tsx";
 import { Trouble, useAccountWords, useAsked, useDate } from "../kit/tasks.tsx";
 import { addressOf, Link } from "../router.tsx";
 
@@ -11,7 +12,12 @@ export function Overview({ me }: { me: Me }) {
   return (
     <div className="grid gap-4">
       <Card>
-        <Title>{words.welcome.replace("{name}", me.name)}</Title>
+        <div className="mb-3 flex items-center gap-4">
+          <Face name={me.name} face={me.face} className="size-16 text-2xl" />
+          <div className="min-w-0">
+            <Title>{words.welcome.replace("{name}", me.name)}</Title>
+          </div>
+        </div>
         <p>
           <b>{words[`role-${me.role}`]}.</b> {words[`can-${me.role}`]}
         </p>

@@ -31,5 +31,5 @@
 - **A clicked button** keeps the keyboard, and with it the space bar and the arrows. `camera/controls.ts` gives them back to the picture after a click
   with the mouse, but not after one with the keyboard, and not inside `.panel`.
 - **Browser tests and `measure`** use the same build and graphics chip. Never run them at the same time.
-- In `#walk=` and `#orbit=` addresses `tilt` is positive downwards.
+- In `#fly=` and `#orbit=` addresses `tilt` is positive downwards.
 - Pictures of other M'zab towns circulate as Berriane. `images/other-towns/` holds those that were found.

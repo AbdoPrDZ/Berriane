@@ -2,6 +2,7 @@
 
 import type { AddressInfo } from "node:net";
 import { expect, type Page } from "@playwright/test";
+import sharp from "sharp";
 import { createLink } from "../../server/accounts.ts";
 import type { Role } from "../../ui/src/data/account.ts";
 import { PASSWORD, start, type Town } from "../server/support.ts";
@@ -151,6 +152,58 @@ test("an administrator invites somebody, who joins, signs out and comes back", a
   await signIn(guest, "عائشة");
   await expect(guest.locator("main")).toContainText("Developer.");
   await other.close();
+  expect(errors).toEqual([]);
+});
+
+test("somebody adds a picture, and an administrator takes it away", async ({ page, browser }) => {
+  const errors = await open(page, `/account/?lang=en#link=${await invite("contributor", "Tala")}`);
+  await page.getByLabel("User name").fill("tala");
+  await page.getByLabel("New password").fill(PASSWORD);
+  await page.keyboard.press("Enter");
+  await page.getByRole("link", { name: "My account" }).click();
+  const field = page.getByLabel("Add a picture of me");
+  const picture = (buffer: Buffer) => ({ name: "me.png", mimeType: "image/png", buffer });
+  await field.setInputFiles(picture(Buffer.from("no picture")));
+  await expect(page.getByRole("alert").first()).toContainText("cannot be used");
+  // Wide, green in the middle and red at the sides: only the middle stays.
+  const middle = await sharp({
+    create: { width: 300, height: 300, channels: 3, background: "#00a000" },
+  })
+    .extend({ left: 300, right: 300, background: "#d00000" })
+    .png()
+    .toBuffer();
+  await field.setInputFiles(picture(middle));
+  const face = page.locator("main .face");
+  await expect(face).toBeVisible();
+  const [wide, colour] = await face.evaluate(async (one: HTMLImageElement) => {
+    await one.decode();
+    const to = document.createElement("canvas").getContext("2d")!;
+    to.drawImage(one, 0, 0);
+    return [one.naturalWidth, [...to.getImageData(3, 128, 1, 1).data]] as const;
+  });
+  expect(wide).toBe(256);
+  expect(colour[1]).toBeGreaterThan(120);
+  expect(colour[0]).toBeLessThan(60);
+  expect(await barriers(page)).toEqual([]);
+  await page.screenshot({ path: "test-results/face.png" });
+
+  const chief = await town.join("picture.chief", "admin");
+  const other = await browser.newContext();
+  const admin = await other.newPage();
+  await open(admin);
+  await signIn(admin, "picture.chief");
+  expect(chief.role).toBe("admin");
+  await admin.getByRole("link", { name: "People", exact: true }).click();
+  await admin.getByRole("button", { name: /Tala/ }).click();
+  const dialog = admin.getByRole("dialog");
+  await expect(dialog.locator(".face")).toBeVisible();
+  expect(await barriers(admin)).toEqual([]);
+  await button(admin, "Remove the picture").click();
+  await expect(dialog.locator(".face")).toHaveCount(0);
+  await other.close();
+  // Here it is seen after the page is opened again.
+  await page.reload();
+  await expect(page.getByLabel("Add a picture of me")).toBeAttached();
   expect(errors).toEqual([]);
 });
 

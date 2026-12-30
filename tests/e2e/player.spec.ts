@@ -15,14 +15,14 @@ const doing = (page: Page, motion: string) =>
 async function begin(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/town/#walk=-72,-77,97,0");
+  await page.goto("/town/#fly=-72,-77,97,0");
   await uncovered(page);
-  await expect(page.locator("html[data-mode=walk]")).toBeAttached({ timeout: 20_000 });
+  await expect(page.locator("html[data-mode=fly]")).toBeAttached({ timeout: 20_000 });
   // On a touch screen the buttons are hidden while somebody walks.
   const show = page.getByRole("button", { name: "Show the buttons" });
   const isHidden = await show.isVisible();
   if (isHidden) await show.click();
-  await page.getByRole("button", { name: "Own eyes" }).click();
+  await page.getByRole("button", { name: "Drone camera" }).click();
   if (isHidden) await page.getByRole("button", { name: "Hide the buttons" }).click();
   await doing(page, "hover");
   return errors;
@@ -30,7 +30,7 @@ async function begin(page: Page) {
 
 test("the space bar lifts the drone after a click on a button", async ({ page }) => {
   await begin(page);
-  const eyes = page.getByRole("button", { name: "Own eyes" });
+  const eyes = page.getByRole("button", { name: "Drone camera" });
   for (const one of [eyes, eyes, page.getByRole("radio", { name: "Sunset" })]) {
     await one.click();
     const { y } = await visitor(page);
@@ -79,14 +79,14 @@ test("has every shader ready before a fast run through the town", async ({ page 
   const before = await made();
   expect(before).toBeGreaterThan(10);
   // Along the main road, past trees, rocks and houses that were not there before.
-  await page.goto("/town/#walk=-227,383,133,0");
+  await page.goto("/town/#fly=-227,383,133,0");
   await page.keyboard.down("KeyW");
   for (let step = 0; step < 2; step++) await page.keyboard.press("ShiftLeft", { delay: 40 });
   await page.waitForTimeout(3000);
   await page.keyboard.up("KeyW");
   // Trees with broad leaves, palms, a yard, and a board with writing.
   for (const place of ["-225,-85,60,0", "187,-333,115,0", "-203,175,325,5", "-125,476,121,0"]) {
-    await page.goto(`/town/#walk=${place}`);
+    await page.goto(`/town/#fly=${place}`);
     await page.waitForTimeout(700);
   }
   expect(await made()).toBe(before);
@@ -110,7 +110,7 @@ test("after one click the view follows the mouse, until Escape", async ({ page }
   // The first Escape gives the mouse back, and the next one leads to the overview.
   await page.keyboard.press("Escape");
   await expect(free).toBeVisible();
-  await expect(page.locator("html[data-mode=walk]")).toBeAttached();
+  await expect(page.locator("html[data-mode=fly]")).toBeAttached();
   await page.waitForTimeout(500);
   await page.keyboard.press("Escape");
   await expect(page.locator("html[data-mode=overview]")).toBeAttached();

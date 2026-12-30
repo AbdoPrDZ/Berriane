@@ -11,10 +11,11 @@ Degrees exist only in `data/landmarks.json`; `core/place.ts` converts them.
 ```text
 data/corrections, open-land, quarters, plants, landmarks (site)  --npm run geo-->     terrain, streets, sites, buildings, quarters, plants
 data/landmarks, texts, pictures, views                           --npm run facts-->   landmarks.json, views.json, credits.json
+data/given.json, data/given/*.glb                                --npm run given-->   given.bin, and the heights of those houses in buildings.bin
 data/pictures, collected surfaces, letters                       --npm run assets-->  textures, photos, fonts
 ```
 
-- `geo` also runs `facts`. It needs four collected files (see the readme), the others work on what is there.
+- `geo` also runs `given` and `facts`. `given` only changes heights in `buildings.bin`: to take a model out again, `geo` has to make that file anew. It needs four collected files (see the readme), the others work on what is there.
 - `data/assets.json` and `data/outlines.json` are written by the scripts. Do not edit them.
 - Every form is described with zod in `ui/src/data/schemas.ts`. `npm run check:data` checks forms, ids, sources and places.
 - Every correction carries a reason and a source, in the file itself.

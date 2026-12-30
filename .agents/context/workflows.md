@@ -3,7 +3,7 @@
 ## Look at your work
 
 `node scripts/shot.ts <folder> 1280 800 name=<page>#<view>` takes pictures of the development server, several at once. A view is
-`orbit=x,z,turn,tilt,distance` or `walk=x,z,turn,tilt`, in metres and degrees. `midday#…` sets the light, `?bare#…` leaves the buttons out, `--high`
+`orbit=x,z,turn,tilt,distance` or `fly=x,z,turn,tilt`, in metres and degrees. `midday#…` sets the light, `?bare#…` leaves the buttons out, `--high`
 sets the level. For what a visitor sees, open the panel of a landmark too: it changes the view.
 
 ## Add or improve a landmark
@@ -18,6 +18,18 @@ sets the level. For what a visitor sees, open the panel of a landmark too: it ch
 
 If only the look of a place without a photograph became known, change `model` from `dedicated-plain` to `dedicated` and raise `appearance.confidence`, with the
 new source.
+
+## Bring a given model into the town
+
+For a model that takes the place of one house of the ksar. A model of a landmark or of several buildings needs code of its own.
+
+1. Look at the photographs of the contribution. Are the faces, number plates and names of people left out? Is it Berriane?
+2. Put the file into `data/given/` and describe it in `data/given.json`. `at` is the place the contribution names; the house there keeps its outline.
+   `near` lists the small parts, which are drawn only from close by.
+3. `npm run given`. It checks the file, turns its colours and surfaces into those of the town, and gives the house the height of the model.
+4. `npx vitest run given`, then look at it from the street and from above.
+5. It counts as "given" in the evidence view. That says nobody has compared it with photographs. An accepted model is no source.
+6. Put it on the server, then mark the contribution as built in the dashboard.
 
 ## Give a quarter more detail
 

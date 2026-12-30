@@ -63,5 +63,5 @@ export class Visit {
   }
 }
 
-/** The one who walks now. The camera puts them here, and what draws them asks for them. */
-export const walker: { now: Visit | undefined } = { now: undefined };
+/** The drone that flies now. The camera puts it here, and what draws it asks for it. */
+export const drone: { now: Visit | undefined } = { now: undefined };

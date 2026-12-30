@@ -43,6 +43,9 @@ Tables are brought up to date (`migrate`), then `ensureSuperAdmin` looks for a s
 - Files are given only to the team and the sender, never as a page. The server draws and runs nothing of them.
 - An accepted model is no source for how sure a landmark is. Rules 1, 2 and 8 of `AGENTS.md` hold for it, too.
 
+- The picture beside a name (`faces`) is in the database, not in the folder of the files: 256 points wide, drawn anew by the page and by `packFace`. Who may see it is
+  decided in `readFace` (`server/public.ts`), with the same rule `isNamed` as the list of names on the home page. Change both together.
+
 ## Traps
 
 - Styles outside of a layer win over Tailwind. That is why `base.css` is imported into one, and why `ui/index.html` paints only `html`.

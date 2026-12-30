@@ -7,7 +7,7 @@
    Three.js.
 2. `World` loads the ground and the streets, then mounts the parts: land, houses, quarters, grove, landmarks, signs, sky, light, camera.
 3. The heavy work is done by up to four **workers** (`ui/src/data/background.ts` hands out jobs, `ui/src/data/worker.ts` does them). The order of urgency is
-   in `TURNS`: first picture, walls for walking, houses near the visitor, the rest, the light. Results are typed arrays.
+   in `TURNS`: first picture, walls for the drone, houses near the visitor, the rest, the light. Results are typed arrays.
 4. `ui/begin.ts` starts the opening flight or the first view. `document.documentElement.dataset.quiet` says "yes" when no work is left.
    Tests, `shot.ts` and `measure.ts` wait for it.
 
@@ -21,7 +21,7 @@ The shade of the town arrives a few seconds after the first picture. This is on 
   `floors`, `boards`, `marks` (uncertain parts), `views`. `registry.ts` connects it to its id in the database.
 - `ui/src/world/**/*.tsx`: the thin part that puts results into Three.js.
 - `ui/src/camera/move.ts` (`Mover`) holds how the visitor moves, without React. `Rig.tsx` connects it to the page and puts its functions into the
-  store `useView`. `ui/src/player/` is the drone. The mode is still called `walk` in the code and in addresses.
+  store `useView`. `ui/src/player/` is the drone. There are two modes, `overview` and `fly`, and `fly` is the drone. `#walk=` in an address is an old name of `#fly=`.
   `player.ts` holds its flight, `follow.ts` the view behind it, and `gear.ts` its three speeds. It keeps its height over the ground by itself.
 - `ui/src/store/`: Zustand. `settings` is kept in the browser, `page` is what is open, `view` is the camera, `texts` the language, `progress` is
   outside of React.

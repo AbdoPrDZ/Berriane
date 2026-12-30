@@ -28,7 +28,7 @@ export function Opening() {
       "keydown",
       (event) => {
         if (event.ctrlKey || event.altKey || event.metaKey) return;
-        // For somebody who walks, the shift key means more speed.
+        // For somebody who flies, the shift key means more speed.
         if (QUIET.includes(event.key)) event.stopPropagation();
         // The slash still opens the search.
         else if (event.key === "/") useView.getState().skip();

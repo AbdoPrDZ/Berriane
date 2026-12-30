@@ -25,7 +25,7 @@ function everything(): Heights {
   const heights = groundHeights({ x0: -1000, z0: -1500, step: 1, nx: 2600, nz: 2300 }, land);
   const add = ({ position, index }: { position: ArrayLike<number>; index: ArrayLike<number> }) =>
     build(heights, position, index);
-  add(drawHouses([...houses.keys()], houses, town.designs, land, 2));
+  add(drawHouses([...houses.keys()], houses, town.designs, land, 2, town.given));
   add(drawSimple([...outside.keys()], outside));
   for (const { shapes } of drawLandmarks(town)) add(shapes[0]!);
   for (const { shape } of drawGardens(grove, land)) add(shape);

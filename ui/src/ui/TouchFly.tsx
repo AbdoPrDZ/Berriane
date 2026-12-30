@@ -3,18 +3,18 @@ import { useWords } from "../store/texts.ts";
 import { useView } from "../store/view.ts";
 
 /** On a touch screen: the stick under the thumb, and buttons to go up, down and faster. */
-export function TouchWalk() {
+export function TouchFly() {
   const words = useWords();
   const { mode, touch, stick, press, hold } = useView();
-  if (!touch || mode !== "walk") return null;
+  if (!touch || mode !== "fly") return null;
   const push = stick ? Math.hypot(stick.dx, stick.dy) : 0;
-  const short = push > STICK.run ? STICK.run / push : 1;
+  const short = push > STICK.fast ? STICK.fast / push : 1;
   return (
     <>
       {stick && (
         <div className="stick" aria-hidden style={{ left: stick.x, top: stick.y }}>
           <div
-            data-runs={push > STICK.run}
+            data-runs={push > STICK.fast}
             style={{ translate: `${stick.dx * short}px ${stick.dy * short}px` }}
           />
         </div>

@@ -30,8 +30,10 @@ const KEYS: Record<string, Asks> = {
   KeyR: { tilt: -1 },
   KeyF: { tilt: 1 },
 };
-/** For the drone of the visitor and for the free camera: up and down. */
-const RISES: Record<string, Asks> = {
+/** The drone goes up and down. With the arrows it goes to all sides, as with the letters. */
+const DRONE: Record<string, Asks> = {
+  ArrowLeft: { right: -1 },
+  ArrowRight: { right: 1 },
   Space: { up: 1 },
   KeyC: { up: -1 },
   KeyE: { up: 1 },
@@ -53,9 +55,7 @@ const MORE: Record<Mode, Record<string, Asks>> = {
     PageUp: { up: 1 },
     PageDown: { up: -1 },
   },
-  /** With the arrows the drone goes to all sides, as with the letters. */
-  walk: { ...RISES, ArrowLeft: { right: -1 }, ArrowRight: { right: 1 } },
-  fly: RISES,
+  fly: DRONE,
 };
 const FAST = ["ShiftLeft", "ShiftRight"];
 

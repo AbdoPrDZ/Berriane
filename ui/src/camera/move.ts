@@ -1,4 +1,4 @@
-// The three ways to move, and the changes between them. It knows nothing of the page, so the tests can play a visitor.
+// The two ways to move, from above and with the drone, and the changes between them. It knows nothing of the page, so the tests can play a visitor.
 
 import type { Ground } from "../core/ground.ts";
 import type { Point } from "../core/shapes.ts";
@@ -7,15 +7,15 @@ import type { StreetMap } from "../core/streets.ts";
 import type { Paths } from "../core/walk.ts";
 import { Visit } from "../player/visit.ts";
 import type { Asked } from "./address.ts";
-import { flightRests, flown, poseOfFlight, startFlight, STEEPEST, type Flying } from "./fly.ts";
 import { glided, isNear, kept, shifted, START, turned, WIDE, zoomed, type Orbit } from "./orbit.ts";
 import type { Flight } from "./opening.ts";
 import { heightOver, mixed, poseOf, RAD, timeBetween, type Pose, type Wish } from "./pose.ts";
-import { startOf } from "./walk.ts";
+import { startOf } from "./start.ts";
 
-export type Mode = "overview" | "walk" | "fly";
+/** `fly` is the drone of the visitor. */
+export type Mode = "overview" | "fly";
 
-/** Radians a second that the keys turn the view of somebody who walks. */
+/** Radians a second that the keys turn the view of the drone. */
 const TURNS = { side: 2, down: 1.2 };
 
 export class Mover {
@@ -24,7 +24,7 @@ export class Mover {
   atOnce = false;
   /** The mouse turns the view all the time, without a button. */
   byHand = false;
-  /** Somebody who walks sees through their own eyes, and not themselves from behind. */
+  /** The visitor sees through the camera of the drone, and not the drone from behind. */
   ownEyes = false;
   private readonly ground: Ground;
   private paths: Paths | undefined;
@@ -34,7 +34,6 @@ export class Mover {
   private visit: Visit | undefined;
   /** How far the view was turned since the last picture, in radians to the right and down, and steps of the wheel. */
   private looked = { turn: 0, tilt: 0, zoom: 0 };
-  private flying: Flying | undefined;
   /** A fixed view, for example of a photograph. Any movement ends it. */
   private fixed: Pose | undefined;
   private change: { from: Pose; gone: number; long: number; over: number } | undefined;
@@ -47,13 +46,13 @@ export class Mover {
     this.last = this.view();
   }
 
-  /** Walking and flying need to know what stands in the way. Until then there is only the overview. */
+  /** Flying needs to know what stands in the way. Until then there is only the overview. */
   know(paths: Paths, streets: StreetMap) {
     this.paths = paths;
     this.streets = streets;
   }
 
-  get canWalk() {
+  get canFly() {
     return this.paths !== undefined;
   }
 
@@ -66,9 +65,9 @@ export class Mover {
     return this.flight?.gone;
   }
 
-  /** The one who walks, or nobody. */
-  get walker(): Visit | undefined {
-    return this.mode === "walk" ? this.visit : undefined;
+  /** The drone, while it flies. */
+  get drone(): Visit | undefined {
+    return this.mode === "fly" ? this.visit : undefined;
   }
 
   /** What a map should show: where the visitor is, or the place they look at from outside, and how much around it. */
@@ -76,7 +75,7 @@ export class Mover {
     const { mode, orbit, last, visit } = this;
     if (mode === "overview" && !this.fixed && !this.flight)
       return { x: orbit.x, z: orbit.z, span: clamp(orbit.far * 2.3, 420, 3800) };
-    if (mode === "walk" && visit) {
+    if (mode === "fly" && visit) {
       const { x, z } = visit.player.view().at;
       return { x, z, span: 420 };
     }
@@ -98,28 +97,26 @@ export class Mover {
       return true;
     }
     if (!paths || !streets) return false;
-    if (mode === "walk") {
-      const start = startOf(this.below(), last.turn, paths, streets);
-      if (!start) return false;
-      this.visit = new Visit(paths, { ...start, eyes: this.ownEyes });
-    } else this.flying = startFlight(last, paths);
+    const start = startOf(this.below(), last.turn, paths, streets);
+    if (!start) return false;
+    this.visit = new Visit(paths, { ...start, eyes: this.ownEyes });
     this.begin(mode);
     return true;
   }
 
-  /** Walks from a place on, for example from a landmark. */
-  walkAt(at: Point, turn: number, tilt?: number): boolean {
+  /** Flies from a place on, for example from a landmark. */
+  flyAt(at: Point, turn: number, tilt?: number): boolean {
     if (!this.paths || !this.streets) return false;
     const start = this.paths.isFree(at)
       ? { at, turn, ...(tilt !== undefined && { tilt }) }
       : startOf(at, turn, this.paths, this.streets);
     if (!start) return false;
     this.visit = new Visit(this.paths, { ...start, eyes: this.ownEyes });
-    this.begin("walk");
+    this.begin("fly");
     return true;
   }
 
-  /** Through the own eyes, or from behind. */
+  /** Through the camera of the drone, or from behind. */
   see(ownEyes: boolean) {
     this.ownEyes = ownEyes;
     this.visit?.follow.see(ownEyes);
@@ -148,10 +145,10 @@ export class Mover {
 
   /** What the address of the page asks for is there at once. */
   open(asked: Asked) {
-    if ("walk" in asked) {
-      // An address says what can be seen from a place, so nobody stands in the picture.
+    if ("fly" in asked) {
+      // An address says what can be seen from a place, so the drone is not in the picture.
       this.see(true);
-      this.walkAt(asked.walk, asked.turn, asked.tilt);
+      this.flyAt(asked.fly, asked.turn, asked.tilt);
     } else if ("orbit" in asked) this.show(asked.orbit);
     else {
       const { eye, turn, tilt, wide, lean } = asked;
@@ -168,53 +165,35 @@ export class Mover {
     this.goal = turned(this.goal, dx * 0.005, dy * 0.004);
   }
 
-  /** Somebody who walks or flies looks around: radians to the right and down. */
+  /** Somebody who flies looks around: radians to the right and down. */
   look(right: number, down: number) {
     this.release();
-    if (this.mode === "walk") {
-      this.looked.turn += right;
-      this.looked.tilt += down;
-    } else if (this.flying) {
-      this.flying.turn += right;
-      this.flying.tilt = clamp(this.flying.tilt + down, STEEPEST.up, STEEPEST.down);
-    }
+    this.looked.turn += right;
+    this.looked.tilt += down;
   }
 
-  /** Moves the picture sideways and forwards: points on the screen, which is `tall` points high. */
+  /** Moves the overview sideways and forwards: points on the screen, which is `tall` points high. */
   pull(dx: number, dy: number, tall: number) {
     this.release();
-    if (this.mode === "overview") {
-      const metres = (this.goal.far * 2 * Math.tan((WIDE * RAD) / 2)) / tall;
-      this.goal = shifted(
-        this.goal,
-        -dx * metres,
-        (dy * metres) / Math.max(0.35, Math.sin(this.goal.tilt)),
-      );
-    } else this.push(dy * 0.02);
+    if (this.mode !== "overview") return;
+    const metres = (this.goal.far * 2 * Math.tan((WIDE * RAD) / 2)) / tall;
+    this.goal = shifted(
+      this.goal,
+      -dx * metres,
+      (dy * metres) / Math.max(0.35, Math.sin(this.goal.tilt)),
+    );
   }
 
-  /** Nearer or further away. Flyers go forwards or back. */
+  /** Nearer or further away, to the town or to the drone. */
   zoom(times: number) {
     this.release();
     if (this.mode === "overview") this.goal = zoomed(this.goal, times);
-    else if (this.mode === "walk") this.looked.zoom += Math.sign(times - 1);
-    else this.push(Math.log(1 / times) * 9);
+    else this.looked.zoom += Math.sign(times - 1);
   }
 
   /** Turns the overview around its point. */
   spin(turn: number) {
     if (this.mode === "overview") this.goal = turned(this.goal, turn, 0);
-  }
-
-  private push(by: number) {
-    const { flying } = this;
-    if (this.mode === "fly" && flying) {
-      const high = Math.max(8, flying.eye[1] - this.ground.at(flying.eye[0], flying.eye[2]));
-      const speed = by * Math.min(120, high);
-      flying.speed[0] += Math.sin(flying.turn) * Math.cos(flying.tilt) * speed;
-      flying.speed[1] -= Math.sin(flying.tilt) * speed;
-      flying.speed[2] -= Math.cos(flying.turn) * Math.cos(flying.tilt) * speed;
-    }
   }
 
   /** Goes on for so many seconds. Says whether another picture is needed. `isLit`: the light of the town is worked out. */
@@ -230,7 +209,7 @@ export class Mover {
     let moves = asks;
     if (!this.fixed) {
       if (this.mode === "overview") moves = this.stepOverview(time, wish) || moves;
-      else if (this.mode === "walk") {
+      else {
         const look = {
           turn: -this.looked.turn - turn * TURNS.side * time,
           tilt: this.looked.tilt + tilt * TURNS.down * time,
@@ -240,9 +219,6 @@ export class Mover {
         this.looked = { turn: 0, tilt: 0, zoom: 0 };
         const intent = { move: { x: right, y: ahead }, rise: up, run: wish.fast, faster };
         moves = this.visit!.step(time, intent, look, this.atOnce) || moves;
-      } else {
-        this.flying = flown(this.flying!, wish, this.paths!, time);
-        moves ||= !flightRests(this.flying);
       }
     }
     const view = this.view();
@@ -275,11 +251,10 @@ export class Mover {
   /** Where the present way of moving wants the eye to be. */
   private view(): Pose {
     if (this.fixed) return this.fixed;
-    if (this.mode === "walk" && this.visit) {
+    if (this.mode === "fly" && this.visit) {
       const { at, heading, tilt, lean, wide } = this.visit.follow;
       return { eye: [at.x, at.y, at.z], turn: turnOf(heading), tilt, lean, wide };
     }
-    if (this.mode === "fly" && this.flying) return poseOfFlight(this.flying);
     return poseOf(this.orbit, WIDE, (x, z) => this.ground.at(x, z));
   }
 

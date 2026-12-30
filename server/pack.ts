@@ -4,6 +4,7 @@ import { promisify } from "node:util";
 import { gunzip, gzip } from "node:zlib";
 import sharp from "sharp";
 import { MODEL_LIMITS } from "../ui/src/data/glb.ts";
+import { FACE } from "../ui/src/data/account.ts";
 import { PHOTO_LIMITS, SMALL_PHOTO } from "../ui/src/data/contribution.ts";
 import { Refused } from "./refusal.ts";
 
@@ -12,7 +13,7 @@ sharp.cache(false);
 sharp.concurrency(1);
 
 /** Of 100. Walls and doors stay sharp enough to measure, at about half the bytes of the JPEG. */
-const QUALITY = { whole: 82, small: 60 };
+const QUALITY = { whole: 82, small: 60, face: 80 };
 
 let last: Promise<unknown> = Promise.resolve();
 /** One after the other, however many arrive at once. */
@@ -21,6 +22,8 @@ function inTurn<Made>(work: () => Promise<Made>): Promise<Made> {
   last = next.catch(() => {});
   return next;
 }
+
+const MOST_POINTS = (PHOTO_LIMITS.points * 2) ** 2;
 
 export interface PackedPhoto {
   whole: Buffer;
@@ -31,7 +34,7 @@ export interface PackedPhoto {
 export const packPhoto = (file: Uint8Array): Promise<PackedPhoto> =>
   inTurn(async () => {
     const most = PHOTO_LIMITS.points;
-    const picture = sharp(file, { failOn: "error", limitInputPixels: (most * 2) ** 2 });
+    const picture = sharp(file, { failOn: "error", limitInputPixels: MOST_POINTS });
     const made = (side: number, quality: number) =>
       picture
         .clone()
@@ -42,6 +45,19 @@ export const packPhoto = (file: Uint8Array): Promise<PackedPhoto> =>
       const { data: whole, info } = await made(most, QUALITY.whole);
       const { data: small } = await made(SMALL_PHOTO, QUALITY.small);
       return { whole, small, size: [info.width, info.height] };
+    } catch {
+      throw new Refused("file");
+    }
+  });
+
+/** The picture beside a name: a square, drawn anew, so nothing that the camera wrote stays in it. */
+export const packFace = (file: Uint8Array): Promise<Buffer> =>
+  inTurn(async () => {
+    try {
+      return await sharp(file, { failOn: "error", limitInputPixels: MOST_POINTS })
+        .resize(FACE.points, FACE.points, { fit: "cover" })
+        .webp({ quality: QUALITY.face })
+        .toBuffer();
     } catch {
       throw new Refused("file");
     }

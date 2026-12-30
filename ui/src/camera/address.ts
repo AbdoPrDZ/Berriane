@@ -1,5 +1,6 @@
 // A view can be part of the address of the page, so it can be shared, measured and compared:
-//   #orbit=x,z,turn,tilt,far      #walk=x,z,turn,tilt      #eye=x,y,z,turn,tilt,wide,lean
+//   #orbit=x,z,turn,tilt,far      #fly=x,z,turn,tilt      #eye=x,y,z,turn,tilt,wide,lean
+// `#walk=` was the name of `#fly=`. Links that people have shared go on working.
 // Metres and degrees. `lean` may be left out.
 
 import type { Eye } from "../core/camera-fit.ts";
@@ -10,7 +11,7 @@ const RAD = Math.PI / 180;
 
 export type Asked =
   | { orbit: Orbit }
-  | { walk: Point; turn: number; tilt: number }
+  | { fly: Point; turn: number; tilt: number }
   | { eye: Vec; turn: number; tilt: number; wide: number; lean: number };
 
 type Seven = [number, number, number, number, number, number, number?];
@@ -26,10 +27,10 @@ export function readAddress(hash: string): Asked | undefined {
     const [x, z, turn, tilt, far] = orbit as [number, number, number, number, number];
     return { orbit: { x, z, turn: turn * RAD, tilt: tilt * RAD, far } };
   }
-  const walk = numbers("walk", 4);
-  if (walk) {
-    const [x, z, turn, tilt] = walk as [number, number, number, number];
-    return { walk: [x, z], turn: turn * RAD, tilt: tilt * RAD };
+  const fly = numbers("fly", 4) ?? numbers("walk", 4);
+  if (fly) {
+    const [x, z, turn, tilt] = fly as [number, number, number, number];
+    return { fly: [x, z], turn: turn * RAD, tilt: tilt * RAD };
   }
   const eye = numbers("eye", 6) ?? numbers("eye", 7);
   if (eye) {

@@ -11,7 +11,7 @@ export function ShowButtons({
   onChange: (shown: boolean) => void;
 }) {
   const words = useWords();
-  // The next walk begins without them again.
+  // The next flight begins without them again.
   useEffect(() => () => onChange(false), [onChange]);
   return (
     <button

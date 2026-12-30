@@ -34,7 +34,7 @@ export interface PublicNumbers {
   received: number;
   built: number;
   /** Only who wants to be seen. */
-  people: { name: string; role: Role; accepted: number }[];
+  people: { name: string; role: Role; accepted: number; face: string | null }[];
   server: ServerState;
 }
 

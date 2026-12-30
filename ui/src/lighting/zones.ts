@@ -36,12 +36,12 @@ export interface Prepared {
 
 /** Everything that does not depend on the hour. */
 export function prepare(zone: Zone, town: Town, outside: readonly Quarter[]): Prepared {
-  const { ground, houses, designs, grove } = town;
+  const { ground, houses, designs, given, grove } = town;
   const at = (x: number, z: number) => ground.at(x, z);
   const heights = groundHeights(ZONES[zone], at);
   const bare = heights.floor.slice();
   if (zone !== "valley") {
-    const all = drawHouses([...houses.keys()], houses, designs, at, 2);
+    const all = drawHouses([...houses.keys()], houses, designs, at, 2, given);
     build(heights, all.position, all.index);
     const { x0, z0, nx, nz, step } = ZONES[zone];
     const near = outside.flatMap(({ ring }, i) => {

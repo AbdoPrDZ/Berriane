@@ -36,6 +36,7 @@ interface Row {
   email: string | null;
   username: string | null;
   public: boolean;
+  face: string | null;
   created_at: Date;
   archived_at: Date | null;
 }
@@ -47,6 +48,7 @@ const asMe = ({ id, name, role, email, username, ...row }: Row): Me => ({
   kind: email === null ? "local" : "google",
   known: email ?? username!,
   public: row.public,
+  face: row.face,
 });
 const asPerson = (row: Row): Person => ({
   ...asMe(row),
@@ -267,6 +269,31 @@ export async function changeOwn(
     public = coalesce(${seen ?? null}, public) where id = ${id} returning *`;
   return asMe(row!);
 }
+
+/** Another picture beside the name, or none. The old one is gone for good. */
+async function setFace(tx: Transaction, id: string, picture: Buffer | null): Promise<Row> {
+  const [old] = await tx<Row[]>`select * from people where id = ${id} for update`;
+  const [made] = picture
+    ? await tx<{ id: string }[]>`insert into faces (picture) values (${picture}) returning id`
+    : [];
+  const [row] = await tx<Row[]>`update people set face = ${made?.id ?? null}
+    where id = ${id} returning *`;
+  if (old!.face) await tx`delete from faces where id = ${old!.face}`;
+  return row!;
+}
+export const changeFace = (sql: Database, id: string, picture: Buffer | null) =>
+  sql.begin(async (tx): Promise<Me> => asMe(await setFace(tx, id, picture)));
+
+/** An administrator takes away a picture that should not be there. */
+export const removeFace = (sql: Database, by: string, id: string) =>
+  sql.begin(async (tx): Promise<Person> => {
+    const mine = await stillAdmin(tx, by);
+    const [old] = await tx<Row[]>`select * from people where id = ${id} for update`;
+    if (!old?.face) throw new Refused("missing");
+    if (!mayManage(mine, old.role)) throw new Refused("forbidden");
+    await note(tx, by, "face-removed", { person: id });
+    return asPerson(await setFace(tx, id, null));
+  });
 
 export async function listPeople(sql: Database, { text, page }: z.infer<typeof findPeople>) {
   const like = `%${text.replace(/[\\%_]/g, "\\$&")}%`;

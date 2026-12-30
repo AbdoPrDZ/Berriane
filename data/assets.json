@@ -26,7 +26,7 @@
         "maps/ms_building_footprints_berriane.json",
         "terrain/Copernicus_DSM_GLO30_N32_E003.tif"
       ],
-      "changes": "The ground between the streets was divided along the outlines of real houses, and by rule where there are none. Heights follow a rule"
+      "changes": "The ground between the streets was divided along the outlines of real houses, and by rule where there are none. Heights follow a rule. A house whose model was given has the height of that model"
     },
     {
       "file": "credits.json",
@@ -193,6 +193,19 @@
       "from": [
         "fonts/tifinagh.woff2"
       ]
+    },
+    {
+      "file": "given.bin",
+      "title": "Buildings that people gave",
+      "credits": [
+        {
+          "author": "This project",
+          "source": "This project",
+          "licence": "As the project"
+        }
+      ],
+      "from": [],
+      "changes": "Models given on the page Contribute, turned into the surfaces of the town, small things are only drawn from close by"
     },
     {
       "file": "hero.webp",

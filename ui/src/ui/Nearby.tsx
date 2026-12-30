@@ -17,7 +17,7 @@ export function Nearby() {
   const words = useWords();
   const language = useTexts((texts) => texts.language!);
   const { facts, panel, open } = usePage();
-  const isInside = useView((view) => view.mode === "walk");
+  const isInside = useView((view) => view.mode === "fly");
   const [near, setNear] = useState<Landmark>();
 
   useEffect(() => {

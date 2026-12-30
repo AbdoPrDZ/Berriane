@@ -4,7 +4,7 @@ import { Group, Mesh, WebGLRenderTarget, type Vector3 } from "three";
 import type { Ground } from "../../core/ground.ts";
 import type { Vec3 } from "../../core/space.ts";
 import { person } from "../../lighting/NearShade.tsx";
-import { walker } from "../../player/visit.ts";
+import { drone } from "../../player/visit.ts";
 import { isCalm } from "../../store/settings.ts";
 import { ORDER } from "../order.ts";
 import { bladesShape, droneShape, HUBS } from "./body/drone.ts";
@@ -98,7 +98,7 @@ export function Visitor({ ground }: { ground: Ground }) {
   // After the camera, and before the shade around it is drawn.
   useFrame((state, time) => {
     if (!all) return;
-    const visit = walker.now;
+    const visit = drone.now;
     all.all.visible = visit !== undefined;
     person.now = undefined;
     if (!visit) return;
@@ -112,7 +112,7 @@ const rest = { since: 0 };
 /** Shows one moment. Says whether something goes on moving. */
 function animate(
   all: All,
-  { player, follow, between }: NonNullable<(typeof walker)["now"]>,
+  { player, follow, between }: NonNullable<(typeof drone)["now"]>,
   ground: Ground,
   eye: Vector3,
   seconds: number,

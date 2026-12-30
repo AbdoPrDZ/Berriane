@@ -163,6 +163,7 @@ Tick a box when the task is done **and** its tests pass. Status per phase:
 | 2026-12-26 | 6 | `.env` is now `.env.local` | docker compose reads `.env` by itself, and took the password for development without a word |
 | 2026-12-27 | 4 | Role `super-admin`, made from `SUPER_ADMIN_*` at the start. The command makes super administrators now, with `--super-admin` | Asked for by the owner |
 | 2026-12-27 | 5 | Phase 5 is done although two limits of `npm run measure` do not hold on this computer | They did not hold before the accounts either, and the numbers are the same |
+| 2026-12-30 | 5 | Pictures of people beside their names. Kept in the database, not in the folder of the files | Asked for by the owner. They are small, and the daily copy holds them. Everybody sees only the pictures of people who are named on the home page |
 
 ## Waiting on the user
 

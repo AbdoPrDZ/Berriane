@@ -1,7 +1,6 @@
 /** Simple signs for buttons. Their words stand beside them, or in `aria-label`. */
 const PATHS = {
   overview: "M3 18l6-9 4 5 3-4 5 8zM17 6.5a1.5 1.5 0 1 0 .01 0",
-  walk: "M13 4.5a1.6 1.6 0 1 0 .01 0M9 21l2.5-6-2-3 1-4.5 3 1.5 2.5 2.5M9.5 9L6.5 12M12 14.5l3 2.5.5 4",
   fly: "M3 13l18-9-6 16-4-6zM11 14l10-10",
   eyes: "M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM12 9a3 3 0 1 0 .01 0",
   places: "M10.5 4a6.5 6.5 0 1 0 .01 0M15.5 15.5L21 21",
